@@ -130,6 +130,7 @@ for (const rel of agentSkillFiles) {
   const tmpHome = mkdtempSync(join(tmpdir(), "uc-global-verify-"));
   try {
     const env = { ...process.env, UNREAL_CLOUD_SKILL_HOME: tmpHome };
+    delete env.CLAUDE_CONFIG_DIR;
     execFileSync(process.execPath, [join(ROOT, "scripts/install-global.mjs"), "--target", "all"], {
       env,
       stdio: ["ignore", "pipe", "pipe"],
@@ -140,6 +141,22 @@ for (const rel of agentSkillFiles) {
         `install-global.mjs did not install skills into ${t}/skills`
       );
     }
+    // Verify CLAUDE_CONFIG_DIR override is respected
+    const customClaude = join(tmpHome, ".claude-custom");
+    const envCustom = { ...env, CLAUDE_CONFIG_DIR: customClaude };
+    const outCustom = execFileSync(process.execPath, [join(ROOT, "scripts/install-global.mjs"), "--target", "claude"], {
+      env: envCustom,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    check(
+      existsSync(join(customClaude, "skills", "unreal-cloud-workflow", "SKILL.md")),
+      "install-global.mjs did not honor CLAUDE_CONFIG_DIR"
+    );
+    check(
+      outCustom.includes(join(customClaude, "CLAUDE.md")),
+      "install-global.mjs output did not reference CLAUDE_CONFIG_DIR/CLAUDE.md"
+    );
     check(
       existsSync(join(tmpHome, ".unreal-cloud-starter", "AGENTS.md")),
       "install-global.mjs did not install .unreal-cloud-starter/AGENTS.md"

@@ -16,10 +16,13 @@ const BUNDLED_SKILLS_DIR = join(ROOT, ".agents", "skills");
 const HOME = process.env.UNREAL_CLOUD_SKILL_HOME
   ? resolve(process.env.UNREAL_CLOUD_SKILL_HOME)
   : homedir();
+const CLAUDE_DIR = process.env.CLAUDE_CONFIG_DIR
+  ? resolve(process.env.CLAUDE_CONFIG_DIR)
+  : join(HOME, ".claude");
 const GLOBAL_GUIDE_DIR = join(HOME, ".unreal-cloud-starter");
 
 const TARGET_ROOTS = {
-  claude: { detectDir: join(HOME, ".claude"), skillsDir: join(HOME, ".claude", "skills") },
+  claude: { detectDir: CLAUDE_DIR, skillsDir: join(CLAUDE_DIR, "skills") },
   agents: { detectDir: join(HOME, ".agents"), skillsDir: join(HOME, ".agents", "skills") },
   gemini: { detectDir: join(HOME, ".gemini"), skillsDir: join(HOME, ".gemini", "skills") },
 };
@@ -31,10 +34,10 @@ function usage() {
 
 What this does:
   1. Copies the lightweight Unreal Cloud skill triggers from .agents/skills/ into user-level
-     skill directories under ${HOME} (~/.claude/skills, ~/.agents/skills, ~/.gemini/skills).
+     skill directories (${CLAUDE_DIR}/skills [honors CLAUDE_CONFIG_DIR], ~/.agents/skills, ~/.gemini/skills).
   2. Copies AGENTS.md and CHANGELOG.md into ${GLOBAL_GUIDE_DIR}.
      (Canonical live guides—including headless OAuth—live on https://mcp.unrealcloud.ai/guides.)
-  3. Never modifies your existing ~/.claude/CLAUDE.md or ~/.gemini/GEMINI.md automatically.`);
+  3. Never modifies your existing ${join(CLAUDE_DIR, "CLAUDE.md")} or ~/.gemini/GEMINI.md automatically.`);
 }
 
 function listBundledSkills() {
@@ -99,7 +102,7 @@ Optional next steps:
   1. Register the Unreal Cloud MCP server globally (if not already added):
      - Claude Code: claude mcp add --transport http unreal-cloud https://mcp.unrealcloud.ai/mcp
      - Codex CLI:   codex mcp add unreal-cloud --url https://mcp.unrealcloud.ai/mcp && codex mcp login unreal-cloud
-  2. To also load the shared rules globally in every session, add this line to ~/.claude/CLAUDE.md or ~/.gemini/GEMINI.md:
+  2. To also load the shared rules globally in every session, add this line to ${join(CLAUDE_DIR, "CLAUDE.md")} or ~/.gemini/GEMINI.md:
      @${join(GLOBAL_GUIDE_DIR, "AGENTS.md")}`);
 }
 

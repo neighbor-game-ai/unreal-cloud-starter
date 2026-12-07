@@ -3,6 +3,11 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-08.2] — Honor `CLAUDE_CONFIG_DIR` in Global Installer
+
+### Fixed
+- `scripts/install-global.mjs` now respects the `CLAUDE_CONFIG_DIR` environment variable when installing/removing Claude Code skills and printing the `CLAUDE.md` include path (verified in `scripts/verify.mjs`).
+
 ## [2026-12-08.1] — Single Source of Truth on Unreal Cloud MCP
 
 ### Changed
