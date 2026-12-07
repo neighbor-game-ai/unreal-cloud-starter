@@ -13,8 +13,8 @@
 - [ ] **Task 3 — Core Mechanic & Goal**
   - Goal: Add the single core interaction (e.g., collect, shoot, jump puzzle, timer) and a clear win/lose condition.
   - Verify: Screenshot + short human playtest via `view_link` confirms win/lose triggers cleanly.
-- [ ] **Task 4 — Props & Visual Polish**
-  - Goal: Generate 1–3 key props with `forma` (`preview: true`) / `asset_prep`, import from `SourceAssets/`, and place in level.
+- [ ] **Task 4 — Props, Materials & Polish**
+  - Goal: Pull 1–3 matching CC0 models, PBR materials, HDRIs, or SFX with `web_assets`, or generate bespoke props with `forma` (`preview: true`) / `asset_prep` from `SourceAssets/`, and place them in the level.
   - Verify: Screenshot confirms scale, orientation, and lighting look right.
 - [ ] **Task 5 — Save & Stop**
   - Goal: Save all modified assets/scenes/levels, optionally sync with `github_sync`, and call `room_stop`.

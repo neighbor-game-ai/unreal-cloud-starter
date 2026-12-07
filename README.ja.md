@@ -16,7 +16,7 @@
 | `.cursor/mcp.json` | Cursor 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`） |
 | `AGENTS.md` | 各エージェント共通の基本ルール（課金防止・タスク別参照表・制作ループ・UE 5.9 の注意点） |
 | `CLAUDE.md` / `GEMINI.md` | 各エージェント用の入口（`AGENTS.md` を読み込み） |
-| `.claude/skills/`・`.agents/skills/` | 4 つの小さな Skills（VM 運用・UE 5.9 MCP・`forma`＋Blender アセット処理・Godot / Unity） |
+| `.claude/skills/`・`.agents/skills/` | 4 つの小さな Skills（VM 運用・UE 5.9 MCP・`web_assets`＋`forma`＋Blender アセット処理・Godot / Unity） |
 | `docs/CHOOSING_AN_ENGINE.md` | Unreal Cloud 上での UE 5.9・Godot 4.7・Unity 6（BYOL）選び方ガイド |
 | `docs/GAME.md`・`docs/TASKS.md` | 任意の 1 ページ企画メモ＆小さな実装チェックリスト（VM 起動前の整理用） |
 | `docs/PROMPTS.md` | そのまま貼って使えるサンプルプロンプト集 |
@@ -92,12 +92,12 @@ codex mcp login unreal-cloud
 
 1. **`unreal-cloud-workflow`** — 課金前の状態確認、VM の起動・停止、ブラウザ操作リンク（`view_link`）、停止中のテキスト編集、`github_sync`（Git + Git LFS）。
 2. **`unreal-engine-mcp`** — UE 5.9 の 1,800 以上の `editor_tools` 活用、Blueprint 編集の注意点、Editor Python の作法、C++ ビルド（`build_cpp`）。
-3. **`asset-pipeline`** — `forma` による高速 3D 生成＋4 面プレビュー、ヘッドレス Blender 5.2.4（`asset_prep`）での変換・調整、各エンジンへのインポート手順。
+3. **`asset-pipeline`** — `web_assets` による無料 CC0 素材（Poly Haven / ambientCG / Openverse・公開 HTTPS URL）の検索＆部屋への直接取り込み、`forma` による高速 3D 生成＋4 面プレビュー、ヘッドレス Blender 5.2.4（`asset_prep`）での変換・調整。
 4. **`godot-and-unity`** — Godot 4.7（`godot_editor` / `godot_export`）と Unity 6（自分の Unity ID でログインする BYOL 方式：`unity_consent` / `unity_mcp` / `unity_build`）。
 
 ## 外部の 3D アセット MCP・UE Skills との併用
 
-Unreal Cloud には UE 5.9 公式 MCP・Unity 公式 MCP・Godot 操作・Blender 5.2.4・`forma`・Git LFS が最初から入っているため、外部 MCP は**既定では有効にしていません**。
+Unreal Cloud には UE 5.9 公式 MCP・Unity 公式 MCP・Godot 操作・`web_assets`（Poly Haven・ambientCG・Openverse・公開 HTTPS URL からの無料素材検索＆取り込み）・Blender 5.2.4・`forma`・Git LFS が最初から入っているため、外部 MCP は**既定では有効にしていません**。
 
 Tripo・Meshy・Itemsmith・Gobkit・Cozu・3D Texel などの外部 3D アセット系 MCP やコミュニティ製 UE ツールを追加したい場合は、**[docs/ECOSYSTEM.md](./docs/ECOSYSTEM.md)** を参照してください。
 

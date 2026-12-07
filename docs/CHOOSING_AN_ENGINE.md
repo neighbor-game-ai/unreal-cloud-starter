@@ -1,6 +1,6 @@
 # Choosing an Engine on Unreal Cloud
 
-Unlike local setups—where Unreal Engine requires a 50+ GB install and a dedicated GPU—Unreal Cloud runs all three engines on cloud GPUs with Blender 5.2.4, `forma`, and Git LFS pre-installed. Pick the engine that best fits your game and workflow.
+Unlike local setups—where Unreal Engine requires a 50+ GB install and a dedicated GPU—Unreal Cloud runs all three engines on cloud GPUs with `web_assets` (free live CC0 web asset search & import), `forma`, Blender 5.2.4, and Git LFS pre-installed. Pick the engine that best fits your game and workflow.
 
 ## Quick Decision Tree
 
@@ -22,7 +22,7 @@ Do you already work in Unity / C# and have your own Unity ID?
 | **Best for** | 3D action, photoreal/stylized 3D, UE Blueprints & C++ | 2D games, lightweight 3D, game jams, Web exports | C# teams, existing Unity assets/workflows |
 | **Cloud MCP tools** | `editor_tools` (1,800+ tools), `build_cpp` | `godot_editor` (tree, GDScript `run`, `shot`), `godot_export` | `unity_mcp`, `unity_build` |
 | **Offline text edits (free)** | C++ (`Source/`), config (`.ini`), docs | Almost everything (`.gd`, `.tscn`, `.tres`, `project.godot`) | C# scripts (`Assets/Scripts/`), config, docs |
-| **3D asset prep included** | `forma` + Blender 5.2.4 (`asset_prep`) | `forma` + Blender 5.2.4 (`asset_prep`) | `forma` + Blender 5.2.4 (`asset_prep`) |
+| **Asset tools included** | `web_assets` + `forma` + Blender 5.2.4 (`asset_prep`) | `web_assets` + `forma` + Blender 5.2.4 (`asset_prep`) | `web_assets` + `forma` + Blender 5.2.4 (`asset_prep`) |
 | **Account requirement** | Unreal Cloud account only | Unreal Cloud account only | Unreal Cloud + your own Unity ID (BYOL) |
 
 ## Tip for First-Time Projects

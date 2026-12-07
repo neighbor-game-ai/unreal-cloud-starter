@@ -24,7 +24,17 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 
 ---
 
-## 3. Generate a 3D Prop with `forma` + Blender and Import to UE
+## 3. Search & Import Free CC0 Web Assets (`web_assets`)
+
+**English:**
+> Before starting a VM, use `web_assets` (`action: "search"`) for free to find a cobblestone PBR material, a sunset HDRI sky, a wooden prop model, and a sword sound effect. Show me the top picks; once I approve, start the room and batch-import them into `/Game/WebAssets`.
+
+**日本語:**
+> まず VM を起動せずに無料で `web_assets`（`action: "search"`）を使い、石畳の PBR マテリアル・夕焼けの HDRI 空・木製プロップの 3D モデル・剣の効果音を探して候補を見せて。OK を出したら部屋を起動して `/Game/WebAssets` にまとめて取り込んで。
+
+---
+
+## 4. Generate a 3D Prop with `forma` + Blender and Import to UE
 
 **English:**
 > In my running room, use `forma` to generate a stylized sci-fi crate with `preview: true` so we can inspect the 4-view render first. Once it looks good, export it to `SourceAssets/scifi_crate.glb`, import it into `/Game/Models`, place it in the current level, and save the asset and level.
@@ -34,7 +44,7 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 
 ---
 
-## 4. Offline Code Edit (Free — No VM Required)
+## 5. Offline Code Edit (Free — No VM Required)
 
 **English:**
 > Without starting a VM, list the files in my project (`files_list`), inspect the `Source/` folder, and explain the project structure.
@@ -44,7 +54,7 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 
 ---
 
-## 5. Godot 4.7 Quick Start
+## 6. Godot 4.7 Quick Start
 
 **English:**
 > Create a Godot project called `Arcade2D`, start a Godot room, inspect the scene tree with `godot_editor`, and create a simple playable scene. Show me a viewport screenshot (`op: "shot"`).
@@ -54,7 +64,7 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 
 ---
 
-## 6. Unity 6 Quick Start (BYOL)
+## 7. Unity 6 Quick Start (BYOL)
 
 **English:**
 > Create a Unity project called `UnityProto` and start a Unity room. Guide me through Unity ID sign-in if needed, ask before accepting Unity Personal terms, and once `editor_open` is ready, list the available `unity_mcp` tools.

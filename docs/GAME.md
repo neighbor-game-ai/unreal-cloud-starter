@@ -20,7 +20,7 @@
 
 ## 4. Visual Style & Assets
 - **Look:** `<Low-poly stylized | Sci-fi greybox | Pixel 2D | Realistic>`
-- **Initial assets:** `<Procedural props via forma / Blender asset_prep / primitives>`
+- **Initial assets:** `<Free CC0 models/PBR/HDRI/audio via web_assets / procedural props via forma / Blender asset_prep / own assets>`
 
 ## 5. Out of Scope (For First Playable)
 - `<List things to leave for later: e.g., multiplayer, save slots, inventory UI, 10 levels>`

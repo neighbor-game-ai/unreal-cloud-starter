@@ -16,7 +16,7 @@ New to AI game dev or Unreal Cloud? Read **[START_HERE.md](./START_HERE.md)** fi
 | `.cursor/mcp.json` | Cursor project MCP config (`https://mcp.unrealcloud.ai/mcp`) |
 | `AGENTS.md` | Shared operational rules for coding agents (VM cost safety, task routing, game-building loop, UE 5.9 quirks) |
 | `CLAUDE.md` / `GEMINI.md` | Agent entry points importing `AGENTS.md` |
-| `.claude/skills/` & `.agents/skills/` | 4 small, focused skills (VM workflow, UE 5.9 MCP, `forma` + Blender asset pipeline, Godot & Unity) |
+| `.claude/skills/` & `.agents/skills/` | 4 small, focused skills (VM workflow, UE 5.9 MCP, `web_assets` + `forma` + Blender asset pipeline, Godot & Unity) |
 | `docs/CHOOSING_AN_ENGINE.md` | Decision tree comparing UE 5.9, Godot 4.7, and Unity 6 (BYOL) on Unreal Cloud |
 | `docs/GAME.md` & `docs/TASKS.md` | Optional 1-page game brief and vertical-slice checklist (plan before booting a GPU) |
 | `docs/PROMPTS.md` | Copy-paste starter prompts for common tasks |
@@ -92,12 +92,12 @@ Each skill is kept short and scoped to one area so it only activates when releva
 
 1. **`unreal-cloud-workflow`** — Non-billing status checks, starting/stopping cloud rooms, `view_link` browser streaming, offline file editing (`files_list` / `file_read` / `file_write`), and optional `github_sync` (Git + Git LFS).
 2. **`unreal-engine-mcp`** — Working efficiently with UE 5.9's 1,800+ `editor_tools`, Blueprint mutation vs. read-only DSL, Editor Python rules, and C++ `build_cpp`.
-3. **`asset-pipeline`** — Generating watertight 3D props with `forma` (with inline 4-view PNG previews) and converting/fixing meshes in headless Blender 5.2.4 (`asset_prep`), then importing into UE / Godot / Unity.
+3. **`asset-pipeline`** — Searching and importing free CC0 3D models, PBR materials, HDRIs, audio, and direct HTTPS URLs with `web_assets`, generating watertight props with `forma` (with inline 4-view PNG previews), and converting/fixing meshes in headless Blender 5.2.4 (`asset_prep`).
 4. **`godot-and-unity`** — Controlling Godot 4.7 (`godot_editor`, `godot_export`) and Unity 6 with your own Unity ID (`unity_consent`, `unity_mcp`, `unity_build`).
 
 ## Extending with External 3D Asset MCPs & Community Skills
 
-Unreal Cloud already includes UE 5.9 MCP, Unity official MCP, Godot Editor control, Blender 5.2.4, `forma`, and Git LFS inside every cloud room—so external MCPs are **not** enabled by default.
+Unreal Cloud already includes UE 5.9 MCP, Unity official MCP, Godot Editor control, `web_assets` (live zero-login search & import from Poly Haven, ambientCG, Openverse, and public HTTPS URLs), Blender 5.2.4, `forma`, and Git LFS inside every cloud room—so external MCPs are **not** enabled by default.
 
 If you want to combine Unreal Cloud with external AI 3D generators (Tripo, Meshy, Itemsmith, Gobkit, Cozu, 3D Texel, etc.) or community Unreal Engine toolkits, see **[docs/ECOSYSTEM.md](./docs/ECOSYSTEM.md)** for opt-in setup notes.
 
