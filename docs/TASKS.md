@@ -5,7 +5,7 @@
 ## First Playable Checklist (Look → Motion → Action Feel → Enemies & Mission)
 
 - [ ] **Task 1 — Look & Atmosphere First ("Wow" Scene in ~5–10 Min)**
-  - Goal: Before booting a VM (free), shortlist 3–5 matching assets with `web_assets(action: "search")` and check `fab(action: "status")` on UE 5.9 (HDRI sky, PBR ground/wall materials, a real hero character from `kaykit`/`opengameart` or planned for `bonedry`, and 2–3 landmark props/weapons). Prefer ready-made meshes over primitive `forma` stand-ins. Right after `room_start`, batch-import them and stage a cohesive lit scene—not empty grey walls.
+  - Goal: Before booting a VM (free), shortlist 3–5 matching assets with `web_assets(action: "search")`, check `fab(action: "status")` on UE 5.9 (HDRI sky, PBR ground/wall materials, a real hero character from `kaykit`/`opengameart` or planned for `bonedry`, and 2–3 landmark props/weapons), **and stage any initial C++, Python, GDScript, or C# files via `file_write`** so you don't burn GPU time writing first drafts. Prefer ready-made meshes over primitive `forma` stand-ins. Right after `room_start`, batch-import in small groups (2–3 IDs, `1k`) and stage a cohesive lit scene—not empty grey walls.
   - Verify: `room_screenshot` (or `godot_editor shot`) shows a real-looking lit world with your character and props in frame, and share a `view_link` early so you can explore it in your browser.
 - [ ] **Task 2 — Movement & Full Motion States (~10–15 Min)**
   - Goal: Wire responsive controls, camera, and complete locomotion states on your real character (idle, walk/run, **jump/airborne/fall**, and aim/action stance—including upper-body pose blending when the player can act while moving). Use imported animations or procedural animations from `bonedry`.
@@ -19,8 +19,8 @@
 - [ ] **Task 5 — Custom Hero Props & Polish (Optional)**
   - Goal: Use `forma` (`preview: true`) / `hullyeah` / `bonedry` / `jolteon` / `asset_prep` only for bespoke architectural or custom props not available in `web_assets`/`fab` (avoid raw box/cylinder weapons with neon strips), and tune game feel (optionally with an opt-in skill such as `sakurai`).
   - Verify: Screenshot / `jolteon` preview confirms scale, materials, and lighting fit the scene.
-- [ ] **Task 6 — Save & Stop**
-  - Goal: Save all modified assets/scenes/levels, optionally sync with `github_sync`, and call `room_stop`.
+- [ ] **Task 6 — Save & Stop (Also Between Waiting Phases)**
+  - Goal: Save all modified assets/scenes/levels, optionally sync with `github_sync`, and call `room_stop` when done—or whenever pausing to wait for user feedback/decisions (after confirming via `room_status` that no one is actively playtesting).
   - Verify: `room_status` confirms the VM is stopped.
 
 ## Every-Checkpoint Quality Gate (Check Every 10–15 Min)

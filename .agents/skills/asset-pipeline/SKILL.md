@@ -32,7 +32,7 @@ When building a beginner's new prototype from scratch (skip if the user brought 
    - **Ground & Surfaces:** 1–2 PBR materials from `polyhaven` or `ambientcg` (`cobblestone`, `grass`, `stone`, `metal`)
    - **Hero Character & Motion:** 1 rigged character from `kaykit` or `opengameart` (or generate/import a static character mesh and animate it with `bonedry` `preview: true`)
    - **Landmarks & Props:** 2–3 recognizable world props from `kaykit` / `polyhaven` / `opengameart` (or `fab` / `forma`)
-2. **Batch-import immediately after `room_start`:** Pull up to 5 IDs per `web_assets(action: "import")` call at `resolution: "1k"` (fast).
+2. **Batch-import immediately after `room_start`:** Pull small batches (2–3 IDs at a time, max 5) per `web_assets(action: "import")` call at `resolution: "1k"` (fast) with PIE stopped. If an import times out or stalls the editor, check `editor_status` / `editor_dialog` right away and skip or isolate the slow asset instead of waiting 10+ minutes.
 3. **Stage, frame, and show:** Apply the HDRI/lighting, PBR ground, landmark props, and hero character, then capture `room_screenshot` (or `godot_editor shot`) and share a `view_link` before diving into deeper gameplay code.
 
 ## 3. `web_assets` Workflow (Search Free → Import Into Room)
@@ -47,6 +47,7 @@ When building a beginner's new prototype from scratch (skip if the user brought 
    - Direct HTTPS URL:
      `web_assets(action: "import", session_id: "<uuid>", url: "https://...", name: "hero_crate")`
    - Defaults: `resolution: "1k"` (fast—use `2k` or `4k` only for hero surfaces/skies), `target_path`: `/Game/WebAssets` (Unreal), `WebAssets` (Godot), `Assets/WebAssets` (Unity).
+   - Keep batches small (2–3 IDs is safer than 5 for heavy PBR packs) and ensure PIE is stopped in Unreal before importing. If a call times out, inspect `editor_status` / `editor_dialog` immediately rather than retrying blindly on a hung editor.
    - In Unreal Engine, `web_assets` downloads via `SourceAssets/WebAssets/`, auto-wires PBR textures into `M_*` materials, converts audio to WAV SoundWaves, and saves imported assets.
 
 ## 4. Where to Write Output Files for `forma` / `asset_prep` (Critical)

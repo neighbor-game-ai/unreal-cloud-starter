@@ -47,8 +47,8 @@ Check my Unreal Cloud connection with projects_list and room_status (do not star
 ## Step 3: How a Session Works
 
 1. **Pick an engine (if unsure):** See [docs/CHOOSING_AN_ENGINE.md](./docs/CHOOSING_AN_ENGINE.md) (UE 5.9 vs Godot 4.7 vs Unity 6).
-2. **Plan & shortlist free assets first (free):** Fill out [docs/GAME.md](./docs/GAME.md) and [docs/TASKS.md](./docs/TASKS.md) and search free CC0 assets (`web_assets`) before calling `room_start`.
+2. **Plan, shortlist free assets, and draft initial code first (free):** Fill out [docs/GAME.md](./docs/GAME.md) and [docs/TASKS.md](./docs/TASKS.md), search free CC0 assets (`web_assets`), and queue initial C++ / Python / GDScript / C# files via `file_write` before calling `room_start`.
 3. **See a real-looking world in the first 5–10 minutes, then check in every 10–15 minutes:** Right after `room_start`, your agent batch-imports the shortlisted sky, PBR surfaces, character, and landmark props, stages a lit scene, shows you a `room_screenshot`, and gives you a browser `view_link` right away. From there, it builds in short playable slices—**Look → Motion states (run/jump/aim) → Core action feel & SFX → Enemies & mission**—checking for leftover grey walls, cheap stand-ins, or missing animations at every checkpoint.
-4. **Save and stop when done:** Ask your agent to save all assets/scenes and call `room_stop` when you finish so billing stops immediately.
+4. **Save and stop when done (or when pausing for feedback):** Ask your agent to save all assets/scenes and call `room_stop` whenever you finish—or while taking a break to discuss next steps—so billing stops immediately.
 
 Need more prompt examples? See [docs/PROMPTS.md](./docs/PROMPTS.md).

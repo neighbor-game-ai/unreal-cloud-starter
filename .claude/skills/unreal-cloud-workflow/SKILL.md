@@ -15,26 +15,32 @@ Call non-billing tools first:
 
 Do **not** call `room_start` until the user confirms they want GPU work.
 
-## 2. Offline Text Editing (Free)
+## 2. Write Before Booting (Free Offline Staging)
 
-When only inspecting or editing source/config text files (`.cpp`, `.h`, `.cs`, `.gd`, `.ini`, `.uproject`, `project.godot`, etc.), stay stopped and use:
+Writing plans, C++, Python, GDScript, C#, or config files does **not** need a running GPU. Before calling `room_start`—or when entering a heavy code-writing / refactor phase—stay stopped and stage files offline for free:
 - `files_list(prefix?, project_id?, engine?)`
 - `file_read(path, project_id?, engine?)` → returns text and `sha256`
-- `file_write(path, text, base_sha256?, project_id?, engine?)` → queues edits to apply on next `room_start`
+- `file_write(path, text, base_sha256?, project_id?, engine?)` → queues edits to apply automatically on next `room_start`
+- `web_assets` (`sources` / `search` / `describe`) and `fab` (`status` / `search` / `details` / `library`) → shortlist assets before booting
+
+Batch as much planning and code drafting as possible before `room_start` so the running VM spends its time on builds, imports, and visual verification rather than idle thinking.
 
 ## 3. Starting and Working in a Room
 
 - Call `room_start(engine?, project_id?)` (`unreal`, `godot`, or `unity`; check [app.unrealcloud.ai](https://app.unrealcloud.ai/) for current hourly rates).
 - Startup takes ~3–5 minutes; poll `room_status(session_id)` until `running`.
+- **Don't thrash on short gaps:** Because booting takes ~3–5 minutes, do **not** stop the room during brief (<5 min) pauses between active tool calls. Instead, batch edits and builds cleanly while it is up, and stop only at natural pauses or when waiting on the user.
+- **Fail fast on stalls:** If an import or tool call times out, immediately check `editor_status` / `editor_dialog` to dismiss blocking dialogs or recover (e.g., restart a hung editor or skip a problematic asset) rather than burning 10–15 minutes retrying or waiting silently.
 - If a room is already active, `room_start` reuses it (`reused: true`) and returns its `session_id`.
 - To let the user inspect or playtest in their browser (desktop or phone), call `view_link(session_id)` (10-minute single-viewer link; pass `takeover: true` to replace an existing viewer). Aim for a playable checkpoint every **10–15 minutes** rather than running silently for 30–60 minutes.
-- **Do not interrupt an active human playtester:** Before restarting PIE, running `build_cpp`, or passing `takeover: true` on `view_link`, check `room_status` for an active viewer / recent input and wait or ask first.
+- **Do not interrupt an active human playtester:** Before restarting PIE, running `build_cpp`, stopping a room, or passing `takeover: true` on `view_link`, check `room_status` for an active viewer / recent input and wait or ask first.
 - Use `room_screenshot(session_id)` for visual verification, `room_record(session_id, ...)` to capture short 0.5–5s clips of animations/VFX/motion, and `room_input(session_id, actions)` only when UI input is needed.
 
 ## 4. Saving and Stopping
 
 1. Save all modified levels, scenes, and assets inside the engine **before** stopping—unsaved in-memory edits are lost on `room_stop`.
 2. Call `room_stop(session_id)` as soon as GPU work is done to halt billing and trigger cloud snapshot save.
+3. **Stop while waiting on the user:** When you pause to ask design questions, wait for feedback, or wait for the next instruction—and `room_status` confirms no human is actively playtesting via `view_link`—save and call `room_stop` instead of leaving the VM idling.
 
 ## 5. Optional GitHub Sync (`github_sync`)
 
