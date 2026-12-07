@@ -17,11 +17,11 @@
 | `.mcp.json` | Claude Code 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`・Streamable HTTP + OAuth 2.1） |
 | `.codex/config.toml` | Codex CLI 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`） |
 | `.cursor/mcp.json` | Cursor 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`） |
-| `AGENTS.md` | 各エージェント共通の基本ルール（課金防止・タスク別参照表・制作ループ・UE 5.9 の注意点） |
+| `AGENTS.md` | 各エージェント共通の基本ルール（VM 運用ルール・タスク別参照表・UE 5.9 の注意点） |
 | `CLAUDE.md` / `GEMINI.md` | 各エージェント用の入口（`AGENTS.md` を読み込み） |
 | `.claude/skills/`・`.agents/skills/` | 4 つの小さな Skills（VM 運用・UE 5.9 MCP・`web_assets`＋`forma`＋Blender アセット処理・Godot / Unity） |
 | `docs/CHOOSING_AN_ENGINE.md` | Unreal Cloud 上での UE 5.9・Godot 4.7・Unity 6（BYOL）選び方ガイド |
-| `docs/GAME.md`・`docs/TASKS.md` | 任意の 1 ページ企画メモ＆小さな実装チェックリスト（VM 起動前の整理用） |
+| `docs/GAME.md`・`docs/TASKS.md` | 任意の自由メモ＆タスクチェックリスト |
 | `docs/PROMPTS.md` | そのまま貼って使えるサンプルプロンプト集 |
 | `docs/ECOSYSTEM.md`・`docs/skills-catalog.json` | 外部 3D アセット系 MCP とオンデマンド導入できるコミュニティ Skills カタログ（`scripts/install-skill.mjs`） |
 
@@ -45,7 +45,7 @@
 接続できたら、まずこれを貼り付けてみてください：
 
 ```text
-まず VM は起動せずに projects_list と room_status で Unreal Cloud の接続確認をして。そのあと、どんなゲームを作りたいか聞いてからエンジンを選び、docs/GAME.md に1ページの企画メモを作って、合う無料素材を web_assets で探してから部屋を起動しよう。
+まず VM は起動せずに projects_list と room_status で Unreal Cloud の接続確認をして。今あるプロジェクトと状態を報告して、こちらの指示を待って。
 ```
 
 ### Claude Code

@@ -169,7 +169,7 @@ for (const readme of ["README.md", "README.ja.md"]) {
 const FORBIDDEN_PATTERNS = [
   { name: "possible secret token", re: /\b(sk_live_|sk_test_|ghp_|gho_|github_pat_|AIza[0-9A-Za-z_-]{20,})\b/ },
   { name: "removed UE third-person template reference", re: /\b(Lvl_ThirdPerson|TP_ThirdPerson)\b|\/Game\/ThirdPerson/i },
-  { name: "hardcoded hourly price", re: /\$\d+(?:\.\d+)?\s*(?:\/hr|per\s+hour)\b/i },
+  { name: "hardcoded price", re: /\$\d+(?:\.\d+)?\s*(?:\/hr|\/hour|\/min|per\s+hour|per\s+minute)\b/i },
 ];
 
 function walkAll(dir) {

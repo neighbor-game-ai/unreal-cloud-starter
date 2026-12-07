@@ -17,11 +17,11 @@ New to AI game dev or Unreal Cloud? Read **[START_HERE.md](./START_HERE.md)** fi
 | `.mcp.json` | Claude Code project MCP config (`https://mcp.unrealcloud.ai/mcp`, Streamable HTTP + OAuth 2.1) |
 | `.codex/config.toml` | Codex CLI project MCP config (`https://mcp.unrealcloud.ai/mcp`) |
 | `.cursor/mcp.json` | Cursor project MCP config (`https://mcp.unrealcloud.ai/mcp`) |
-| `AGENTS.md` | Shared operational rules for coding agents (VM cost safety, task routing, game-building loop, UE 5.9 quirks) |
+| `AGENTS.md` | Shared operational rules for coding agents (VM safety, task routing, UE 5.9 quirks) |
 | `CLAUDE.md` / `GEMINI.md` | Agent entry points importing `AGENTS.md` |
 | `.claude/skills/` & `.agents/skills/` | 4 small, focused skills (VM workflow, UE 5.9 MCP, `web_assets` + `forma` + Blender asset pipeline, Godot & Unity) |
 | `docs/CHOOSING_AN_ENGINE.md` | Decision tree comparing UE 5.9, Godot 4.7, and Unity 6 (BYOL) on Unreal Cloud |
-| `docs/GAME.md` & `docs/TASKS.md` | Optional 1-page game brief and vertical-slice checklist (plan before booting a GPU) |
+| `docs/GAME.md` & `docs/TASKS.md` | Optional freeform project notes and task checklist |
 | `docs/PROMPTS.md` | Copy-paste starter prompts for common tasks |
 | `docs/ECOSYSTEM.md` & `docs/skills-catalog.json` | Curated opt-in catalog of external 3D MCPs and on-demand community skills (`scripts/install-skill.mjs`) |
 
@@ -45,7 +45,7 @@ Clone this repository (or click **Use this template** on GitHub) and **open the 
 Once connected, paste this into your agent:
 
 ```text
-Check my Unreal Cloud connection with projects_list and room_status (do not start a VM yet). Then ask what kind of game I want to make, help me pick an engine and write a 1-page brief in docs/GAME.md, and shortlist matching free CC0 assets with web_assets before we start a room.
+Check my Unreal Cloud connection with projects_list and room_status (do not start a VM yet). Tell me what projects I have and wait for what I want to work on.
 ```
 
 ### Claude Code
@@ -111,7 +111,7 @@ Each skill is kept short and scoped to one area so it only activates when releva
 
 1. **`unreal-cloud-workflow`** — Non-billing status checks, starting/stopping cloud rooms, `view_link` browser streaming, `room_screenshot` / `room_record` verification, offline file editing (`files_list` / `file_read` / `file_write`), publishing playable Web builds (`web_publish` → `https://play.unrealcloud.ai/<id>/`, playable even after `room_stop`), and optional `github_sync` (Git + Git LFS).
 2. **`unreal-engine-mcp`** — Working efficiently with UE 5.9's 1,800+ `editor_tools`, `editor_status` / `editor_dialog` / `editor_python` / `blueprint_set_defaults`, Blueprint mutation vs. read-only DSL, C++ `build_cpp`, and WebAssembly/WebGPU export (`unreal_web_export`).
-3. **`asset-pipeline`** — Searching and importing free CC0 3D models, environments, vehicles, characters, PBR materials, HDRIs, audio, and direct HTTPS URLs with `web_assets` (KayKit, OpenGameArt, Poly Haven, ambientCG, Openverse) + `fab` (when connected), procedural props (`forma`), rigging/animation (`bonedry`), mesh optimization/preview (`hullyeah`, `jolteon`, `gltf_validate`), and headless Blender 5.2.4 (`asset_prep`).
+3. **`asset-pipeline`** — Searching and importing free CC0 3D models, 2D textures/sprites, PBR materials, HDRIs, audio, and direct HTTPS URLs with `web_assets` (KayKit, OpenGameArt, Poly Haven, ambientCG, Openverse) + `fab` (when connected), procedural props (`forma`), rigging/animation (`bonedry`), mesh optimization/preview (`hullyeah`, `jolteon`, `gltf_validate`), and headless Blender 5.2.4 (`asset_prep`).
 4. **`godot-and-unity`** — Controlling Godot 4.7 (`godot_editor`, `godot_export`) and Unity 6 with your own Unity ID (`unity_consent`, `unity_mcp`, `unity_build`).
 
 ## Extending with External 3D Asset MCPs & Community Skills

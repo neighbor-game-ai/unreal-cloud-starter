@@ -7,40 +7,40 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 ## 1. First Connection Check (Free — No VM Start)
 
 **English:**
-> Check my Unreal Cloud connection using `projects_list` and `room_status`. Do not start a VM yet. Tell me what projects I have and ask what I want to build.
+> Check my Unreal Cloud connection using `projects_list` and `room_status`. Do not start a VM yet. Tell me what projects I have and wait for what I want to work on.
 
 **日本語:**
 > `projects_list` と `room_status` で Unreal Cloud の接続確認をして。まだ VM は起動しないで、今あるプロジェクト一覧と状態を報告して。
 
 ---
 
-## 2. Start a New Game From Your Own Idea (Plan First, Then Visual Slice)
+## 2. Start a New Project From Your Idea (Free Before `room_start`)
 
 **English:**
-> Before starting a VM, help me plan my game in `docs/GAME.md` (I want to make `<your game idea—e.g., a city driving game / physics puzzle / cozy builder / 2D arcade / 3D world>`). Check what engine and asset requirements fit this game, shortlist matching free CC0 assets with `web_assets` (`action: "search"`), and show me the plan. Once I approve, create the project, start the room, build a recognizable first playable scene right away, and send me a `room_screenshot` and browser `view_link`.
+> Before starting a VM, let's talk through what I want to build: `<describe your idea in your own words>`. Suggest an engine and any setup or asset considerations if relevant, and wait for my go-ahead before creating a project or calling `room_start`.
 
 **日本語:**
-> まず VM は起動せずに、`docs/GAME.md` で作りたいゲーム（例：街のドライブゲーム・物理パズル・街づくり・2D アーケード・3D 探索など）の企画を一緒に整理して。このゲームに合うエンジンと必要な素材要件を確認し、無料の `web_assets`（`action: "search"`）で合いそうな素材の候補を出して。OK を出したらプロジェクトを作って部屋を起動し、最初の見栄えと手触りが分かるシーンを組んで `room_screenshot` とブラウザの `view_link` を出して。
+> まだ VM は起動せずに、作りたいもの（`<作りたいものを自由に書く>`）を一緒に整理して。必要ならエンジンの候補や進め方を提案して、こちらの OK が出てからプロジェクト作成と `room_start` を進めて。
 
 ---
 
 ## 3. Search & Import Free CC0 Web Assets (`web_assets`)
 
 **English:**
-> Before starting a VM, use `web_assets` (`action: "search"`) for free to find assets matching my scene—for example, a sunset HDRI sky, asphalt or cobblestone PBR materials (`polyhaven` / `ambientcg`), environment props, and matching sound effects (`openverse`). Show me the top picks; once I approve, start the room and import them in small batches into `/Game/WebAssets`.
+> Before starting a VM, use `web_assets` (`action: "search"`) for free to search for `<describe the models, textures, HDRIs, or audio you need>`. Show me the top candidates and licenses; once I pick what I want, download or import them.
 
 **日本語:**
-> まず VM を起動せずに無料で `web_assets`（`action: "search"`）を使い、今回のシーンに合う素材（例：夕焼けの HDRI 空、舗装や石畳の PBR マテリアル、背景小物、効果音など）を探して候補を見せて。OK を出したら部屋を起動して `/Game/WebAssets` に少しずつ取り込んで。
+> まず VM を起動せずに無料で `web_assets`（`action: "search"`）を使い、`<欲しいモデル・テクスチャ・HDRI・音などの内容>`を探して候補とライセンスを見せて。選んだものだけダウンロード／取り込みをして。
 
 ---
 
-## 4. Generate a 3D Prop with `forma` + Blender and Import to UE
+## 4. Generate a 3D Mesh with `forma` and Import to UE
 
 **English:**
-> In my running room, use `forma` to generate a stylized sci-fi crate with `preview: true` so we can inspect the 4-view render first. Once it looks good, export it to `SourceAssets/scifi_crate.glb`, import it into `/Game/Models`, place it in my map (e.g., `/Game/Maps/Main`), and save the asset and level.
+> In my running room, use `forma` to generate `<describe the object>` with `preview: true` so we can inspect the 4-view render first. Once it looks good, export it to `SourceAssets/<name>.glb`, import it into `/Game/Models`, place it in my map (e.g., `/Game/Maps/Main`), and save the asset and level.
 
 **日本語:**
-> 起動中の部屋で、`forma` を使って SF 風の木箱を作り、`preview: true` で 4 面プレビューを見せて。問題なければ `SourceAssets/scifi_crate.glb` に書き出して `/Game/Models` にインポートし、レベル（例: `/Game/Maps/Main`）に配置して保存して。
+> 起動中の部屋で、`forma` を使って `<作りたい形状>` を作り、`preview: true` で 4 面プレビューを見せて。問題なければ `SourceAssets/<name>.glb` に書き出して `/Game/Models` にインポートし、レベル（例: `/Game/Maps/Main`）に配置して保存して。
 
 ---
 
@@ -57,10 +57,10 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 ## 6. Godot 4.7 Quick Start
 
 **English:**
-> Create a Godot project called `Arcade2D`, start a Godot room, inspect the scene tree with `godot_editor`, and create a simple playable scene. Show me a viewport screenshot (`op: "shot"`).
+> Create a Godot project called `MyGodotProject`, start a Godot room, inspect the scene tree with `godot_editor`, and show me a viewport screenshot (`op: "shot"`).
 
 **日本語:**
-> `Arcade2D` という Godot プロジェクトを作って Godot の部屋を起動し、`godot_editor` でシンプルな遊べるシーンを作って。ビューポートのスクショ（`op: "shot"`）も見せて。
+> `MyGodotProject` という Godot プロジェクトを作って Godot の部屋を起動し、`godot_editor` でシーン構成を確認してビューポートのスクショ（`op: "shot"`）を見せて。
 
 ---
 
@@ -74,13 +74,13 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 
 ---
 
-## 8. Polish Game Feel with an Opt-In External Skill (e.g., `sakurai`)
+## 8. Install an Opt-In External Skill (e.g., `sakurai`)
 
 **English:**
-> Check `docs/skills-catalog.json` for a game-feel or UE5 best-practices skill that fits my current prototype. Ask my permission first (showing the upstream repo and license), install it into my user-level skills folder with `scripts/install-skill.mjs`, read it, and propose concrete improvements for my running Unreal Cloud level.
+> Check `docs/skills-catalog.json` for an external skill that fits what I'm working on. Ask my permission first (showing the upstream repo and license), install it into my user-level skills folder with `scripts/install-skill.mjs`, read it, and apply its guidance to my current project.
 
 **日本語:**
-> このゲームの手応え（演出・操作感・テンポ）を良くしたい。`docs/skills-catalog.json` に合う任意 Skill（例: `sakurai`）があれば、導入元のリポジトリとライセンスを確認させてからユーザー領域に入れて読み込み、今のレベルへの具体的な改善案を出して。
+> 今の制作に合う任意 Skill（例: `sakurai` 等）が `docs/skills-catalog.json` にあれば、導入元のリポジトリとライセンスを確認させてからユーザー領域に入れて読み込み、今のプロジェクトへの改善案を出して。
 
 ---
 

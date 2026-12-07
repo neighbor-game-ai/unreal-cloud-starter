@@ -3,6 +3,15 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-07.4] — Remove Fixed Templates, Option Lists & Prescribed Build Order
+
+### Changed
+- **Removed fixed molds and genre lists across docs and skills:**
+  - `docs/GAME.md`: Replaced preset camera/style option lists, fixed 4-step loop, fixed asset buckets, and example lists with a minimal, freeform optional scratchpad.
+  - `docs/TASKS.md`: Replaced the prescribed Task 1–6 sequence and vertical-slice checklist with a blank optional task list plus cloud-ops save/stop reminders.
+  - `AGENTS.md`: Replaced the fixed 4-stage "Working From Scratch" pipeline and genre list with concise, non-prescriptive creator collaboration principles, and updated the task-routing table so `docs/GAME.md` / `docs/TASKS.md` are never imposed.
+  - `START_HERE.md`, `docs/PROMPTS.md`, `docs/CHOOSING_AN_ENGINE.md`, `README.md`, `README.ja.md`, and bundled skills (`asset-pipeline`, `unreal-engine-mcp`, `unreal-cloud-workflow`, `godot-and-unity`): Removed remaining genre lists, fixed asset categories, and prescribed kickoff ceremonies so creators can build in any direction or order.
+
 ## [2026-12-07.3] — Minimal Blank C++ UE 5.9 Starter Alignment
 
 ### Changed

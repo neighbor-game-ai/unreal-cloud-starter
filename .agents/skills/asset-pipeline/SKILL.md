@@ -1,6 +1,6 @@
 ---
 name: asset-pipeline
-description: Search and import free CC0 web assets (web_assets: KayKit, OpenGameArt, Poly Haven, ambientCG, Openverse, or direct HTTPS URLs), Fab/Megascans (fab), generate procedural 3D props (forma), rig/animate (bonedry), optimize/preview (hullyeah, jolteon, gltf_validate), and convert/merge meshes in headless Blender 5.2.4 (asset_prep), then import cleanly into Unreal Engine, Godot, or Unity. Use when sourcing 3D models, vehicles, environments, characters, PBR materials, HDRIs, or audio, creating or rigging meshes, pre-processing large packs, or converting GLB/FBX/OBJ.
+description: Search and import free CC0 web assets (web_assets: KayKit, OpenGameArt, Poly Haven, ambientCG, Openverse, or direct HTTPS URLs), Fab/Megascans (fab), generate procedural 3D props (forma), rig/animate (bonedry), optimize/preview (hullyeah, jolteon, gltf_validate), and convert/merge meshes in headless Blender 5.2.4 (asset_prep), then import cleanly into Unreal Engine, Godot, or Unity. Use when sourcing 3D models, 2D textures/sprites, PBR materials, HDRIs, or audio, creating or rigging meshes, pre-processing large packs, or converting GLB/FBX/OBJ.
 ---
 
 # Cloud 3D Asset Pipeline (`web_assets` + `fab` + `forma` + `bonedry` + Blender `asset_prep`)
@@ -24,16 +24,12 @@ Every Unreal Cloud room (Unreal, Godot, and Unity) includes **`web_assets`** (li
 - **`gltf_validate`** — Khronos glTF 2.0 validator to verify `.glb`/`.gltf` integrity before engine import.
 - **`asset_prep` (Blender 5.2.4 headless `bpy`)** — Best for inspecting object/polygon counts, joining/merging multi-part environment meshes, format conversion (GLB ↔ FBX ↔ OBJ), axis/scale/pivot normalization, or custom `bpy` mesh scripts.
 
-## 2. Sourcing & Staging Assets for Your Game (Genre-Agnostic)
+## 2. Sourcing & Importing Cleanly
 
-Never force a fixed asset list onto a creator's game—shortlist only what *this specific game* needs (skip if the user brought their own assets or requested a greybox):
-1. **Verify engine/genre requirements first (free, offline):**
-   - Check technical requirements before downloading (e.g., **UE Chaos Vehicle** requires a skeletal mesh with wheel bones; physics-heavy props need clean convex colliders via `hullyeah`; animated characters need compatible rigs via `kaykit`/`bonedry`; 2D games need sprites/tiles).
-2. **Shortlist & download offline before `room_start` (free):**
-   - Run targeted `web_assets(action: "search")` / `fab(action: "search")` calls for whatever the game calls for: backdrop/lighting (HDRI or palette), surfaces/environment, focal subject(s) (vehicle, board, building, machine, unit, character, etc.), and supporting props/audio.
-3. **Import in small batches & verify visually:**
-   - Import in small batches (2–3 IDs at a time, `resolution: "1k"`) with PIE stopped. If an import stalls for 2–3 minutes, check `editor_status` + `room_screenshot` immediately instead of waiting 10+ minutes.
-   - Stage the core space and focal subject(s), capture `room_screenshot` (or `godot_editor shot`), and share a `view_link` early so the creator can steer direction.
+Only fetch assets the project actually needs (skip if the user brought their own assets or does not need external ones):
+1. **Check technical requirements first (free, offline):** Verify what the target engine and subsystem expect before downloading (e.g., required rig/skeleton structure, collision hulls, scale/axis orientation, or supported file formats).
+2. **Search & prepare offline before `room_start` (free):** Run `web_assets(action: "search")` / `fab(action: "search")` and any `forma` / `hullyeah` / `bonedry` / `asset_prep` work without a GPU VM (`session_id` omitted).
+3. **Import in small batches & verify visually:** Import 2–3 assets at a time (default `resolution: "1k"`) with PIE stopped. If an import stalls for 2–3 minutes, check `editor_status` + `room_screenshot` immediately instead of waiting 10+ minutes.
 
 ## 3. `web_assets` Workflow (Search Free → Import)
 

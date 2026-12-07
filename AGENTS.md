@@ -1,6 +1,6 @@
 # AGENTS.md — Unreal Cloud Workspace Guide
 
-> Starter version: `2026-12-07.3` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
+> Starter version: `2026-12-07.4` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
 
 This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) via MCP (Streamable HTTP + OAuth 2.1).
 Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each room includes Blender 5.2.4, `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `web_assets` (free live CC0 web asset search & import), `fab` (Fab/Megascans when connected), and Git LFS out of the box.
@@ -45,7 +45,7 @@ Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each
 ## Critical Engine Quirks
 
 - **Unreal Engine 5.9 (`editor_tools` & known pitfalls)**:
-  - **Minimal Blank C++ starter & verified saves:** New UE 5.9 projects start from a minimal, genre-agnostic Blank C++ project (`Empty`, `Source/Empty`, writable default map `/Game/Maps/Main`). Edit `/Game/Maps/Main` directly or create your own map (updating Startup/Default Map and `MapsToCook`), and always verify `save_current_level()` returns `True` (read-only maps silently return `False`).
+  - **Minimal Blank C++ starter & verified saves:** New UE 5.9 projects start from a minimal Blank C++ project (`Empty`, `Source/Empty`, writable default map `/Game/Maps/Main`). Edit `/Game/Maps/Main` directly or create your own map (updating Startup/Default Map and `MapsToCook`), and always verify `save_current_level()` returns `True` (read-only maps silently return `False`).
   - **C++ after VM restart:** After `room_stop` → `room_start`, verify custom C++ classes load (if they silently fall back to default Pawn/Camera, run `build_cpp` once).
   - **2nd `build_cpp` hang in the same VM:** If the editor freezes after a rebuild (frame counter stops advancing / `editor_status` stays `busy` for >3 min), restart the VM (`room_stop` → wait until stopped → `room_start`).
   - **Large environment packs:** Inspect/count/merge multi-part assets in Blender (`asset_prep`) or `hullyeah` before importing into UE to avoid multi-hour distance-field / Mesh Card builds.
@@ -55,7 +55,7 @@ Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each
   - **PIE & C++ build hygiene**: stop PIE (`StopPIE`) before importing or saving assets; `build_cpp` compiles with `-Werror` (warnings fail the build).
 - **3D Assets (`forma` / `asset_prep`)**:
   - Write generated or converted meshes under `SourceAssets/` inside the project directory (never directly under `Content/`, which triggers modal auto-import dialogs), then import and save.
-  - Verify engine-specific asset requirements *before* importing (e.g., UE Chaos Vehicle requires a skeletal mesh with wheel bones; physics props need clean colliders).
+  - Verify engine-specific asset requirements *before* importing (such as required rigs/skeletons, collision hulls, scale/axis, or supported file formats).
 - **Unity 6 (`unity_consent`)**:
   - If `room_status` reports `unity.state == "needs_consent"`, ask the user explicitly before calling `unity_consent(accept: true)`.
 
@@ -65,23 +65,20 @@ Keep this file compact (under 150 lines). Do not bulk-read docs or skills at sta
 
 | Task | Read before acting |
 |---|---|
-| Starting a brand-new game from an idea | `docs/GAME.md`, `docs/TASKS.md`, and `docs/CHOOSING_AN_ENGINE.md` (if engine is undecided) |
+| Choosing an engine (UE 5.9 / Godot 4.7 / Unity 6) | `docs/CHOOSING_AN_ENGINE.md` |
+| Optional freeform project notes or task checklist | `docs/GAME.md`, `docs/TASKS.md` (use or delete freely) |
 | VM start/stop, stall recovery, offline edits, `view_link`, `github_sync` | `.agents/skills/unreal-cloud-workflow/SKILL.md` (or `.claude/skills/...`) |
 | Headless / no-browser OAuth (Device Code & `refresh_token`) | `docs/AUTH_HEADLESS.md` |
 | Unreal Engine 5.9 `editor_tools`, Blueprints, Python, C++ | `.agents/skills/unreal-engine-mcp/SKILL.md` |
 | Free web assets (`web_assets`), `fab`, `forma`, or Blender prep (`asset_prep`) | `.agents/skills/asset-pipeline/SKILL.md` |
 | Godot 4.7 or Unity 6 (BYOL) workflows | `.agents/skills/godot-and-unity/SKILL.md` |
-| Game-feel / design review (e.g., `sakurai`), UE5 GAS/PCG, or external 3D MCPs/skills | `docs/skills-catalog.json` and `docs/ECOSYSTEM.md` |
+| External 3D MCPs or opt-in community skills (e.g., `sakurai`, UE5 GAS/PCG) | `docs/skills-catalog.json` and `docs/ECOSYSTEM.md` |
 
-## Working From Scratch (Genre-Agnostic)
+## Working With Creators
 
-Never force a creator's game into a fixed template or assume a specific genre (creators build driving games, puzzles, sims, strategy games, visual/architectural spaces, physics sandboxes, 2D arcades, character action, and anything else):
-1. **Align & prep before booting a GPU (free):** Clarify what the creator wants to build (concept, camera/controls, art direction, engine—offer sensible defaults if they say "you pick"). Optionally capture a 1-page brief in `docs/GAME.md` and short milestones in `docs/TASKS.md`. Check engine/asset requirements for *this specific game* up front, shortlist only assets that fit the concept (`web_assets` / `fab`), and draft initial code/scripts before `room_start`.
-2. **Stage a recognizable first slice early (~5–10 min after `room_start`):** Only call `room_start` once the user approves. Unless the user asked for a greybox, import/build the core setting and focal subject(s) that match the game's actual style, verify visually with `room_screenshot` (or `godot_editor shot`), and share a `view_link` early so the creator can see and steer the direction right away.
-3. **Iterate in 10–15 min playable slices:** Build in short vertical slices tailored to the game's actual core loop—never run silently for 30–60 minutes. At each checkpoint, verify there are no unintended placeholders or broken saves, share a `view_link` or visual check, and report what works, what is still rough, and what needs human playtesting.
-4. **Playtest, Web publish & clean stop:** Use `view_link` for mid-session checks. At playable milestones, proactively offer Web export + `web_publish` (`https://play.unrealcloud.ai/<id>/`, playable after `room_stop`). Save all modified assets/scenes/levels (verify saves succeeded), and call `room_stop` when done or waiting on user feedback (once no viewer is active).
-
-**Direct technical request or bringing your own assets?** Skip the kickoff ceremony completely—execute the user's instruction directly.
+- **Follow the creator's lead — no fixed mold:** Never assume a genre, camera, art style, asset structure, or build order. Execute direct requests immediately; if a request is open-ended, ask only what is needed to start (such as which engine to use if undecided) rather than forcing a multi-step planning ceremony.
+- **Keep feedback loops short:** Do not run silently for 30–60 minutes. Verify changes visually (`room_screenshot` or `godot_editor shot`) and share a browser `view_link` whenever live inspection or playtesting helps.
+- **Offer Web publishing when sharing helps:** When the creator wants to share a build or test it later without keeping a VM running, offer Web export + `web_publish` (`https://play.unrealcloud.ai/<id>/`).
 
 ## Optional Skills & Global Install
 

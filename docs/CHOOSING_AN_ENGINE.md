@@ -5,10 +5,10 @@ Unlike local setups—where Unreal Engine requires a 50+ GB install and a dedica
 ## Quick Decision Tree
 
 ```text
-Do you want high-end 3D visuals (Lumen, Nanite, AAA lighting) or Blueprint/C++ workflows?
+Do you want high-end 3D rendering (Lumen, Nanite) or Unreal Blueprint/C++ workflows?
   └─ yes → Unreal Engine 5.9  (1,800+ typed MCP editor_tools, built-in C++ builds)
 
-Do you want 2D, stylized 3D, plain-text scenes, fast iteration, or a browser (Web) export?
+Do you want 2D or lightweight 3D, plain-text scenes, fast iteration, or a quick browser (Web) export?
   └─ yes → Godot 4.7  (lightweight cloud runtime, text-based .tscn/.gd files, Web export)
 
 Do you already work in Unity / C# and have your own Unity ID?
@@ -19,7 +19,7 @@ Do you already work in Unity / C# and have your own Unity ID?
 
 | | Unreal Engine 5.9 | Godot 4.7 | Unity 6 (BYOL) |
 |---|---|---|---|
-| **Best for** | 3D action, photoreal/stylized 3D, UE Blueprints & C++ | 2D games, lightweight 3D, game jams, Web exports | C# teams, existing Unity assets/workflows |
+| **Strengths** | High-end 3D rendering (Lumen/Nanite), Blueprints & C++, Fab/Megascans | 2D & lightweight 3D, plain-text scenes (`.tscn`/`.gd`), fast Web export | C# scripting, existing Unity projects & packages |
 | **Cloud MCP tools** | `editor_tools` (1,800+ tools), `build_cpp`, `unreal_web_export` | `godot_editor` (tree, GDScript `run`, `shot`), `godot_export` | `unity_mcp`, `unity_build` |
 | **Web publish (`web_publish`)** | WebAssembly/WebGPU (`unreal_web_export`, ~5–15 min first build) → `play.unrealcloud.ai/<id>/` | Fast Web export (`godot_export`) → `play.unrealcloud.ai/<id>/` | WebGL (`unity_build`) → `play.unrealcloud.ai/<id>/` |
 | **Offline text edits (free)** | C++ (`Source/`), config (`.ini`), docs | Almost everything (`.gd`, `.tscn`, `.tres`, `project.godot`) | C# scripts (`Assets/Scripts/`), config, docs |
