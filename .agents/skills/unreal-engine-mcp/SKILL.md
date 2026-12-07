@@ -10,6 +10,7 @@ Inside an Unreal Engine room, you have both **`editor_tools`** (1,800+ typed UE 
 - `editor_dialog(session_id, ...)` — list or dismiss blocking modal dialogs (e.g., "Restore Packages", "Save Content"). Note: normal windows like Message Log, Content Browser, or the splash screen can occasionally be flagged as `dialog_blocking`—verify with `room_screenshot` before assuming a modal is blocking.
 - `editor_python(session_id, code)` — flat shortcut for `PythonScriptingTools.execute_python` without nested JSON.
 - `blueprint_set_defaults(session_id, ...)` — atomically set Blueprint CDO properties, compile, and save in one call.
+- `editor_workers(session_id, action, ...)` — launch 1–6 parallel headless UE workers inside the same room, toggle GUI/offscreen mode, merge changes locally in milliseconds, or run one-shot `-run=pythonscript` jobs.
 
 ## 1. Known UE 5.9 Pitfalls (Check First!)
 
@@ -73,7 +74,17 @@ Only call `action: "list"` when searching for an unfamiliar toolset.
 - The first Wasm build takes ~5–15 minutes (`RunUAT BuildCookRun -platform=Wasm`), so use `view_link` / `room_screenshot` for quick mid-iteration checks and reserve `unreal_web_export` for milestones.
 - Once `state == "ok"`, call `web_publish(session_id, title?, publish_id?)` to get a public playable URL (`https://play.unrealcloud.ai/<id>/`) that continues working after `room_stop`.
 
-## 7. Verification & Saving
+## 7. Parallel Headless Workers & GUI Mode (`editor_workers`)
+
+When multiple subagents work on the same UE 5.9 project simultaneously, use `editor_workers` inside your single room rather than starting separate rooms:
+- **Pure headless parallel mode (no GUI needed yet):** Call `room_start(mode: "headless", wait_until: "running")` or `editor_workers(session_id, action: "start", count: 4, stop_gui: true)` to gracefully stop the GUI editor (freeing RAM/VRAM/CPU) and launch up to **6** isolated headless workers (`-nullrhi -unattended`, capped to `t.MaxFPS 5` when idle).
+- **GUI + headless mode:** Keep the GUI editor running and launch up to **4** headless workers alongside it (`stop_gui: false`).
+- **Offscreen rendering & one-shot scripts:** Pass `mode: "offscreen"` (`-RenderOffScreen -unattended`) when windowless GPU rendering is needed, or use `action: "run_script"` to execute a one-shot `-run=pythonscript` job and exit immediately.
+- **Parallel subagent routing:** Assign each subagent a `worker_id` (`"w1"`, `"w2"`, ...) and a non-overlapping asset path `scope` (or separate OFPA actors in a World Partition map). Subagents pass `worker_id` to `editor_tools`, `editor_python`, and `blueprint_set_defaults` concurrently.
+- **Conflict-free local merge:** Call `editor_workers(session_id, action: "merge", stop_after?: true)` to automatically save dirty packages on each worker (`save_dirty_packages(True, True)`), check for conflicts (`conflict_policy: "abort"` by default), copy non-overlapping `.uasset`/OFPA files into the main project in milliseconds, and refresh the GUI `AssetRegistry`.
+- **Switch GUI on/off & hygiene:** Use `action: "gui_start"` when you need `view_link`, `room_screenshot`, or PIE playtesting (respecting active human viewers before `gui_stop`). Always merge and stop workers before `build_cpp` or `room_stop` (temp worker clones are not persisted across `room_stop`).
+
+## 8. Verification & Saving
 
 - Use `EditorAppToolset.CaptureEditorImage` or `room_screenshot` to visually verify scene changes, and `LogsToolset.GetLogEntries` to check for runtime/PIE errors.
 - Save modified assets and levels (confirming `save_current_level()` returned `True`) before calling `room_stop`.

@@ -1,6 +1,6 @@
 # AGENTS.md — Unreal Cloud Workspace Guide
 
-> Starter version: `2026-12-07.4` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
+> Starter version: `2026-12-07.5` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
 
 This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) via MCP (Streamable HTTP + OAuth 2.1).
 Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each room includes Blender 5.2.4, `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `web_assets` (free live CC0 web asset search & import), `fab` (Fab/Megascans when connected), and Git LFS out of the box.
@@ -35,7 +35,7 @@ Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each
 | Room lifecycle | `room_start`, `room_status`, `room_stop`, `view_link`, `room_screenshot`, `room_record`, `room_input` | Startup ~3–5 min. `idle_timeout_minutes` (5–60). `view_link` (`ttl_minutes` 1–1440; `action: "status"` checks viewers). `room_record` captures 0.5–5s clips. |
 | Web export & publish | `unreal_web_export`, `godot_export`, `unity_build`, `web_publish` | Publish a public playable URL (`https://play.unrealcloud.ai/<id>/`) that works after `room_stop`. First UE Wasm export takes ~5–15 min (use at milestones). |
 | Files (offline/online) | `files_list`, `file_read`, `file_write` | UTF-8 text files; pass `base_sha256` for safe updates. New projects need an initial save before offline writes. |
-| Unreal Engine 5.9 | `editor_tools`, `editor_status`, `editor_dialog`, `editor_python`, `blueprint_set_defaults`, `build_cpp`, `build_status` | 1,800+ typed Editor tools (`list` → `describe` → `call`), non-blocking status/dialog handling, flat Python shortcut, atomic BP defaults. |
+| Unreal Engine 5.9 | `editor_tools`, `editor_status`, `editor_dialog`, `editor_python`, `blueprint_set_defaults`, `editor_workers`, `build_cpp`, `build_status` | 1,800+ typed Editor tools (`list` → `describe` → `call`), non-blocking status/dialog handling, flat Python shortcut, atomic BP defaults, and 1-VM parallel headless workers + GUI toggle. |
 | Web Assets & Fab | `web_assets`, `fab` | Free offline search & download (`kaykit`, `opengameart`, `polyhaven`, `ambientcg`, `openverse`; EN/JA) + direct HTTPS URL import. `fab` searches/installs Fab & Megascans when connected. |
 | 3D Asset Prep (offline/online) | `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `asset_prep` | Work without a GPU VM when `session_id` is omitted: `forma` (CAD/mesh), `hullyeah` (decimate/UV/LOD/collision), `bonedry` (rig/anim), `jolteon` (PBR PNG preview), `gltf_validate`, `asset_prep` (Blender 5.2.4 `bpy`). |
 | Godot 4.7 | `godot_editor`, `godot_export` | Scene tree, GDScript `run`, viewport `shot`, Web export. |
@@ -53,6 +53,7 @@ Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each
   - **Do not use `BlueprintToolsets.BlueprintDslToolset.Write`** on UE 5.9 preview (upstream crash in `FBlueprintNodeTemplateCache`); use `BlueprintToolsets.BlueprintToolset` to mutate Blueprints, and `BlueprintDslToolset.Read` only to inspect.
   - **`PythonScriptingTools.execute_python`**: only the last expression value is returned (`print()` is not returned); top-level imports only; use `await asyncio.sleep` / `asyncio.create_subprocess_exec` instead of blocking `time.sleep` or `subprocess.run`.
   - **PIE & C++ build hygiene**: stop PIE (`StopPIE`) before importing or saving assets; `build_cpp` compiles with `-Werror` (warnings fail the build).
+  - **Parallel headless workers in 1 VM (`editor_workers`)**: run up to 6 headless UE workers (`-nullrhi`, `stop_gui: true`) or up to 4 alongside GUI inside a single room; subagents target `worker_id: "w1".."w6"` on `editor_tools`/`editor_python`/`blueprint_set_defaults` across non-overlapping paths or OFPA actors, then run `editor_workers(action: "merge")` before `build_cpp` or `room_stop` (toggle GUI back on with `gui_start` when visual checks or PIE are needed).
 - **3D Assets (`forma` / `asset_prep`)**:
   - Write generated or converted meshes under `SourceAssets/` inside the project directory (never directly under `Content/`, which triggers modal auto-import dialogs), then import and save.
   - Verify engine-specific asset requirements *before* importing (such as required rigs/skeletons, collision hulls, scale/axis, or supported file formats).

@@ -3,6 +3,11 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-07.5] — Single-Room Parallel Headless UE Workers & GUI Toggle
+
+### Added
+- Documented `editor_workers` and `worker_id` routing (`editor_tools`, `editor_python`, `blueprint_set_defaults`) across `AGENTS.md` and the `unreal-engine-mcp` skill for running up to 6 headless UE 5.9 workers (or GUI + up to 4 workers), switching GUI/offscreen modes, running one-shot `-run=pythonscript` tasks, and performing conflict-checked local millisecond merges inside a single room.
+
 ## [2026-12-07.4] — Remove Fixed Templates, Option Lists & Prescribed Build Order
 
 ### Changed
