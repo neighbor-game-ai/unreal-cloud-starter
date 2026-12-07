@@ -1,6 +1,6 @@
 # AGENTS.md — Unreal Cloud Workspace Guide
 
-> Starter version: `2026-12-07.5` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
+> Starter version: `2026-12-07.6` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
 
 This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) via MCP (Streamable HTTP + OAuth 2.1).
 Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each room includes Blender 5.2.4, `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `web_assets` (free live CC0 web asset search & import), `fab` (Fab/Megascans when connected), and Git LFS out of the box.
@@ -40,6 +40,7 @@ Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each
 | 3D Asset Prep (offline/online) | `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `asset_prep` | Work without a GPU VM when `session_id` is omitted: `forma` (CAD/mesh), `hullyeah` (decimate/UV/LOD/collision), `bonedry` (rig/anim), `jolteon` (PBR PNG preview), `gltf_validate`, `asset_prep` (Blender 5.2.4 `bpy`). |
 | Godot 4.7 | `godot_editor`, `godot_export` | Scene tree, GDScript `run`, viewport `shot`, Web export. |
 | Unity 6 (BYOL) | `unity_mcp`, `unity_consent`, `unity_retry`, `unity_build`, `build_status` | User signs in with their own Unity ID first (`unity.state == "editor_open"`). |
+| Guides (offline/online) | `guide`, MCP resources `unreal-cloud://guides/*` | Free, instant on-demand tips & pitfalls by topic or keyword (`index`, `workflow`, `ue-parallel`, `ue-pitfalls`, `ue-scripting`, `assets`, `godot-unity`, `web-publish`, `headless-auth`, `engines`)—works even without this starter repo. |
 | GitHub (offline/online) | `github_sync` | Optional per-project Git + Git LFS sync (works offline or in-room for multi-GB transfers). |
 
 ## Critical Engine Quirks

@@ -3,6 +3,11 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-07.6] — On-Demand MCP Guides & Resources
+
+### Added
+- Documented the free, instant `guide` MCP tool (`topic` / `query`) and standard MCP resources (`unreal-cloud://guides/*`) in `AGENTS.md`—creators' AI agents can now fetch situational tips, pitfalls, and parallel worker recipes directly from Unreal Cloud MCP even when they do not clone this starter repository.
+
 ## [2026-12-07.5] — Single-Room Parallel Headless UE Workers & GUI Toggle
 
 ### Added
