@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 
 const ROOT = resolve(new URL("..", import.meta.url).pathname);
@@ -42,6 +43,8 @@ for (const rel of [".mcp.json", ".cursor/mcp.json"]) {
   }
   for (const doc of [
     "START_HERE.md",
+    "CHANGELOG.md",
+    "docs/AUTH_HEADLESS.md",
     "docs/CHOOSING_AN_ENGINE.md",
     "docs/GAME.md",
     "docs/TASKS.md",
@@ -49,6 +52,7 @@ for (const rel of [".mcp.json", ".cursor/mcp.json"]) {
     "docs/ECOSYSTEM.md",
     "docs/skills-catalog.json",
     "scripts/install-skill.mjs",
+    "scripts/install-global.mjs",
     ".github/workflows/verify.yml",
   ]) {
     try {
@@ -112,6 +116,40 @@ for (const rel of agentSkillFiles) {
     });
   } catch (err) {
     errors.push(`docs/skills-catalog.json / install-skill.mjs check failed: ${err.message}`);
+  }
+}
+
+// 3c. Smoke-test scripts/install-global.mjs against an isolated temp home
+{
+  const tmpHome = mkdtempSync(join(tmpdir(), "uc-global-verify-"));
+  try {
+    const env = { ...process.env, UNREAL_CLOUD_SKILL_HOME: tmpHome };
+    execFileSync(process.execPath, [join(ROOT, "scripts/install-global.mjs"), "--target", "all"], {
+      env,
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    for (const t of [".claude", ".agents", ".gemini"]) {
+      check(
+        existsSync(join(tmpHome, t, "skills", "unreal-cloud-workflow", "SKILL.md")),
+        `install-global.mjs did not install skills into ${t}/skills`
+      );
+    }
+    check(
+      existsSync(join(tmpHome, ".unreal-cloud-starter", "AGENTS.md")),
+      "install-global.mjs did not install .unreal-cloud-starter/AGENTS.md"
+    );
+    execFileSync(process.execPath, [join(ROOT, "scripts/install-global.mjs"), "--remove", "--target", "all"], {
+      env,
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    check(
+      !existsSync(join(tmpHome, ".unreal-cloud-starter")),
+      "install-global.mjs --remove did not clean up .unreal-cloud-starter"
+    );
+  } catch (err) {
+    errors.push(`install-global.mjs check failed: ${err.message}`);
+  } finally {
+    rmSync(tmpHome, { recursive: true, force: true });
   }
 }
 

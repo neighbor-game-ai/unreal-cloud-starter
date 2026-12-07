@@ -1,31 +1,33 @@
 # Game Brief (Optional 1-Page Plan)
 
-> *Optional template. Keeping a 1-page brief before calling `room_start` helps your AI agent stay focused, prevents feature sprawl, and saves cloud GPU time. Delete this file if you prefer to work freeform.*
+> *Optional template. Keeping a 1-page brief before calling `room_start` helps your AI agent stay focused, prevents feature sprawl, and saves cloud GPU time. Adapt or delete any section that does not fit your game.*
 
 ## 1. Pitch
-- **Working title:** `<e.g., Dusk Angler>`
+- **Working title:** `<e.g., Harbor Drift / Tileforge / Orbital Delivery>`
 - **One-line idea:** `<What the player does and why it's fun>`
 - **Engine:** `<Unreal Engine 5.9 | Godot 4.7 | Unity 6>` (see [CHOOSING_AN_ENGINE.md](./CHOOSING_AN_ENGINE.md))
 - **Cloud project name:** `<Unreal Cloud project name>`
 
-## 2. Core Loop (First 60 Seconds)
-1. `<Spawn / objective>`
-2. `<Core action & feedback>`
-3. `<Challenge / win or fail state>`
-4. `<Restart or progression loop>`
+## 2. Core Loop
+1. `<Starting state / goal or sandbox setup>`
+2. `<Primary player interaction & immediate feedback>`
+3. `<Challenge, progression, win/fail state, or creative loop>`
+4. `<Restart or next-round flow>`
 
-## 3. Controls & Camera
-- **Camera:** `<First-person | Third-person | Top-down | Side-view>`
-- **Controls:** `<WASD move, Space jump, Mouse look/click, etc.>`
+## 3. Camera, Controls & Feel
+- **Camera:** `<First-person | Third-person | Top-down | Isometric | Chase | Fixed | 2D>`
+- **Controls:** `<Keyboard / Mouse / Steering / Point-and-click / Drag-and-drop / etc.>`
+- **Key feel notes:** `<e.g., snappy handling, weighty physics, tactile UI, calm atmosphere>`
 
-## 4. Visual Style & Assets
-- **Look:** `<Low-poly stylized | Fantasy adventure | Sci-fi | Pixel 2D | Realistic>`
-- **Asset source:** `<Free CC0 via web_assets (KayKit, OpenGameArt, Poly Haven, ambientCG, Openverse) / Fab (when connected) / forma / bonedry / own assets>`
-- **First-Impression Asset Shortlist (search free before `room_start`):**
-  - **Sky / Mood (HDRI):** `<e.g., polyhaven:belfast_sunset_puresky>`
-  - **Ground & Surfaces (PBR):** `<e.g., polyhaven:cobblestone_floor_04>`
-  - **Hero Character & Motion:** `<e.g., kaykit:... or static mesh + bonedry walk_cycle>`
-  - **Landmark Props (2–3):** `<e.g., kaykit:... / polyhaven:... / forma custom prop>`
+## 4. Visual Style, Assets & Engine Requirements
+- **Look & mood:** `<Realistic | Stylized | Minimalist | Pixel 2D | Architectural | Abstract>`
+- **Asset source:** `<Free CC0 via web_assets / Fab (when connected) / forma / bonedry / own assets>`
+- **Key assets needed (search free before `room_start`):**
+  - **Backdrop / Lighting / Space:** `<e.g., HDRI sky, studio lighting, 2D palette, city block>`
+  - **Environment / Surfaces:** `<e.g., PBR road/ground/floor materials, board/grid, terrain>`
+  - **Focal Subject(s):** `<Whatever the game centers on: vehicle, board, machine, building, unit, character, etc.>`
+  - **Supporting Props, UI & Audio:** `<Props, icons/HUD, SFX/ambience>`
+- **Engine / asset requirements to verify up front:** `<e.g., skeletal wheel bones for UE Chaos Vehicle, clean collision hulls, tilemap resolution, rigged animations, etc.>`
 
 ## 5. Out of Scope (For First Playable)
-- `<List things to leave for later: e.g., multiplayer, save slots, inventory UI, 10 levels>`
+- `<List things to leave for later: e.g., multiplayer, save slots, settings menu, 10 levels>`

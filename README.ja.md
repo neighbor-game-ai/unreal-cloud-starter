@@ -10,7 +10,10 @@
 
 | パス | 役割 |
 |---|---|
-| `START_HERE.md` | 初心者向けの3ステップ導入ガイド（ルートを開く→接続→最初のひと言） |
+| `START_HERE.md` | 初心者向けの3ステップ導入ガイド（ルートを開く／グローバル導入→接続→最初のひと言） |
+| `CHANGELOG.md` | 更新履歴・バージョン一覧 |
+| `docs/AUTH_HEADLESS.md` | ブラウザ認可が使えない環境（SSH / コンテナ等）向けのデバイスコード認証・`refresh_token` 更新手順 |
+| `scripts/install-global.mjs` | 同梱 Skills と `AGENTS.md` をユーザー領域へ導入し、どのフォルダからでも効かせるスクリプト |
 | `.mcp.json` | Claude Code 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`・Streamable HTTP + OAuth 2.1） |
 | `.codex/config.toml` | Codex CLI 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`） |
 | `.cursor/mcp.json` | Cursor 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`） |
@@ -42,7 +45,7 @@
 接続できたら、まずこれを貼り付けてみてください：
 
 ```text
-まず VM は起動せずに projects_list と room_status で Unreal Cloud の接続確認をして。そのあと、エンジンを選んで docs/GAME.md に1ページの企画メモを作り、無料の web_assets で空・地面・キャラ・小物の候補を選んでから部屋を起動し、グレーの壁ではなく最初から見栄えの良いシーンを作って見せて。そこからゲーム性を足していこう。
+まず VM は起動せずに projects_list と room_status で Unreal Cloud の接続確認をして。そのあと、どんなゲームを作りたいか聞いてからエンジンを選び、docs/GAME.md に1ページの企画メモを作って、合う無料素材を web_assets で探してから部屋を起動しよう。
 ```
 
 ### Claude Code
@@ -85,6 +88,22 @@ codex mcp login unreal-cloud
 ### Cursor
 
 このフォルダを Cursor で開くと `.cursor/mcp.json` が読み込まれます。MCP 設定から `unreal-cloud` を有効にし、初回 OAuth 承認を行ってください。
+
+### どのフォルダからでも使う（グローバル導入）
+
+`.claude/skills/`・`.agents/skills/`・`AGENTS.md` は、通常このリポジトリのルートフォルダを開いたときだけ読み込まれます。**どの作業フォルダからでも** Unreal Cloud の Skills とルールを効かせるには、次を実行してください：
+
+```bash
+git clone https://github.com/neighbor-game-ai/unreal-cloud-starter.git
+cd unreal-cloud-starter
+node scripts/install-global.mjs
+```
+
+同梱の 4 つの Skills をユーザー領域（`~/.claude/skills/`・`~/.agents/skills/`・`~/.gemini/skills/`）へ配置し、`AGENTS.md` を `~/.unreal-cloud-starter/AGENTS.md` に保存します。`claude mcp add --transport http unreal-cloud https://mcp.unrealcloud.ai/mcp` や `codex mcp add unreal-cloud --url https://mcp.unrealcloud.ai/mcp` と組み合わせると、どのフォルダからでもすぐ使えます。
+
+### ブラウザ認可が使えない環境（SSH / リモート / コンテナ）
+
+ローカルのブラウザへリダイレクト（`127.0.0.1`）できない環境では、**[docs/AUTH_HEADLESS.md](./docs/AUTH_HEADLESS.md)** のデバイスコード方式（RFC 8628）と `refresh_token` による自動更新手順を使ってください。
 
 ## 同梱 Skills（任意・用途別）
 

@@ -10,7 +10,10 @@ New to AI game dev or Unreal Cloud? Read **[START_HERE.md](./START_HERE.md)** fi
 
 | Path | Purpose |
 |---|---|
-| `START_HERE.md` | Beginner-friendly 3-step guide (open repo root, connect, send your first message) |
+| `START_HERE.md` | Beginner-friendly 3-step guide (open repo root or install globally, connect, send your first message) |
+| `CHANGELOG.md` | Version history and recent starter updates |
+| `docs/AUTH_HEADLESS.md` | Device-code OAuth & `refresh_token` guide for SSH / headless / no-browser environments |
+| `scripts/install-global.mjs` | Install bundled skills and `AGENTS.md` globally so they work from any folder |
 | `.mcp.json` | Claude Code project MCP config (`https://mcp.unrealcloud.ai/mcp`, Streamable HTTP + OAuth 2.1) |
 | `.codex/config.toml` | Codex CLI project MCP config (`https://mcp.unrealcloud.ai/mcp`) |
 | `.cursor/mcp.json` | Cursor project MCP config (`https://mcp.unrealcloud.ai/mcp`) |
@@ -42,7 +45,7 @@ Clone this repository (or click **Use this template** on GitHub) and **open the 
 Once connected, paste this into your agent:
 
 ```text
-Check my Unreal Cloud connection with projects_list and room_status (do not start a VM yet). Then help me pick an engine, write a 1-page brief in docs/GAME.md, and shortlist free CC0 sky, ground, character, and prop assets with web_assets so our very first scene looks great right away—not grey walls—before we build gameplay on top.
+Check my Unreal Cloud connection with projects_list and room_status (do not start a VM yet). Then ask what kind of game I want to make, help me pick an engine and write a 1-page brief in docs/GAME.md, and shortlist matching free CC0 assets with web_assets before we start a room.
 ```
 
 ### Claude Code
@@ -85,6 +88,22 @@ codex mcp login unreal-cloud
 ### Cursor
 
 Open this folder in Cursor. `.cursor/mcp.json` pre-configures `https://mcp.unrealcloud.ai/mcp`. Enable the `unreal-cloud` server in MCP settings and complete the one-time OAuth sign-in.
+
+### Use From Any Folder (Global Install)
+
+Project files (`.claude/skills/`, `.agents/skills/`, `AGENTS.md`) only auto-load when you open this repository's root folder. To use Unreal Cloud skills and rules from **any** working directory:
+
+```bash
+git clone https://github.com/neighbor-game-ai/unreal-cloud-starter.git
+cd unreal-cloud-starter
+node scripts/install-global.mjs
+```
+
+This installs the 4 bundled skills into your user-level skill folders (`~/.claude/skills/`, `~/.agents/skills/`, `~/.gemini/skills/`) and saves `AGENTS.md` to `~/.unreal-cloud-starter/AGENTS.md` (with instructions to import it globally if desired). Combine with `claude mcp add --transport http unreal-cloud https://mcp.unrealcloud.ai/mcp` or `codex mcp add unreal-cloud --url https://mcp.unrealcloud.ai/mcp`.
+
+### Headless / SSH / No-Browser Environments
+
+If your agent runs on a remote machine or container where browser OAuth redirect (`127.0.0.1`) cannot complete, see **[docs/AUTH_HEADLESS.md](./docs/AUTH_HEADLESS.md)** for RFC 8628 Device Code authorization and `refresh_token` renewal.
 
 ## Included Skills (Optional & Modular)
 

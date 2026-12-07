@@ -14,33 +14,33 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 
 ---
 
-## 2. Build a Visual-First Unreal Engine 5.9 Starter Scene (Not Grey Walls)
+## 2. Start a New Game From Your Own Idea (Plan First, Then Visual Slice)
 
 **English:**
-> Before starting a VM, use `web_assets` (`action: "search"`) for free to shortlist a sunset HDRI sky, a cobblestone PBR ground, a rigged hero character (from `kaykit` or `opengameart`), and 2–3 landmark props. Show me the picks; once I approve, create an Unreal Engine project called `ArenaProto`, start the room, import and stage a rich-looking starter scene right away, send me a `room_screenshot` and a browser `view_link`, and then we'll add movement, animations, and gameplay on top.
+> Before starting a VM, help me plan my game in `docs/GAME.md` (I want to make `<your game idea—e.g., a city driving game / physics puzzle / cozy builder / 2D arcade / 3D world>`). Check what engine and asset requirements fit this game, shortlist matching free CC0 assets with `web_assets` (`action: "search"`), and show me the plan. Once I approve, create the project, start the room, build a recognizable first playable scene right away, and send me a `room_screenshot` and browser `view_link`.
 
 **日本語:**
-> まず VM を起動せずに無料で `web_assets`（`action: "search"`）を使い、夕焼けの HDRI 空・石畳の PBR 地面・リグ付き主人公キャラ（`kaykit` や `opengameart`）・目印になる小物を 2〜3 個選んで候補を見せて。OK を出したら `ArenaProto` という Unreal Engine プロジェクトを作って部屋を起動し、グレーの壁ではなく最初から見栄えの良いシーンを素早く組んで `room_screenshot` とブラウザの `view_link` を出して。そこから移動・モーション・ゲーム性を足していこう。
+> まず VM は起動せずに、`docs/GAME.md` で作りたいゲーム（例：街のドライブゲーム・物理パズル・街づくり・2D アーケード・3D 探索など）の企画を一緒に整理して。このゲームに合うエンジンと必要な素材要件を確認し、無料の `web_assets`（`action: "search"`）で合いそうな素材の候補を出して。OK を出したらプロジェクトを作って部屋を起動し、最初の見栄えと手触りが分かるシーンを組んで `room_screenshot` とブラウザの `view_link` を出して。
 
 ---
 
 ## 3. Search & Import Free CC0 Web Assets (`web_assets`)
 
 **English:**
-> Before starting a VM, use `web_assets` (`action: "search"`) for free to find a rigged knight or adventurer character (`kaykit` / `opengameart`), a cobblestone PBR material (`polyhaven` / `ambientcg`), a sunset HDRI sky, and a sword sound effect (`openverse`). Show me the top picks; once I approve, start the room and batch-import them into `/Game/WebAssets`.
+> Before starting a VM, use `web_assets` (`action: "search"`) for free to find assets matching my scene—for example, a sunset HDRI sky, asphalt or cobblestone PBR materials (`polyhaven` / `ambientcg`), environment props, and matching sound effects (`openverse`). Show me the top picks; once I approve, start the room and import them in small batches into `/Game/WebAssets`.
 
 **日本語:**
-> まず VM を起動せずに無料で `web_assets`（`action: "search"`）を使い、騎士または冒険者のキャラ（`kaykit` / `opengameart`）・石畳の PBR マテリアル（`polyhaven` / `ambientcg`）・夕焼けの HDRI 空・剣の効果音（`openverse`）を探して候補を見せて。OK を出したら部屋を起動して `/Game/WebAssets` にまとめて取り込んで。
+> まず VM を起動せずに無料で `web_assets`（`action: "search"`）を使い、今回のシーンに合う素材（例：夕焼けの HDRI 空、舗装や石畳の PBR マテリアル、背景小物、効果音など）を探して候補を見せて。OK を出したら部屋を起動して `/Game/WebAssets` に少しずつ取り込んで。
 
 ---
 
 ## 4. Generate a 3D Prop with `forma` + Blender and Import to UE
 
 **English:**
-> In my running room, use `forma` to generate a stylized sci-fi crate with `preview: true` so we can inspect the 4-view render first. Once it looks good, export it to `SourceAssets/scifi_crate.glb`, import it into `/Game/Models`, place it in the current level, and save the asset and level.
+> In my running room, use `forma` to generate a stylized sci-fi crate with `preview: true` so we can inspect the 4-view render first. Once it looks good, export it to `SourceAssets/scifi_crate.glb`, import it into `/Game/Models`, place it in my writable map, and save the asset and level.
 
 **日本語:**
-> 起動中の部屋で、`forma` を使って SF 風の木箱を作り、`preview: true` で 4 面プレビューを見せて。問題なければ `SourceAssets/scifi_crate.glb` に書き出して `/Game/Models` にインポートし、レベルに配置して保存して。
+> 起動中の部屋で、`forma` を使って SF 風の木箱を作り、`preview: true` で 4 面プレビューを見せて。問題なければ `SourceAssets/scifi_crate.glb` に書き出して `/Game/Models` にインポートし、自分の編集用レベルに配置して保存して。
 
 ---
 
@@ -80,7 +80,7 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 > Check `docs/skills-catalog.json` for a game-feel or UE5 best-practices skill that fits my current prototype. Ask my permission first (showing the upstream repo and license), install it into my user-level skills folder with `scripts/install-skill.mjs`, read it, and propose concrete improvements for my running Unreal Cloud level.
 
 **日本語:**
-> このゲームの手応え（ヒットストップ・演出・操作感）を良くしたい。`docs/skills-catalog.json` に合う任意 Skill（例: `sakurai`）があれば、導入元のリポジトリとライセンスを確認させてからユーザー領域に入れて読み込み、今のレベルへの具体的な改善案を出して。
+> このゲームの手応え（演出・操作感・テンポ）を良くしたい。`docs/skills-catalog.json` に合う任意 Skill（例: `sakurai`）があれば、導入元のリポジトリとライセンスを確認させてからユーザー領域に入れて読み込み、今のレベルへの具体的な改善案を出して。
 
 ---
 
