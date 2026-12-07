@@ -20,7 +20,8 @@ Do you already work in Unity / C# and have your own Unity ID?
 | | Unreal Engine 5.9 | Godot 4.7 | Unity 6 (BYOL) |
 |---|---|---|---|
 | **Best for** | 3D action, photoreal/stylized 3D, UE Blueprints & C++ | 2D games, lightweight 3D, game jams, Web exports | C# teams, existing Unity assets/workflows |
-| **Cloud MCP tools** | `editor_tools` (1,800+ tools), `build_cpp` | `godot_editor` (tree, GDScript `run`, `shot`), `godot_export` | `unity_mcp`, `unity_build` |
+| **Cloud MCP tools** | `editor_tools` (1,800+ tools), `build_cpp`, `unreal_web_export` | `godot_editor` (tree, GDScript `run`, `shot`), `godot_export` | `unity_mcp`, `unity_build` |
+| **Web publish (`web_publish`)** | WebAssembly/WebGPU (`unreal_web_export`, ~5–15 min first build) → `play.unrealcloud.ai/<id>/` | Fast Web export (`godot_export`) → `play.unrealcloud.ai/<id>/` | WebGL (`unity_build`) → `play.unrealcloud.ai/<id>/` |
 | **Offline text edits (free)** | C++ (`Source/`), config (`.ini`), docs | Almost everything (`.gd`, `.tscn`, `.tres`, `project.godot`) | C# scripts (`Assets/Scripts/`), config, docs |
 | **Asset tools included** | `web_assets` + `fab` + `forma` + `bonedry` + `hullyeah` + `jolteon` + Blender 5.2.4 | `web_assets` + `forma` + `bonedry` + `hullyeah` + `jolteon` + Blender 5.2.4 | `web_assets` + `forma` + `bonedry` + `hullyeah` + `jolteon` + Blender 5.2.4 |
 | **Account requirement** | Unreal Cloud account only | Unreal Cloud account only | Unreal Cloud + your own Unity ID (BYOL) |

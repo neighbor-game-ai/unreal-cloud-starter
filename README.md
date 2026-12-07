@@ -90,8 +90,8 @@ Open this folder in Cursor. `.cursor/mcp.json` pre-configures `https://mcp.unrea
 
 Each skill is kept short and scoped to one area so it only activates when relevant:
 
-1. **`unreal-cloud-workflow`** — Non-billing status checks, starting/stopping cloud rooms, `view_link` browser streaming, `room_screenshot` / `room_record` verification, offline file editing (`files_list` / `file_read` / `file_write`), and optional `github_sync` (Git + Git LFS).
-2. **`unreal-engine-mcp`** — Working efficiently with UE 5.9's 1,800+ `editor_tools`, `editor_status` / `editor_dialog` / `editor_python` / `blueprint_set_defaults`, Blueprint mutation vs. read-only DSL, and C++ `build_cpp`.
+1. **`unreal-cloud-workflow`** — Non-billing status checks, starting/stopping cloud rooms, `view_link` browser streaming, `room_screenshot` / `room_record` verification, offline file editing (`files_list` / `file_read` / `file_write`), publishing playable Web builds (`web_publish` → `https://play.unrealcloud.ai/<id>/`, playable even after `room_stop`), and optional `github_sync` (Git + Git LFS).
+2. **`unreal-engine-mcp`** — Working efficiently with UE 5.9's 1,800+ `editor_tools`, `editor_status` / `editor_dialog` / `editor_python` / `blueprint_set_defaults`, Blueprint mutation vs. read-only DSL, C++ `build_cpp`, and WebAssembly/WebGPU export (`unreal_web_export`).
 3. **`asset-pipeline`** — Searching and importing free CC0 characters, 3D models, PBR materials, HDRIs, audio, and direct HTTPS URLs with `web_assets` (KayKit, OpenGameArt, Poly Haven, ambientCG, Openverse) + `fab` (when connected), procedural props (`forma`), rigging/animation (`bonedry`), mesh optimization/preview (`hullyeah`, `jolteon`, `gltf_validate`), and headless Blender 5.2.4 (`asset_prep`).
 4. **`godot-and-unity`** — Controlling Godot 4.7 (`godot_editor`, `godot_export`) and Unity 6 with your own Unity ID (`unity_consent`, `unity_mcp`, `unity_build`).
 

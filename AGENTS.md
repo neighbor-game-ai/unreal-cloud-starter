@@ -26,7 +26,8 @@ Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each
 | Area | Tools | Notes |
 |---|---|---|
 | Projects | `projects_list`, `project_create` | Isolated cloud saves (up to 5 GB each, max 20 projects). |
-| Room lifecycle | `room_start`, `room_status`, `room_stop`, `view_link`, `room_screenshot`, `room_record`, `room_input` | Startup takes ~3–5 min. `view_link` creates a 10-min browser URL. `room_record` captures 0.5–5s clips to verify animations/VFX. |
+| Room lifecycle | `room_start`, `room_status`, `room_stop`, `view_link`, `room_screenshot`, `room_record`, `room_input` | Startup takes ~3–5 min. `view_link` creates a browser stream (`ttl_minutes` 1–1440, default 10; `action: "status"` checks viewers). `room_record` captures 0.5–5s clips. |
+| Web export & publish | `unreal_web_export`, `godot_export`, `unity_build`, `web_publish` | Export to Web and publish a public playable URL (`https://play.unrealcloud.ai/<id>/`) that works even after `room_stop`. First UE Wasm export takes ~5–15 min, so use at milestones (not mid-iteration checks). |
 | Files (offline/online) | `files_list`, `file_read`, `file_write` | UTF-8 text files; pass `base_sha256` for safe updates. |
 | Unreal Engine 5.9 | `editor_tools`, `editor_status`, `editor_dialog`, `editor_python`, `blueprint_set_defaults`, `build_cpp`, `build_status` | 1,800+ typed Editor tools (`list` → `describe` → `call`), non-blocking status/dialog handling, flat Python shortcut, atomic BP defaults. |
 | Web Assets & Fab | `web_assets`, `fab` | Free offline search (`kaykit`, `opengameart`, `polyhaven`, `ambientcg`, `openverse`; EN/JA queries) + direct HTTPS URL import. `fab` searches/installs Fab & Megascans into `/Game/Fab/` when `fab(action: "status")` is ready. |
@@ -70,7 +71,7 @@ When the user asks to "make me a game" or starts a new prototype without supplyi
    - **Core action feel next:** Align projectiles/effects to the actual weapon muzzle or hand socket (not just screen center), and add readable tracers/arcs, muzzle or hit flash, recoil, and SFX (`openverse`) instead of thin debug beams.
    - **Enemies & mission loop after feel works:** Add targets/enemies, clear win/lose objective, and restart flow.
    - **Checkpoint quality gate (every 10–15 min):** Before sharing each `view_link`, verify no untextured grey walls, default mannequins/boxy stand-ins, or missing animation states remain, and report what passed, what is still rough, and what needs human playtesting.
-4. **Human playtest & clean stop:** Share a `view_link` for playtesting, save all modified assets/scenes/levels, and call `room_stop` when the session ends—or whenever you pause to wait for user feedback/decisions (once no viewer is actively playing).
+4. **Human playtest, Web publish & clean stop:** Use `view_link` for quick mid-session playtesting. At a playable milestone—or when the user wants to share the game or play later without keeping a VM running—proactively offer to export to the Web (`unreal_web_export` / `godot_export` / `unity_build`) and publish a public URL (`https://play.unrealcloud.ai/<id>/`) via `web_publish` (note: first UE Wasm export takes ~5–15 min, so save it for milestones rather than quick checks). Save all modified assets/scenes/levels, and call `room_stop` when the session ends—or whenever you pause to wait for user feedback/decisions (once no viewer is actively playing).
 
 **Direct technical request or bringing your own assets?** Skip the kickoff ceremony and visual-first asset search completely—execute the user's instruction directly.
 

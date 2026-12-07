@@ -81,3 +81,13 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 
 **日本語:**
 > このゲームの手応え（ヒットストップ・演出・操作感）を良くしたい。`docs/skills-catalog.json` に合う任意 Skill（例: `sakurai`）があれば、導入元のリポジトリとライセンスを確認させてからユーザー領域に入れて読み込み、今のレベルへの具体的な改善案を出して。
+
+---
+
+## 9. Export & Publish a Playable Web Link (`web_publish`)
+
+**English:**
+> Export my current project for the Web (`unreal_web_export` / `godot_export` / `unity_build`), publish it with `web_publish` so anyone can play at `https://play.unrealcloud.ai/<id>/`, and then save all assets and stop the room (`room_stop`) so people can keep playing without keeping a VM running.
+
+**日本語:**
+> 今のプロジェクトを Web 書き出し（`unreal_web_export` / `godot_export` / `unity_build`）して、`web_publish` で誰でも遊べる公開 URL（`https://play.unrealcloud.ai/<id>/`）を作って。公開できたらアセットを保存して `room_stop` で VM を止めて（VM を止めた後もブラウザで遊べるようにしたい）。

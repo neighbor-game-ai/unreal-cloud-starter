@@ -17,7 +17,7 @@ Unreal Cloud supports selecting `godot` or `unity` in `project_create` and `room
   - `run` — execute GDScript inside the editor
   - `log` — read editor output logs (pass `since` offset)
   - `shot` — capture `editor`, `2d`, or `3d` viewport JPEG
-- `godot_export(session_id, project?)` — headless Web export (`--export-release Web`).
+- `godot_export(session_id, project?)` — headless Web export (`--export-release Web`). Follow with `web_publish(session_id)` to publish `~/Web` to a public playable URL (`https://play.unrealcloud.ai/<id>/`) that works even after `room_stop`.
 
 ### Best Practices
 - Edit `.gd` scripts and `.tscn`/`.cfg` files offline with `file_read`/`file_write` when no GPU preview is needed.
@@ -38,5 +38,5 @@ Unity rooms require the user to sign in with their own Unity ID (BYOL).
 ### Using Official Unity MCP (`unity_mcp`)
 - Call `unity_mcp(session_id, action: "list")` to inspect available `com.unity.ai.assistant` tools (`Unity.ManageScene`, `Unity.ManageGameObject`, `Unity.ManageAsset`, `Unity.ManageEditor`, `Unity.ReadConsole`, `Unity.CreateScript`, `Unity.ManageScript`, `Unity.ApplyTextEdits`, `Unity.ManageShader`, `Unity.ImportExternalModel`, `Unity.RunCommand`, `Unity.ManageMenuItem`, etc.).
 - Call `unity_mcp(session_id, action: "call", tool: "...", arguments: {...})` to execute actions.
-- For WebGL builds, call `unity_build(session_id)` and poll `build_status(session_id)`.
+- For WebGL builds, call `unity_build(session_id)` and poll `build_status(session_id, wait_until: "done")`. Once built, call `web_publish(session_id)` to publish `~/WebGL` to a public playable URL (`https://play.unrealcloud.ai/<id>/`) that works even after `room_stop`.
 - Always save scenes and assets before calling `room_stop` (which also returns the Unity license cleanly).

@@ -19,9 +19,9 @@
 - [ ] **Task 5 — Custom Hero Props & Polish (Optional)**
   - Goal: Use `forma` (`preview: true`) / `hullyeah` / `bonedry` / `jolteon` / `asset_prep` only for bespoke architectural or custom props not available in `web_assets`/`fab` (avoid raw box/cylinder weapons with neon strips), and tune game feel (optionally with an opt-in skill such as `sakurai`).
   - Verify: Screenshot / `jolteon` preview confirms scale, materials, and lighting fit the scene.
-- [ ] **Task 6 — Save & Stop (Also Between Waiting Phases)**
-  - Goal: Save all modified assets/scenes/levels, optionally sync with `github_sync`, and call `room_stop` when done—or whenever pausing to wait for user feedback/decisions (after confirming via `room_status` that no one is actively playtesting).
-  - Verify: `room_status` confirms the VM is stopped.
+- [ ] **Task 6 — Publish Playable Web Link (Optional), Save & Stop**
+  - Goal: When wrapping up a playable milestone you want to share or play later without keeping a VM running, export to the Web (`unreal_web_export` — ~5–15 min on first UE Wasm build — or `godot_export` / `unity_build`) and publish with `web_publish` to get a public URL (`https://play.unrealcloud.ai/<id>/`) that keeps working after `room_stop`. Save all modified assets/scenes/levels, optionally sync with `github_sync`, and call `room_stop` when done—or whenever pausing to wait for user feedback/decisions (after confirming via `room_status` that no one is actively playtesting).
+  - Verify: If published, share the `https://play.unrealcloud.ai/<id>/` link; `room_status` confirms the VM is stopped.
 
 ## Every-Checkpoint Quality Gate (Check Every 10–15 Min)
 

@@ -49,7 +49,14 @@ Only call `action: "list"` when searching for an unfamiliar toolset.
 - Call `build_cpp(session_id)` to compile C++ inside the running room (closes and reopens the editor cleanly; wait for readiness via `editor_status` afterward).
 - Poll `build_status(session_id)` for compiler diagnostics.
 
-## 5. Verification & Saving
+## 5. Web Export (`unreal_web_export` + `web_publish`)
+
+- When a playable milestone is ready to share or play without keeping a VM running, export to WebAssembly/WebGPU with `unreal_web_export(session_id, action: "start", config?: "Shipping" | "Development", save_first?: true, wait_until?: "done", wait_sec?: 50)`.
+- Check progress with `unreal_web_export(session_id, action: "status", wait_until: "done", wait_sec: 50)` (or `action: "cancel"` to abort).
+- The first Wasm build takes ~5–15 minutes (`RunUAT BuildCookRun -platform=Wasm`), so use `view_link` / `room_screenshot` for quick mid-iteration checks and reserve `unreal_web_export` for milestones.
+- Once `state == "ok"`, call `web_publish(session_id, title?, publish_id?)` to get a public playable URL (`https://play.unrealcloud.ai/<id>/`) that continues working after `room_stop`.
+
+## 6. Verification & Saving
 
 - Use `EditorAppToolset.CaptureEditorImage` or `room_screenshot` to visually verify scene changes, and `LogsToolset.GetLogEntries` to check for runtime/PIE errors.
 - Save modified assets and levels before calling `room_stop`.

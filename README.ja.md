@@ -90,8 +90,8 @@ codex mcp login unreal-cloud
 
 必要なときだけ働くよう、用途ごとに 4 つへ小さく分けています。
 
-1. **`unreal-cloud-workflow`** — 課金前の状態確認、VM の起動・停止、ブラウザ操作リンク（`view_link`）、スクショ・短尺録画（`room_screenshot` / `room_record`）、停止中のテキスト編集、`github_sync`（Git + Git LFS）。
-2. **`unreal-engine-mcp`** — UE 5.9 の 1,800 以上の `editor_tools` 活用、`editor_status` / `editor_dialog` / `editor_python` / `blueprint_set_defaults`、Blueprint 編集の注意点、C++ ビルド（`build_cpp`）。
+1. **`unreal-cloud-workflow`** — 課金前の状態確認、VM の起動・停止、ブラウザ操作リンク（`view_link`）、スクショ・短尺録画（`room_screenshot` / `room_record`）、停止中のテキスト編集、Web 書き出し＆公開 URL 発行（`web_publish` → `https://play.unrealcloud.ai/<id>/`、VM 停止後もプレイ可能）、`github_sync`（Git + Git LFS）。
+2. **`unreal-engine-mcp`** — UE 5.9 の 1,800 以上の `editor_tools` 活用、`editor_status` / `editor_dialog` / `editor_python` / `blueprint_set_defaults`、Blueprint 編集の注意点、C++ ビルド（`build_cpp`）、Web 書き出し（`unreal_web_export`）。
 3. **`asset-pipeline`** — `web_assets` による無料 CC0 素材（KayKit / OpenGameArt / Poly Haven / ambientCG / Openverse・公開 HTTPS URL）の検索＆部屋への直接取り込み＋`fab`（連携時）、`forma` による高速 3D 生成、`bonedry` による自動リグ・モーション、`hullyeah` / `jolteon` / `gltf_validate`、ヘッドレス Blender 5.2.4（`asset_prep`）。
 4. **`godot-and-unity`** — Godot 4.7（`godot_editor` / `godot_export`）と Unity 6（自分の Unity ID でログインする BYOL 方式：`unity_consent` / `unity_mcp` / `unity_build`）。
 
