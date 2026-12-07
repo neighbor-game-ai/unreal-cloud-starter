@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 
@@ -46,6 +47,8 @@ for (const rel of [".mcp.json", ".cursor/mcp.json"]) {
     "docs/TASKS.md",
     "docs/PROMPTS.md",
     "docs/ECOSYSTEM.md",
+    "docs/skills-catalog.json",
+    "scripts/install-skill.mjs",
     ".github/workflows/verify.yml",
   ]) {
     try {
@@ -81,6 +84,34 @@ for (const rel of agentSkillFiles) {
   check(a === c, `Skill content drift between .agents/skills/${rel} and .claude/skills/${rel}`);
   if (rel.endsWith("SKILL.md")) {
     check(/^---\nname:\s+\S+\ndescription:\s+.+\n---\n/s.test(a), `Invalid SKILL.md frontmatter in ${rel}`);
+  }
+}
+
+// 3b. Validate docs/skills-catalog.json and ensure external skills are never bundled in-repo
+{
+  try {
+    const catalog = JSON.parse(readFileSync(join(ROOT, "docs/skills-catalog.json"), "utf8"));
+    check(catalog?.schemaVersion === 1, "docs/skills-catalog.json: expected schemaVersion 1");
+    check(Array.isArray(catalog?.skills) && catalog.skills.length > 0, "docs/skills-catalog.json: skills must be a non-empty array");
+    const seenIds = new Set();
+    const bundledSkillDirs = new Set(readdirSync(join(ROOT, ".agents/skills")));
+    for (const s of catalog.skills || []) {
+      check(/^[a-z0-9][a-z0-9-]*$/.test(s.id || ""), `docs/skills-catalog.json: invalid id "${s.id}"`);
+      check(!seenIds.has(s.id), `docs/skills-catalog.json: duplicate id "${s.id}"`);
+      seenIds.add(s.id);
+      check(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(s.repo || ""), `docs/skills-catalog.json: invalid repo "${s.repo}"`);
+      check(typeof s.skillPath === "string" && s.skillPath.length > 0 && !s.skillPath.includes(".."), `docs/skills-catalog.json: invalid skillPath for "${s.id}"`);
+      check(typeof s.license === "string" && s.license.length > 0, `docs/skills-catalog.json: missing license for "${s.id}"`);
+      check(typeof s.redistributable === "boolean", `docs/skills-catalog.json: missing redistributable boolean for "${s.id}"`);
+      check(typeof s.summary === "string" && s.summary.length > 0, `docs/skills-catalog.json: missing summary for "${s.id}"`);
+      check(Array.isArray(s.triggers) && s.triggers.length > 0, `docs/skills-catalog.json: missing triggers for "${s.id}"`);
+      check(!bundledSkillDirs.has(s.id), `External skill "${s.id}" must not be bundled inside .agents/skills/ or .claude/skills/`);
+    }
+    execFileSync(process.execPath, [join(ROOT, "scripts/install-skill.mjs"), "--list"], {
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+  } catch (err) {
+    errors.push(`docs/skills-catalog.json / install-skill.mjs check failed: ${err.message}`);
   }
 }
 

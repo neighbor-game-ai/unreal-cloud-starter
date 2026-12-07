@@ -52,7 +52,7 @@ Keep this file compact (under 150 lines). Do not bulk-read docs or skills at sta
 | Unreal Engine 5.9 `editor_tools`, Blueprints, Python, C++ | `.agents/skills/unreal-engine-mcp/SKILL.md` |
 | Free web assets (`web_assets`), procedural props (`forma`), or Blender prep (`asset_prep`) | `.agents/skills/asset-pipeline/SKILL.md` |
 | Godot 4.7 or Unity 6 (BYOL) workflows | `.agents/skills/godot-and-unity/SKILL.md` |
-| Adding optional external 3D asset MCPs or community skills (e.g., `sakurai-skill`) | `docs/ECOSYSTEM.md` |
+| Game-feel / design review (e.g., `sakurai`), UE5 GAS/PCG, or external 3D MCPs/skills | `docs/skills-catalog.json` and `docs/ECOSYSTEM.md` |
 
 ## Game-Building Loop (When Starting From Scratch)
 
@@ -72,3 +72,11 @@ This starter includes focused, opt-in skills under `.agents/skills/` and `.claud
 - `godot-and-unity` — Godot 4.7 and Unity 6 (BYOL) workflows
 
 Delete any skill folder or `docs/GAME.md` / `docs/TASKS.md` you do not want; the MCP connection and `AGENTS.md` work independently.
+
+### On-Demand External Skills (Curated & Consent-First)
+
+Third-party skills (such as `sakurai`, `unreal-best-practices`, `unreal-gas`, `unreal-pcg-python`, `meshy-3d-generation`, `tripo-studio-mcp`) are **referenced, not bundled**, in `docs/skills-catalog.json`.
+- **Never auto-install silently**, and never pull arbitrary skills outside `docs/skills-catalog.json`.
+- When the user's request matches a cataloged skill (e.g., Japanese game-feel/hitstop/design review → `sakurai`), check `node scripts/install-skill.mjs --list` (offline). If not installed yet, propose it briefly with the upstream GitHub repo, license, and user-level install path (`~/.claude/skills/` / `~/.agents/skills/` / `~/.gemini/skills/`) and wait for explicit approval.
+- After approval, run `node scripts/install-skill.mjs <id>` (installs only into user-level directories, never into this repo), immediately read the printed `SKILL.md` path in the same session, and apply its guidance via Unreal Cloud MCP.
+- If the user declines or prefers no external skills, proceed without installing anything.

@@ -20,7 +20,7 @@
 | `docs/CHOOSING_AN_ENGINE.md` | Unreal Cloud 上での UE 5.9・Godot 4.7・Unity 6（BYOL）選び方ガイド |
 | `docs/GAME.md`・`docs/TASKS.md` | 任意の 1 ページ企画メモ＆小さな実装チェックリスト（VM 起動前の整理用） |
 | `docs/PROMPTS.md` | そのまま貼って使えるサンプルプロンプト集 |
-| `docs/ECOSYSTEM.md` | 外部の 3D アセット系 MCP やコミュニティ製 UE Skills の任意導入ガイド |
+| `docs/ECOSYSTEM.md`・`docs/skills-catalog.json` | 外部 3D アセット系 MCP とオンデマンド導入できるコミュニティ Skills カタログ（`scripts/install-skill.mjs`） |
 
 > **Skills を入れたくない場合（上級者向け）**
 > `.claude/skills/` と `.agents/skills/` は丸ごと削除しても問題ありません。`.mcp.json` / `.codex/config.toml` と `AGENTS.md` だけで動作します。
@@ -99,7 +99,7 @@ codex mcp login unreal-cloud
 
 Unreal Cloud には UE 5.9 公式 MCP・Unity 公式 MCP・Godot 操作・`web_assets`（Poly Haven・ambientCG・Openverse・公開 HTTPS URL からの無料素材検索＆取り込み）・Blender 5.2.4・`forma`・Git LFS が最初から入っているため、外部 MCP や外部 Skills は**既定では有効にしていません**。
 
-Tripo・Meshy・Itemsmith・Gobkit・Cozu・3D Texel などの外部 3D アセット系 MCP、コミュニティ製 UE ツール、またはゲーム企画・手応えレビュー用の日本語 Skill **[kociden/sakurai-skill](https://github.com/kociden/sakurai-skill)**（ライセンス未指定のため同梱せず、上流から任意導入）を併用したい場合は、**[docs/ECOSYSTEM.md](./docs/ECOSYSTEM.md)** を参照してください。
+Tripo・Meshy・Itemsmith・Gobkit・Cozu・3D Texel などの外部 3D アセット系 MCP、コミュニティ製 UE Skills（`unreal-best-practices` / `unreal-gas` / `unreal-pcg-python`）、またはゲーム企画・手応えレビュー用の日本語 Skill **[kociden/sakurai-skill](https://github.com/kociden/sakurai-skill)** を併用したい場合は、**[docs/ECOSYSTEM.md](./docs/ECOSYSTEM.md)** と **[docs/skills-catalog.json](./docs/skills-catalog.json)** を参照してください。中身は同梱せず、必要なときに AI が許可を確認したうえでユーザー領域（`~/.claude/skills/` 等）へ `node scripts/install-skill.mjs <id>` で取り込んで使えます。
 
 ## 最初のプロンプト例
 

@@ -20,7 +20,7 @@ New to AI game dev or Unreal Cloud? Read **[START_HERE.md](./START_HERE.md)** fi
 | `docs/CHOOSING_AN_ENGINE.md` | Decision tree comparing UE 5.9, Godot 4.7, and Unity 6 (BYOL) on Unreal Cloud |
 | `docs/GAME.md` & `docs/TASKS.md` | Optional 1-page game brief and vertical-slice checklist (plan before booting a GPU) |
 | `docs/PROMPTS.md` | Copy-paste starter prompts for common tasks |
-| `docs/ECOSYSTEM.md` | Opt-in curated guide to external 3D asset MCPs and community UE skills/toolkits |
+| `docs/ECOSYSTEM.md` & `docs/skills-catalog.json` | Curated opt-in catalog of external 3D MCPs and on-demand community skills (`scripts/install-skill.mjs`) |
 
 > **Prefer a minimal setup?**
 > You do not have to keep the skills. Delete `.claude/skills/` and `.agents/skills/` at any time—the MCP connection and `AGENTS.md` work on their own.
@@ -99,7 +99,7 @@ Each skill is kept short and scoped to one area so it only activates when releva
 
 Unreal Cloud already includes UE 5.9 MCP, Unity official MCP, Godot Editor control, `web_assets` (live zero-login search & import from Poly Haven, ambientCG, Openverse, and public HTTPS URLs), Blender 5.2.4, `forma`, and Git LFS inside every cloud room—so external MCPs are **not** enabled by default.
 
-If you want to combine Unreal Cloud with external AI 3D generators (Tripo, Meshy, Itemsmith, Gobkit, Cozu, 3D Texel, etc.), community Unreal Engine toolkits, or opt-in game-design review skills such as **[kociden/sakurai-skill](https://github.com/kociden/sakurai-skill)** (Japanese, installed directly from upstream), see **[docs/ECOSYSTEM.md](./docs/ECOSYSTEM.md)** for setup notes.
+If you want to combine Unreal Cloud with external AI 3D generators (Tripo, Meshy, Itemsmith, Gobkit, Cozu, 3D Texel, etc.), community Unreal Engine skills (`unreal-best-practices`, `unreal-gas`, `unreal-pcg-python`), or Japanese game-feel / design review via **[kociden/sakurai-skill](https://github.com/kociden/sakurai-skill)**, see **[docs/ECOSYSTEM.md](./docs/ECOSYSTEM.md)** and **[docs/skills-catalog.json](./docs/skills-catalog.json)**. Your AI can install any cataloged skill on demand into your user-level skills folder (`node scripts/install-skill.mjs <id>`) after asking your permission—nothing is bundled or installed silently.
 
 ## Starter Prompts
 

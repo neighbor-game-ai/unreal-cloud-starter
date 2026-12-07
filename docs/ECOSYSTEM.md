@@ -6,6 +6,32 @@ This page lists verified third-party MCP servers and open-source Unreal Engine s
 
 ---
 
+## On-Demand External Skills (Reference-Only — No Redistribution)
+
+Instead of bundling third-party skills into this starter (which would bloat default context for advanced users and risk redistributing skills without an open-source license), this repository keeps a curated catalog in **[docs/skills-catalog.json](./skills-catalog.json)** paired with a zero-dependency installer **[scripts/install-skill.mjs](../scripts/install-skill.mjs)**.
+
+How the flow works:
+1. **Where the AI looks:** Your AI agent checks `docs/skills-catalog.json` (never randomly searching the open web for unvetted skills).
+2. **Where it fetches from:** Directly from the upstream author's GitHub repository listed in the catalog (sparse shallow clone of only the declared skill folder).
+3. **Where it installs:** Only into your **user-level** AI skill directory (`~/.claude/skills/<id>`, `~/.agents/skills/<id>`, `~/.gemini/skills/<id>`—auto-detected by `--target auto`), **never** into this project repository, so `git status` stays clean and third-party files are never committed or redistributed. Your AI always asks your permission first (showing the repo URL, license, and target path).
+4. **Where it runs:** Your AI reads the installed `SKILL.md` immediately in the same session (no CLI restart needed) and applies its advice to your Unreal Cloud room via MCP (`editor_tools`, `godot_editor`, `unity_mcp`). If you run an AI CLI inside a cloud VM in the future, the same command installs into that VM's home directory.
+
+Commands (usable by both you and your AI agent):
+
+```bash
+# List curated external skills and check which ones are already installed (offline)
+node scripts/install-skill.mjs --list
+
+# Install a curated skill into your user-level skill directory (e.g., sakurai)
+node scripts/install-skill.mjs sakurai
+
+# Optional: target a specific client (claude, agents, gemini, all) or uninstall
+node scripts/install-skill.mjs sakurai --target claude
+node scripts/install-skill.mjs --remove sakurai
+```
+
+---
+
 ## 1. Remote 3D Asset MCP Servers (HTTP — No Local Install)
 
 These third-party remote MCP servers can be added alongside `unreal-cloud` in Claude Code or Codex. Once you generate or download a `.glb` / `.fbx` locally, upload it via the [Unreal Cloud Console](https://app.unrealcloud.ai/) (up to 5 GB) or push it via Git LFS, then preprocess with `asset_prep` and import into your engine.
@@ -61,18 +87,10 @@ codex mcp add itemsmith --url https://game-assets.realisticragdollengine.com/mcp
 Opt-in install directly from upstream (keeps your project repo clean and avoids redistributing upstream files):
 
 ```bash
-git clone --depth 1 https://github.com/kociden/sakurai-skill.git /tmp/sakurai-skill
-
-# Claude Code (user-level)
-mkdir -p ~/.claude/skills && cp -r /tmp/sakurai-skill/skills/sakurai ~/.claude/skills/sakurai
-
-# Codex CLI / Agents (user-level)
-mkdir -p ~/.agents/skills && cp -r /tmp/sakurai-skill/skills/sakurai ~/.agents/skills/sakurai
-
-rm -rf /tmp/sakurai-skill
+node scripts/install-skill.mjs sakurai
 ```
 
-Once installed, ask your agent in Japanese (e.g., 「桜井さんならどうする？」「このゲームの手応えをレビューして」) when planning or polishing a playable build.
+Or ask your AI agent directly (e.g., 「このゲームの手応えを良くして」「桜井さんならどうする？」)—it will check `docs/skills-catalog.json`, ask your permission before installing `sakurai` into your user-level skills folder, read the installed `SKILL.md` right away, and apply the improvements to your Unreal Cloud room via MCP.
 
 > **License & Disclaimer:** `kociden/sakurai-skill` is an unofficial fan-made project not affiliated with Masahiro Sakurai or Sora Ltd. Because the upstream repository does not specify an open-source license, do **not** commit or redistribute its files into your own repositories.
 

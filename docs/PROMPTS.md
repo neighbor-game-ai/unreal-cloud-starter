@@ -71,3 +71,13 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 
 **日本語:**
 > `UnityProto` という Unity プロジェクトを作って Unity の部屋を起動して。Unity ID サインインが必要なら案内して、規約同意が必要なら必ず私に確認してから進めて。`editor_open` になったら `unity_mcp` で使える道具一覧を確認して。
+
+---
+
+## 8. Polish Game Feel with an Opt-In External Skill (e.g., `sakurai`)
+
+**English:**
+> Check `docs/skills-catalog.json` for a game-feel or UE5 best-practices skill that fits my current prototype. Ask my permission first (showing the upstream repo and license), install it into my user-level skills folder with `scripts/install-skill.mjs`, read it, and propose concrete improvements for my running Unreal Cloud level.
+
+**日本語:**
+> このゲームの手応え（ヒットストップ・演出・操作感）を良くしたい。`docs/skills-catalog.json` に合う任意 Skill（例: `sakurai`）があれば、導入元のリポジトリとライセンスを確認させてからユーザー領域に入れて読み込み、今のレベルへの具体的な改善案を出して。

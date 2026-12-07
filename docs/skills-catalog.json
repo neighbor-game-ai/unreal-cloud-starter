@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "description": "Curated opt-in external Agent Skills referenced by Unreal Cloud Starter. Never bundled or redistributed here; installed on demand into user-level skill directories only after explicit user approval.",
+  "skills": [
+    {
+      "id": "sakurai",
+      "name": "Sakurai Game Design & Game-Feel Skill (JA)",
+      "repo": "kociden/sakurai-skill",
+      "skillPath": "skills/sakurai",
+      "language": "ja",
+      "license": "None specified (All Rights Reserved — personal use only; do not commit or redistribute)",
+      "redistributable": false,
+      "summary": "Unofficial fan-made Japanese skill summarizing 257 episodes of Masahiro Sakurai's game dev series (hitstop, controls, game feel, difficulty, rewards, UI, sound, planning).",
+      "triggers": [
+        "game feel / 手応え / ヒットストップ / 演出",
+        "game design review / 企画レビュー / 難易度調整",
+        "桜井さん / 桜井政博のゲーム作るには"
+      ],
+      "notes": "Unofficial fan-made project not affiliated with Masahiro Sakurai or Sora Ltd."
+    },
+    {
+      "id": "unreal-best-practices",
+      "name": "Unreal Engine 5 Best Practices",
+      "repo": "maystudios/claude-skills",
+      "skillPath": "unreal-best-practices",
+      "language": "en",
+      "license": "MIT",
+      "redistributable": true,
+      "summary": "Modern UE5 architecture guide (GAS, Enhanced Input, StateTree, MetaSounds, Niagara, PCG, CommonUI, C++ vs Blueprint decisions, performance).",
+      "triggers": [
+        "UE5 best practices / architecture / which UE system to use",
+        "C++ vs Blueprint design / UE5 project structure"
+      ]
+    },
+    {
+      "id": "unreal-gas",
+      "name": "Unreal Engine 5 Gameplay Ability System (GAS)",
+      "repo": "maystudios/claude-skills",
+      "skillPath": "unreal-gas",
+      "language": "en",
+      "license": "MIT",
+      "redistributable": true,
+      "summary": "UE5 Gameplay Ability System C++ patterns (AbilitySystemComponent, GameplayAbilities, GameplayEffects, AttributeSets, GameplayTags, prediction/replication).",
+      "triggers": [
+        "Gameplay Ability System / GAS / UAbilitySystemComponent",
+        "AttributeSet / GameplayEffect / GameplayCue"
+      ]
+    },
+    {
+      "id": "unreal-pcg-python",
+      "name": "Unreal Engine 5 PCG Python Automation",
+      "repo": "maystudios/claude-skills",
+      "skillPath": "unreal-pcg-python",
+      "language": "en",
+      "license": "MIT",
+      "redistributable": true,
+      "summary": "Procedural Content Generation (PCG) Python scripting and graph automation in UE5.",
+      "triggers": [
+        "PCG Python / PCGPythonInterop / procedural level generation in UE5"
+      ]
+    },
+    {
+      "id": "meshy-3d-generation",
+      "name": "Meshy AI 3D Generation",
+      "repo": "meshy-dev/meshy-3d-agent",
+      "skillPath": "skills/meshy-3d-generation",
+      "language": "en",
+      "license": "MIT",
+      "redistributable": true,
+      "summary": "Generate, texture, remesh, rig, and animate 3D models via Meshy CLI (requires external Meshy API account; upload outputs into Unreal Cloud SourceAssets/).",
+      "triggers": [
+        "Meshy / Meshy AI / external AI text-to-3D or image-to-3D"
+      ]
+    },
+    {
+      "id": "tripo-studio-mcp",
+      "name": "Tripo Studio MCP",
+      "repo": "Tripo-Developer/Tripo-Studio-MCP",
+      "skillPath": "skills/tripo-studio-mcp",
+      "language": "en",
+      "license": "None specified (See upstream repo; do not commit or redistribute)",
+      "redistributable": false,
+      "summary": "Workflow skill for Tripo Studio MCP (3D generation, texturing, rigging; requires external Tripo account/MCP).",
+      "triggers": [
+        "Tripo / Tripo Studio / Tripo MCP"
+      ]
+    }
+  ]
+}
