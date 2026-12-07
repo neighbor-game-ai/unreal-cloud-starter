@@ -19,8 +19,13 @@
 - **Controls:** `<WASD move, Space jump, Mouse look/click, etc.>`
 
 ## 4. Visual Style & Assets
-- **Look:** `<Low-poly stylized | Sci-fi greybox | Pixel 2D | Realistic>`
-- **Initial assets:** `<Free CC0 models/PBR/HDRI/audio via web_assets / procedural props via forma / Blender asset_prep / own assets>`
+- **Look:** `<Low-poly stylized | Fantasy adventure | Sci-fi | Pixel 2D | Realistic>`
+- **Asset source:** `<Free CC0 via web_assets (KayKit, OpenGameArt, Poly Haven, ambientCG, Openverse) / Fab (when connected) / forma / bonedry / own assets>`
+- **First-Impression Asset Shortlist (search free before `room_start`):**
+  - **Sky / Mood (HDRI):** `<e.g., polyhaven:belfast_sunset_puresky>`
+  - **Ground & Surfaces (PBR):** `<e.g., polyhaven:cobblestone_floor_04>`
+  - **Hero Character & Motion:** `<e.g., kaykit:... or static mesh + bonedry walk_cycle>`
+  - **Landmark Props (2–3):** `<e.g., kaykit:... / polyhaven:... / forma custom prop>`
 
 ## 5. Out of Scope (For First Playable)
 - `<List things to leave for later: e.g., multiplayer, save slots, inventory UI, 10 levels>`

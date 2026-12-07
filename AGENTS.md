@@ -1,7 +1,7 @@
 # AGENTS.md — Unreal Cloud Workspace Guide
 
 This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) via MCP (Streamable HTTP + OAuth 2.1).
-Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each room includes Blender 5.2.4, `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `web_assets` (free live CC0 web asset search & import), and Git LFS out of the box.
+Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each room includes Blender 5.2.4, `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `web_assets` (free live CC0 web asset search & import), `fab` (Fab/Megascans when connected), and Git LFS out of the box.
 
 ## Core Rules (Always Follow)
 
@@ -13,7 +13,7 @@ Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each
    - Only saved assets/scenes/levels persist across `room_stop`.
    - Call `room_stop` when the session finishes so billing stops immediately.
 3. **Prefer offline tools when no GPU is needed.**
-   - `files_list`, `file_read`, `file_write`, and `web_assets` (`sources` / `search` / `describe`) work even while the VM is stopped (free). Text writes queue and apply on the next `room_start`.
+   - `files_list`, `file_read`, `file_write`, `web_assets` (`sources` / `search` / `describe`), and `fab` (`status` / `search` / `details` / `library`) work even while the VM is stopped (free). Text writes queue and apply on the next `room_start`.
 4. **Never ask the user to paste tokens or edit MCP files manually** if OAuth 2.1 browser authorization handles it.
 
 ## MCP Tool Map
@@ -21,10 +21,10 @@ Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each
 | Area | Tools | Notes |
 |---|---|---|
 | Projects | `projects_list`, `project_create` | Isolated cloud saves (up to 5 GB each, max 20 projects). |
-| Room lifecycle | `room_start`, `room_status`, `room_stop`, `view_link`, `room_screenshot`, `room_input` | Startup takes ~3–5 min. `view_link` creates a 10-min single-viewer browser URL. |
+| Room lifecycle | `room_start`, `room_status`, `room_stop`, `view_link`, `room_screenshot`, `room_record`, `room_input` | Startup takes ~3–5 min. `view_link` creates a 10-min browser URL. `room_record` captures 0.5–5s clips to verify animations/VFX. |
 | Files (offline/online) | `files_list`, `file_read`, `file_write` | UTF-8 text files; pass `base_sha256` for safe updates. |
-| Unreal Engine 5.9 | `editor_tools`, `build_cpp`, `build_status` | 1,800+ typed Editor tools (`list` → `describe` → `call`). |
-| Web Assets | `web_assets` | Free offline `sources` / `search` / `describe` (Poly Haven, ambientCG, Openverse; EN/JA queries); `import` pulls CC0 models, PBR materials, HDRIs, audio, or direct HTTPS URLs into a running room. |
+| Unreal Engine 5.9 | `editor_tools`, `editor_status`, `editor_dialog`, `editor_python`, `blueprint_set_defaults`, `build_cpp`, `build_status` | 1,800+ typed Editor tools (`list` → `describe` → `call`), non-blocking status/dialog handling, flat Python shortcut, atomic BP defaults. |
+| Web Assets & Fab | `web_assets`, `fab` | Free offline search (`kaykit`, `opengameart`, `polyhaven`, `ambientcg`, `openverse`; EN/JA queries) + direct HTTPS URL import. `fab` searches/installs Fab & Megascans into `/Game/Fab/` when `fab(action: "status")` is ready. |
 | 3D Asset Prep | `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `asset_prep` | `forma`: procedural CAD/mesh. `hullyeah`: decimate/UV/LOD/collision. `bonedry`: headless rig & animation. `jolteon`: PBR PNG preview. `gltf_validate`: Khronos glTF 2.0 check. `asset_prep`: headless Blender 5.2.4 (`bpy`). |
 | Godot 4.7 | `godot_editor`, `godot_export` | Scene tree, GDScript `run`, viewport `shot`, Web export. |
 | Unity 6 (BYOL) | `unity_mcp`, `unity_consent`, `unity_retry`, `unity_build`, `build_status` | User signs in with their own Unity ID first (`unity.state == "editor_open"`). |
@@ -56,12 +56,13 @@ Keep this file compact (under 150 lines). Do not bulk-read docs or skills at sta
 
 ## Game-Building Loop (When Starting From Scratch)
 
-When the user asks to "make me a game" or starts a new prototype without a concrete spec:
-1. **Plan before booting a GPU (free):** Ask 3–4 short questions (genre, feel, art style, engine—offer a default so "you pick" works). Write a 1-page brief in `docs/GAME.md` and break the first playable milestone into small steps in `docs/TASKS.md`. Optionally shortlist free CC0 models, PBR materials, HDRIs, and SFX via `web_assets(action: "search")` while the VM is still stopped.
-2. **One vertical slice at a time:** Only call `room_start` once the user approves the plan. Complete one task, visually verify with `room_screenshot` (or `godot_editor` `shot`), and report what passed, what is still broken, and what has not been played by a human yet. When the user wants a polished look without supplying their own assets, pull matching CC0 assets with `web_assets(action: "import")` or generate bespoke props with `forma` rather than leaving greybox primitives.
-3. **Human playtest & clean stop:** Generate a `view_link` so the user can test in their browser, save all modified assets/scenes/levels, and call `room_stop` when the session ends.
+When the user asks to "make me a game" or starts a new prototype without supplying their own assets, **build a visual-first "wow" scene before spending time on deep mechanics** so the user sees a real world—not grey walls and a default mannequin—within the first 5–10 minutes after boot:
+1. **Plan & shortlist assets before booting a GPU (free):** Ask 3–4 short questions (genre, feel, art style, engine—offer a default so "you pick" works). Write a 1-page brief in `docs/GAME.md` and break milestones into `docs/TASKS.md`. While the VM is still stopped, use `web_assets(action: "search")` (plus `fab(action: "status")` on UE 5.9) to shortlist 3–5 cohesive CC0 assets: an HDRI sky, 1–2 PBR ground/surface materials, a real hero character with animations (`kaykit` / `opengameart`, or plan to rig/animate with `bonedry`), and 2–3 landmark props.
+2. **Stage a "wow" first impression right after `room_start` (~5–10 min):** Only call `room_start` once the user approves the plan. Immediately batch-import the shortlisted assets (`web_assets(action: "import")` / `fab`), dress the initial scene (sky/atmosphere, PBR ground, landmark props, hero character in frame), verify visually with `room_screenshot` (or `godot_editor shot`), and give the user a `view_link` early so they can explore a real-looking world before you iterate on mechanics.
+3. **Layer gameplay & motion one vertical slice at a time:** Add responsive controls, character motion (imported animations or `bonedry`, checked via `room_record`), core loop, and SFX (`web_assets` `openverse`)—reporting what passed, what is still broken, and what has not been played by a human yet after each slice.
+4. **Human playtest & clean stop:** Share a `view_link` for playtesting, save all modified assets/scenes/levels, and call `room_stop` when the session ends.
 
-If the user gives a direct, specific technical instruction (e.g., edit a Blueprint, import a mesh, run a build), skip the kickoff ceremony and execute directly.
+**Direct technical request or bringing your own assets?** Skip the kickoff ceremony and visual-first asset search completely—execute the user's instruction directly.
 
 ## Optional Skills
 

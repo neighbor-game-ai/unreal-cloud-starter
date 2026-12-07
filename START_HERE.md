@@ -2,7 +2,7 @@
 
 If you only read one file before building, read this one.
 
-**Unreal Cloud** runs Unreal Engine 5.9, Godot 4.7, Unity 6, Blender 5.2.4, and `forma` on cloud GPUs—and includes `web_assets` to search and import free CC0 3D models, PBR materials, HDRI skies, and audio directly from the web. You do not need to download a 50 GB engine or own a gaming PC; your AI coding agent talks to the cloud editor over MCP (`https://mcp.unrealcloud.ai/mcp`).
+**Unreal Cloud** runs Unreal Engine 5.9, Godot 4.7, Unity 6, Blender 5.2.4, `forma`, `hullyeah`, `bonedry`, and `jolteon` on cloud GPUs—and includes `web_assets` to search and import free CC0 characters, 3D models, PBR materials, HDRI skies, and audio directly from the web (KayKit, OpenGameArt, Poly Haven, ambientCG, Openverse, and direct HTTPS URLs). You do not need to download a 50 GB engine or own a gaming PC; your AI coding agent talks to the cloud editor over MCP (`https://mcp.unrealcloud.ai/mcp`).
 
 ---
 
@@ -31,12 +31,12 @@ Why:
 Copy and paste this into your AI agent:
 
 ```text
-Check my Unreal Cloud connection with projects_list and room_status (do not start a VM yet). Then help me pick an engine and write a 1-page game brief in docs/GAME.md before we boot a cloud room.
+Check my Unreal Cloud connection with projects_list and room_status (do not start a VM yet). Then help me pick an engine, write a 1-page brief in docs/GAME.md, and shortlist free CC0 sky, ground, character, and prop assets with web_assets so our very first scene looks awesome right away—not grey walls—before we build gameplay on top.
 ```
 
 **日本語:**
 ```text
-まず VM は起動せずに projects_list と room_status で Unreal Cloud の接続確認をして。そのあと、エンジンを選んで docs/GAME.md に1ページの企画メモを作ってからクラウド部屋を起動しよう。
+まず VM は起動せずに projects_list と room_status で Unreal Cloud の接続確認をして。そのあと、エンジンを選んで docs/GAME.md に1ページの企画メモを作り、無料の web_assets で空・地面・キャラ・小物の候補を選んでから部屋を起動し、グレーの壁ではなく最初から見栄えの良いシーンを作って見せて。そこからゲーム性を足していこう。
 ```
 
 > **Don't write code yourself?** Add this line to your first message:
@@ -47,8 +47,8 @@ Check my Unreal Cloud connection with projects_list and room_status (do not star
 ## Step 3: How a Session Works
 
 1. **Pick an engine (if unsure):** See [docs/CHOOSING_AN_ENGINE.md](./docs/CHOOSING_AN_ENGINE.md) (UE 5.9 vs Godot 4.7 vs Unity 6).
-2. **Write a short plan first (free):** Fill out [docs/GAME.md](./docs/GAME.md) and break your first playable milestone into small steps in [docs/TASKS.md](./docs/TASKS.md). Planning before `room_start` saves GPU billing and prevents messy projects.
-3. **Build one small step at a time:** Your agent boots the cloud room (`room_start`), builds one step (pulling free CC0 models, PBR materials, HDRIs, or SFX with `web_assets` or creating custom props with `forma` when needed), checks it visually with a screenshot, and gives you a browser link (`view_link`) so you can playtest it directly.
+2. **Plan & shortlist free assets first (free):** Fill out [docs/GAME.md](./docs/GAME.md) and [docs/TASKS.md](./docs/TASKS.md) and search free CC0 assets (`web_assets`) before calling `room_start`.
+3. **See a real-looking world in the first 5–10 minutes:** Right after `room_start`, your agent batch-imports the shortlisted sky, PBR surfaces, character, and landmark props, stages a lit scene, shows you a `room_screenshot`, and gives you a browser `view_link` so you can explore it right away—before layering movement, animations (`bonedry` / `room_record`), and gameplay one step at a time.
 4. **Save and stop when done:** Ask your agent to save all assets/scenes and call `room_stop` when you finish so billing stops immediately.
 
 Need more prompt examples? See [docs/PROMPTS.md](./docs/PROMPTS.md).

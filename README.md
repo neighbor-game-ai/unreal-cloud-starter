@@ -42,7 +42,7 @@ Clone this repository (or click **Use this template** on GitHub) and **open the 
 Once connected, paste this into your agent:
 
 ```text
-Check my Unreal Cloud connection with projects_list and room_status (do not start a VM yet). Then help me pick an engine and write a 1-page game brief in docs/GAME.md before we boot a cloud room.
+Check my Unreal Cloud connection with projects_list and room_status (do not start a VM yet). Then help me pick an engine, write a 1-page brief in docs/GAME.md, and shortlist free CC0 sky, ground, character, and prop assets with web_assets so our very first scene looks great right away—not grey walls—before we build gameplay on top.
 ```
 
 ### Claude Code
@@ -90,14 +90,14 @@ Open this folder in Cursor. `.cursor/mcp.json` pre-configures `https://mcp.unrea
 
 Each skill is kept short and scoped to one area so it only activates when relevant:
 
-1. **`unreal-cloud-workflow`** — Non-billing status checks, starting/stopping cloud rooms, `view_link` browser streaming, offline file editing (`files_list` / `file_read` / `file_write`), and optional `github_sync` (Git + Git LFS).
-2. **`unreal-engine-mcp`** — Working efficiently with UE 5.9's 1,800+ `editor_tools`, Blueprint mutation vs. read-only DSL, Editor Python rules, and C++ `build_cpp`.
-3. **`asset-pipeline`** — Searching and importing free CC0 3D models, PBR materials, HDRIs, audio, and direct HTTPS URLs with `web_assets`, generating watertight props with `forma` (with inline 4-view PNG previews), and converting/fixing meshes in headless Blender 5.2.4 (`asset_prep`).
+1. **`unreal-cloud-workflow`** — Non-billing status checks, starting/stopping cloud rooms, `view_link` browser streaming, `room_screenshot` / `room_record` verification, offline file editing (`files_list` / `file_read` / `file_write`), and optional `github_sync` (Git + Git LFS).
+2. **`unreal-engine-mcp`** — Working efficiently with UE 5.9's 1,800+ `editor_tools`, `editor_status` / `editor_dialog` / `editor_python` / `blueprint_set_defaults`, Blueprint mutation vs. read-only DSL, and C++ `build_cpp`.
+3. **`asset-pipeline`** — Searching and importing free CC0 characters, 3D models, PBR materials, HDRIs, audio, and direct HTTPS URLs with `web_assets` (KayKit, OpenGameArt, Poly Haven, ambientCG, Openverse) + `fab` (when connected), procedural props (`forma`), rigging/animation (`bonedry`), mesh optimization/preview (`hullyeah`, `jolteon`, `gltf_validate`), and headless Blender 5.2.4 (`asset_prep`).
 4. **`godot-and-unity`** — Controlling Godot 4.7 (`godot_editor`, `godot_export`) and Unity 6 with your own Unity ID (`unity_consent`, `unity_mcp`, `unity_build`).
 
 ## Extending with External 3D Asset MCPs & Community Skills
 
-Unreal Cloud already includes UE 5.9 MCP, Unity official MCP, Godot Editor control, `web_assets` (live zero-login search & import from Poly Haven, ambientCG, Openverse, and public HTTPS URLs), Blender 5.2.4, `forma`, and Git LFS inside every cloud room—so external MCPs are **not** enabled by default.
+Unreal Cloud already includes UE 5.9 MCP, Unity official MCP, Godot Editor control, `web_assets` (live zero-login search & import from KayKit, OpenGameArt, Poly Haven, ambientCG, Openverse, and public HTTPS URLs), `fab` (when connected), Blender 5.2.4, `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, and Git LFS inside every cloud room—so external MCPs are **not** enabled by default.
 
 If you want to combine Unreal Cloud with external AI 3D generators (Tripo, Meshy, Itemsmith, Gobkit, Cozu, 3D Texel, etc.), community Unreal Engine skills (`unreal-best-practices`, `unreal-gas`, `unreal-pcg-python`), or Japanese game-feel / design review via **[kociden/sakurai-skill](https://github.com/kociden/sakurai-skill)**, see **[docs/ECOSYSTEM.md](./docs/ECOSYSTEM.md)** and **[docs/skills-catalog.json](./docs/skills-catalog.json)**. Your AI can install any cataloged skill on demand into your user-level skills folder (`node scripts/install-skill.mjs <id>`) after asking your permission—nothing is bundled or installed silently.
 

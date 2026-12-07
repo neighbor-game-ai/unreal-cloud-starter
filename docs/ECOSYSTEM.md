@@ -1,6 +1,6 @@
 # Ecosystem & Opt-In Extensions (External MCPs & Community Skills)
 
-Unreal Cloud already includes **UE 5.9 MCP (1,800+ tools)**, **Unity Official MCP**, **Godot 4.7 Editor control**, **`web_assets`** (zero-login live search & import from Poly Haven, ambientCG, Openverse, and public HTTPS URLs), **Blender 5.2.4 (`asset_prep`)**, **`forma`**, and **Git LFS** inside every cloud room—so **none of the external tools below are enabled by default**.
+Unreal Cloud already includes **UE 5.9 MCP (1,800+ tools)**, **Unity Official MCP**, **Godot 4.7 Editor control**, **`web_assets`** (zero-login live search & import from KayKit, OpenGameArt, Poly Haven, ambientCG, Openverse, and public HTTPS URLs), **`fab`** (Fab/Megascans when connected), **Blender 5.2.4 (`asset_prep`)**, **`forma`**, **`hullyeah`**, **`bonedry`**, **`jolteon`**, **`gltf_validate`**, and **Git LFS** inside every cloud room—so **none of the external tools below are enabled by default**.
 
 This page lists verified third-party MCP servers and open-source Unreal Engine skill repositories that pair well with Unreal Cloud if you want extra AI 3D generation, asset search, or offline `.uasset` inspection. Always review each third-party project's license, terms, and privacy policy before enabling it.
 

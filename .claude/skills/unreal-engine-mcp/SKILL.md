@@ -5,7 +5,11 @@ description: Control Unreal Engine 5.9 inside an Unreal Cloud room via editor_to
 
 # Unreal Engine 5.9 MCP Guide
 
-Inside an Unreal Engine room, `editor_tools` exposes 1,800+ typed UE 5.9 Editor tools via `action: "list" | "describe" | "call"`.
+Inside an Unreal Engine room, you have both **`editor_tools`** (1,800+ typed UE 5.9 Editor tools via `action: "list" | "describe" | "call"`) and fast convenience tools:
+- `editor_status(session_id)` — check live UE Editor state without hanging if a modal dialog is open.
+- `editor_dialog(session_id, ...)` — list or dismiss blocking modal dialogs (e.g., "Restore Packages", "Save Content").
+- `editor_python(session_id, code)` — flat shortcut for `PythonScriptingTools.execute_python` without nested JSON.
+- `blueprint_set_defaults(session_id, ...)` — atomically set Blueprint CDO properties, compile, and save in one call.
 
 ## 1. Save Tokens: Skip `list` When You Know the Toolset
 

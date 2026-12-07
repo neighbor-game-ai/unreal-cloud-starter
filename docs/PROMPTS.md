@@ -14,23 +14,23 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 
 ---
 
-## 2. Create a Playable Unreal Engine 5.9 Prototype
+## 2. Build a Visual-First Unreal Engine 5.9 Starter Scene (Not Grey Walls)
 
 **English:**
-> Create a new Unreal Engine project called `ArenaProto`, start the room, and build a small playable arena level with a floor, walls, lighting, and a player start. Capture a screenshot for me to review, generate a `view_link` so I can test it in my browser, and stop the room once I say I'm done.
+> Before starting a VM, use `web_assets` (`action: "search"`) for free to shortlist a sunset HDRI sky, a cobblestone PBR ground, a rigged hero character (from `kaykit` or `opengameart`), and 2–3 landmark props. Show me the picks; once I approve, create an Unreal Engine project called `ArenaProto`, start the room, import and stage a rich-looking starter scene right away, send me a `room_screenshot` and a browser `view_link`, and then we'll add movement, animations, and gameplay on top.
 
 **日本語:**
-> `ArenaProto` という Unreal Engine プロジェクトを作って VM を起動し、床・壁・ライティング・PlayerStart がある小さな試作レベルを作って。スクリーンショットで進捗を見せつつ、ブラウザから触れる `view_link` を出して。終わったら声をかけるのでその時に保存して VM を止めて。
+> まず VM を起動せずに無料で `web_assets`（`action: "search"`）を使い、夕焼けの HDRI 空・石畳の PBR 地面・リグ付き主人公キャラ（`kaykit` や `opengameart`）・目印になる小物を 2〜3 個選んで候補を見せて。OK を出したら `ArenaProto` という Unreal Engine プロジェクトを作って部屋を起動し、グレーの壁ではなく最初から見栄えの良いシーンを素早く組んで `room_screenshot` とブラウザの `view_link` を出して。そこから移動・モーション・ゲーム性を足していこう。
 
 ---
 
 ## 3. Search & Import Free CC0 Web Assets (`web_assets`)
 
 **English:**
-> Before starting a VM, use `web_assets` (`action: "search"`) for free to find a cobblestone PBR material, a sunset HDRI sky, a wooden prop model, and a sword sound effect. Show me the top picks; once I approve, start the room and batch-import them into `/Game/WebAssets`.
+> Before starting a VM, use `web_assets` (`action: "search"`) for free to find a rigged knight or adventurer character (`kaykit` / `opengameart`), a cobblestone PBR material (`polyhaven` / `ambientcg`), a sunset HDRI sky, and a sword sound effect (`openverse`). Show me the top picks; once I approve, start the room and batch-import them into `/Game/WebAssets`.
 
 **日本語:**
-> まず VM を起動せずに無料で `web_assets`（`action: "search"`）を使い、石畳の PBR マテリアル・夕焼けの HDRI 空・木製プロップの 3D モデル・剣の効果音を探して候補を見せて。OK を出したら部屋を起動して `/Game/WebAssets` にまとめて取り込んで。
+> まず VM を起動せずに無料で `web_assets`（`action: "search"`）を使い、騎士または冒険者のキャラ（`kaykit` / `opengameart`）・石畳の PBR マテリアル（`polyhaven` / `ambientcg`）・夕焼けの HDRI 空・剣の効果音（`openverse`）を探して候補を見せて。OK を出したら部屋を起動して `/Game/WebAssets` にまとめて取り込んで。
 
 ---
 

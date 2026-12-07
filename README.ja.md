@@ -42,7 +42,7 @@
 接続できたら、まずこれを貼り付けてみてください：
 
 ```text
-まず VM は起動せずに projects_list と room_status で Unreal Cloud の接続確認をして。そのあと、エンジンを選んで docs/GAME.md に1ページの企画メモを作ってからクラウド部屋を起動しよう。
+まず VM は起動せずに projects_list と room_status で Unreal Cloud の接続確認をして。そのあと、エンジンを選んで docs/GAME.md に1ページの企画メモを作り、無料の web_assets で空・地面・キャラ・小物の候補を選んでから部屋を起動し、グレーの壁ではなく最初から見栄えの良いシーンを作って見せて。そこからゲーム性を足していこう。
 ```
 
 ### Claude Code
@@ -90,14 +90,14 @@ codex mcp login unreal-cloud
 
 必要なときだけ働くよう、用途ごとに 4 つへ小さく分けています。
 
-1. **`unreal-cloud-workflow`** — 課金前の状態確認、VM の起動・停止、ブラウザ操作リンク（`view_link`）、停止中のテキスト編集、`github_sync`（Git + Git LFS）。
-2. **`unreal-engine-mcp`** — UE 5.9 の 1,800 以上の `editor_tools` 活用、Blueprint 編集の注意点、Editor Python の作法、C++ ビルド（`build_cpp`）。
-3. **`asset-pipeline`** — `web_assets` による無料 CC0 素材（Poly Haven / ambientCG / Openverse・公開 HTTPS URL）の検索＆部屋への直接取り込み、`forma` による高速 3D 生成＋4 面プレビュー、ヘッドレス Blender 5.2.4（`asset_prep`）での変換・調整。
+1. **`unreal-cloud-workflow`** — 課金前の状態確認、VM の起動・停止、ブラウザ操作リンク（`view_link`）、スクショ・短尺録画（`room_screenshot` / `room_record`）、停止中のテキスト編集、`github_sync`（Git + Git LFS）。
+2. **`unreal-engine-mcp`** — UE 5.9 の 1,800 以上の `editor_tools` 活用、`editor_status` / `editor_dialog` / `editor_python` / `blueprint_set_defaults`、Blueprint 編集の注意点、C++ ビルド（`build_cpp`）。
+3. **`asset-pipeline`** — `web_assets` による無料 CC0 素材（KayKit / OpenGameArt / Poly Haven / ambientCG / Openverse・公開 HTTPS URL）の検索＆部屋への直接取り込み＋`fab`（連携時）、`forma` による高速 3D 生成、`bonedry` による自動リグ・モーション、`hullyeah` / `jolteon` / `gltf_validate`、ヘッドレス Blender 5.2.4（`asset_prep`）。
 4. **`godot-and-unity`** — Godot 4.7（`godot_editor` / `godot_export`）と Unity 6（自分の Unity ID でログインする BYOL 方式：`unity_consent` / `unity_mcp` / `unity_build`）。
 
 ## 外部の 3D アセット MCP・コミュニティ Skills との併用
 
-Unreal Cloud には UE 5.9 公式 MCP・Unity 公式 MCP・Godot 操作・`web_assets`（Poly Haven・ambientCG・Openverse・公開 HTTPS URL からの無料素材検索＆取り込み）・Blender 5.2.4・`forma`・Git LFS が最初から入っているため、外部 MCP や外部 Skills は**既定では有効にしていません**。
+Unreal Cloud には UE 5.9 公式 MCP・Unity 公式 MCP・Godot 操作・`web_assets`（KayKit・OpenGameArt・Poly Haven・ambientCG・Openverse・公開 HTTPS URL からの無料素材検索＆取り込み）・`fab`（連携時）・Blender 5.2.4・`forma`・`hullyeah`・`bonedry`・`jolteon`・`gltf_validate`・Git LFS が最初から入っているため、外部 MCP や外部 Skills は**既定では有効にしていません**。
 
 Tripo・Meshy・Itemsmith・Gobkit・Cozu・3D Texel などの外部 3D アセット系 MCP、コミュニティ製 UE Skills（`unreal-best-practices` / `unreal-gas` / `unreal-pcg-python`）、またはゲーム企画・手応えレビュー用の日本語 Skill **[kociden/sakurai-skill](https://github.com/kociden/sakurai-skill)** を併用したい場合は、**[docs/ECOSYSTEM.md](./docs/ECOSYSTEM.md)** と **[docs/skills-catalog.json](./docs/skills-catalog.json)** を参照してください。中身は同梱せず、必要なときに AI が許可を確認したうえでユーザー領域（`~/.claude/skills/` 等）へ `node scripts/install-skill.mjs <id>` で取り込んで使えます。
 

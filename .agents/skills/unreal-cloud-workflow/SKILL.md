@@ -28,7 +28,7 @@ When only inspecting or editing source/config text files (`.cpp`, `.h`, `.cs`, `
 - Startup takes ~3–5 minutes; poll `room_status(session_id)` until `running`.
 - If a room is already active, `room_start` reuses it (`reused: true`) and returns its `session_id`.
 - To let the user inspect or playtest in their browser (desktop or phone), call `view_link(session_id)` (10-minute single-viewer link; pass `takeover: true` to replace an existing viewer).
-- Use `room_screenshot(session_id)` for visual verification and `room_input(session_id, actions)` only when UI input is needed.
+- Use `room_screenshot(session_id)` for visual verification, `room_record(session_id, ...)` to capture short 0.5–5s clips of animations/VFX/motion, and `room_input(session_id, actions)` only when UI input is needed.
 
 ## 4. Saving and Stopping
 
