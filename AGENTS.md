@@ -1,7 +1,7 @@
 # AGENTS.md — Unreal Cloud Workspace Guide
 
 This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) via MCP (Streamable HTTP + OAuth 2.1).
-Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each room includes Blender 5.2.4, `forma`, `web_assets` (free live CC0 web asset search & import), and Git LFS out of the box.
+Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each room includes Blender 5.2.4, `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `web_assets` (free live CC0 web asset search & import), and Git LFS out of the box.
 
 ## Core Rules (Always Follow)
 
@@ -25,7 +25,7 @@ Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each
 | Files (offline/online) | `files_list`, `file_read`, `file_write` | UTF-8 text files; pass `base_sha256` for safe updates. |
 | Unreal Engine 5.9 | `editor_tools`, `build_cpp`, `build_status` | 1,800+ typed Editor tools (`list` → `describe` → `call`). |
 | Web Assets | `web_assets` | Free offline `sources` / `search` / `describe` (Poly Haven, ambientCG, Openverse; EN/JA queries); `import` pulls CC0 models, PBR materials, HDRIs, audio, or direct HTTPS URLs into a running room. |
-| 3D Asset Prep | `forma`, `asset_prep` | `forma`: fast headless CAD/mesh + 4-view PNG preview. `asset_prep`: headless Blender 5.2.4 (`bpy`). |
+| 3D Asset Prep | `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `asset_prep` | `forma`: procedural CAD/mesh. `hullyeah`: decimate/UV/LOD/collision. `bonedry`: headless rig & animation. `jolteon`: PBR PNG preview. `gltf_validate`: Khronos glTF 2.0 check. `asset_prep`: headless Blender 5.2.4 (`bpy`). |
 | Godot 4.7 | `godot_editor`, `godot_export` | Scene tree, GDScript `run`, viewport `shot`, Web export. |
 | Unity 6 (BYOL) | `unity_mcp`, `unity_consent`, `unity_retry`, `unity_build`, `build_status` | User signs in with their own Unity ID first (`unity.state == "editor_open"`). |
 | GitHub (optional) | `github_sync` | Optional per-project Git + Git LFS sync (background jobs for multi-GB transfers). |

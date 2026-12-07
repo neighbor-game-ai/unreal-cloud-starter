@@ -5,7 +5,7 @@ description: Search and import free CC0 web assets (web_assets: Poly Haven, ambi
 
 # Cloud 3D Asset Pipeline (`web_assets` + `forma` + Blender `asset_prep`)
 
-Every Unreal Cloud room (Unreal, Godot, and Unity) includes **`web_assets`** (live zero-login CC0 asset search & direct import), **`forma`** (`/usr/local/bin/forma`), and **Blender 5.2.4** (`/usr/local/bin/blender`).
+Every Unreal Cloud room (Unreal, Godot, and Unity) includes **`web_assets`** (live zero-login CC0 asset search & direct import), **`forma`**, **`hullyeah`**, **`bonedry`**, **`jolteon`**, **`gltf_validate`**, and **Blender 5.2.4** (`asset_prep`).
 
 ## 1. Choose the Right Tool
 
@@ -15,7 +15,11 @@ Every Unreal Cloud room (Unreal, Godot, and Unity) includes **`web_assets`** (li
   - **Openverse** (CC0 / PDM): audio SFX/music and 2D images/textures
   - **Direct public HTTPS `url`**: `.glb`, `.gltf`, `.fbx`, `.obj`, `.hdr`, `.exr`, `.png`, `.jpg`, `.jpeg`, `.webp`, `.wav`, `.ogg`, `.mp3`, `.zip` (e.g., Kenney, Quaternius, OpenGameArt, GitHub—verify the source license)
 - **`forma`** — Best for fast, watertight procedural / hard-surface / architectural / custom prop geometry in milliseconds with zero GPU overhead. Supports inline studio 4-view PNG previews (`preview: true`) and exports `.glb`, `.obj`, `.stl`, `.3mf`, `.step`, `.blend`.
-- **`asset_prep` (Blender 5.2.4 headless `bpy`)** — Best for format conversion (GLB ↔ FBX ↔ OBJ), axis/scale/pivot normalization, UV/material cleanup, decimation, or custom `bpy` mesh scripts.
+- **`hullyeah`** — Headless mesh cleanup in milliseconds: QEM decimation, UV atlas packing, PBR/ORM baking, multi-LOD, convex collision hulls (`UCX_*`), watertight repair, and 4-view studio clay PNG preview (`preview: true`).
+- **`bonedry`** — Headless rigging, auto-skinning, IK, and procedural animation (`walk_cycle`, etc.); exports animated `.glb` (`.ue.glb`, `.godot.glb`, `.unity.glb`) plus 8-frame contact-sheet PNG preview (`preview: true`). Call `bonedry(session_id, action: "spec")` for syntax.
+- **`jolteon`** — Fast zero-GPU PBR renderer (`mode: "fast" | "realtime" | "pt"`) to visually inspect any `.glb`/`.obj`/`.stl`/`.usda`/`.blend` from any orbit angle (`az`/`el`) inline before importing.
+- **`gltf_validate`** — Khronos glTF 2.0 validator to verify `.glb`/`.gltf` integrity before engine import.
+- **`asset_prep` (Blender 5.2.4 headless `bpy`)** — Best for format conversion (GLB ↔ FBX ↔ OBJ), axis/scale/pivot normalization, or custom `bpy` mesh scripts.
 
 ## 2. `web_assets` Workflow (Search Free → Import Into Room)
 
