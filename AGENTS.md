@@ -1,6 +1,6 @@
 # AGENTS.md — Unreal Cloud Workspace Guide
 
-> Starter version: `2026-12-07.2` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
+> Starter version: `2026-12-07.3` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
 
 This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) via MCP (Streamable HTTP + OAuth 2.1).
 Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each room includes Blender 5.2.4, `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `web_assets` (free live CC0 web asset search & import), `fab` (Fab/Megascans when connected), and Git LFS out of the box.
@@ -13,7 +13,7 @@ Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each
    - If a room is already active, `room_start` attaches to it (`reused: true`) instead of launching a duplicate.
    - **After `room_stop`, wait until `room_status` confirms the VM is fully stopped** before calling `room_start` again—calling `room_start` immediately can attach to the still-stopping VM.
 2. **Always save before stopping, verify the save succeeded, and stop when done or waiting on the user.**
-   - Only saved assets/scenes/levels persist across `room_stop`. Verify level saves actually returned `True` (read-only template maps silently fail to save—see Critical Engine Quirks).
+   - Only saved assets/scenes/levels persist across `room_stop`. Verify level saves actually returned `True` (read-only maps silently return `False`—see Critical Engine Quirks).
    - Call `room_stop` when GPU work finishes **and** whenever you are waiting on the user's reply, feedback, or design decision (unless a human is actively playtesting via `view_link`—check `room_status` first).
    - Do **not** stop/restart during short (<5 min) gaps while actively iterating—startup takes ~3–5 min, so batch work cleanly instead of thrashing.
 3. **Build & prep before booting (use free offline tools without a GPU VM).**
@@ -45,7 +45,7 @@ Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each
 ## Critical Engine Quirks
 
 - **Unreal Engine 5.9 (`editor_tools` & known pitfalls)**:
-  - **Template maps can be read-only:** Duplicate/save into your own map (e.g., `/Game/Maps/MainMap`) and set it as the default map in Project Settings before editing; always verify `save_current_level()` returns `True`.
+  - **Minimal Blank C++ starter & verified saves:** New UE 5.9 projects start from a minimal, genre-agnostic Blank C++ project (`Empty`, `Source/Empty`, writable default map `/Game/Maps/Main`). Edit `/Game/Maps/Main` directly or create your own map (updating Startup/Default Map and `MapsToCook`), and always verify `save_current_level()` returns `True` (read-only maps silently return `False`).
   - **C++ after VM restart:** After `room_stop` → `room_start`, verify custom C++ classes load (if they silently fall back to default Pawn/Camera, run `build_cpp` once).
   - **2nd `build_cpp` hang in the same VM:** If the editor freezes after a rebuild (frame counter stops advancing / `editor_status` stays `busy` for >3 min), restart the VM (`room_stop` → wait until stopped → `room_start`).
   - **Large environment packs:** Inspect/count/merge multi-part assets in Blender (`asset_prep`) or `hullyeah` before importing into UE to avoid multi-hour distance-field / Mesh Card builds.

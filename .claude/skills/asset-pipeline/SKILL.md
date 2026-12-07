@@ -10,7 +10,7 @@ Every Unreal Cloud room (Unreal, Godot, and Unity) includes **`web_assets`** (li
 ## 1. Choose the Right Tool
 
 - **`web_assets`** — Best for pulling ready-made, zero-login free assets straight from the web (no bundled static catalog):
-  - **KayKit** (`kaykit`, CC0-1.0): stylized characters, animations, and modular city/dungeon/adventure/space prop packs
+  - **KayKit** (`kaykit`, CC0-1.0): stylized modular city/space/furniture/dungeon/medieval prop packs, characters, and animations
   - **OpenGameArt** (`opengameart`, CC0): 3D models, vehicles, props, characters, sprites, and SFX
   - **Poly Haven** (`polyhaven`, CC0-1.0): realistic 3D models, PBR materials, HDRI skies
   - **ambientCG** (`ambientcg`, CC0-1.0): PBR materials, decals, HDRIs

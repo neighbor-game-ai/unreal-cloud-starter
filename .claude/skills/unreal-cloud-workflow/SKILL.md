@@ -49,7 +49,7 @@ Never wait silently for 10–20 minutes on a hung import, build, or `busy` / `sl
 
 ## 5. Saving and Stopping
 
-1. Save all modified levels, scenes, and assets inside the engine **before** stopping—unsaved in-memory edits are lost on `room_stop`. **Verify that saves succeeded** (in UE, confirm `save_current_level()` returned `True`; read-only template maps fail silently).
+1. Save all modified levels, scenes, and assets inside the engine **before** stopping—unsaved in-memory edits are lost on `room_stop`. **Verify that saves succeeded** (in UE, confirm `save_current_level()` returned `True`—read-only maps return `False` silently).
 2. Call `room_stop(session_id)` as soon as GPU work is done to halt billing and trigger cloud snapshot save.
 3. **Stop while waiting on the user:** When you pause to ask design questions, wait for feedback, or wait for the next instruction—and `room_status` confirms no human is actively playtesting via `view_link`—save and call `room_stop` instead of leaving the VM idling.
 

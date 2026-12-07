@@ -165,9 +165,11 @@ for (const readme of ["README.md", "README.ja.md"]) {
   );
 }
 
-// 5. Scan all tracked text files for accidental secrets
-const SECRET_PATTERNS = [
+// 5. Scan all tracked text files for accidental secrets, removed template refs, and hardcoded pricing
+const FORBIDDEN_PATTERNS = [
   { name: "possible secret token", re: /\b(sk_live_|sk_test_|ghp_|gho_|github_pat_|AIza[0-9A-Za-z_-]{20,})\b/ },
+  { name: "removed UE third-person template reference", re: /\b(Lvl_ThirdPerson|TP_ThirdPerson)\b|\/Game\/ThirdPerson/i },
+  { name: "hardcoded hourly price", re: /\$\d+(?:\.\d+)?\s*(?:\/hr|per\s+hour)\b/i },
 ];
 
 function walkAll(dir) {
@@ -185,7 +187,7 @@ for (const file of walkAll(ROOT)) {
   const rel = relative(ROOT, file);
   if (rel === "scripts/verify.mjs") continue;
   const content = readFileSync(file, "utf8");
-  for (const { name, re } of SECRET_PATTERNS) {
+  for (const { name, re } of FORBIDDEN_PATTERNS) {
     if (re.test(content)) {
       errors.push(`${rel}: matched ${name}`);
     }

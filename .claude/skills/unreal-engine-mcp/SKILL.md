@@ -13,11 +13,12 @@ Inside an Unreal Engine room, you have both **`editor_tools`** (1,800+ typed UE 
 
 ## 1. Known UE 5.9 Pitfalls (Check First!)
 
-1. **Template maps can be read-only on disk:**
-   - Default template maps (e.g., `Lvl_ThirdPerson.umap`) may be read-only. Calling `save_current_level()` silently returns `False` (the "This file is read-only on disk" reason only appears in editor logs), while newly added One File Per Actor assets save separately—leaving edits half-saved and reverting deletions/GameMode overrides on restart.
-   - **Fix:** Immediately duplicate or save into your own writable map (e.g., `/Game/Maps/MainMap`), set it as the Editor Startup & Game Default Map in Project Settings, and **always assert `save_current_level()` returns `True`**.
+1. **Minimal Blank C++ starter & verified level saves:**
+   - New Unreal Cloud UE 5.9 projects start from a minimal, genre-agnostic Blank C++ project (`Empty`, `Source/Empty`, writable default map `/Game/Maps/Main` already listed in `MapsToCook`). You can edit `/Game/Maps/Main` directly or save your own map under `/Game/Maps/` (updating Editor Startup Map, Game Default Map, and `MapsToCook` in Project Settings).
+   - If you ever open or edit a read-only map (such as an engine-shipped template map or imported read-only asset), `save_current_level()` silently returns `False` (the "This file is read-only on disk" reason only appears in editor logs), while newly added One File Per Actor assets save separately—leaving edits half-saved.
+   - **Rule:** Always assert `save_current_level()` returns `True` before `room_stop`, and duplicate into a writable `/Game/Maps/...` asset if a map is read-only.
 2. **C++ classes after `room_stop` → `room_start`:**
-   - After restarting a VM, verify your custom C++ GameMode/Pawn/Actors load as expected. If the level silently falls back to the template character or an empty camera, run `build_cpp` once after `room_start` to rebuild and reload your C++ module.
+   - After restarting a VM, verify your custom C++ GameMode/Pawn/Actors load as expected. If the level silently falls back to the default Pawn or an empty camera, run `build_cpp` once after `room_start` to rebuild and reload your C++ module.
 3. **2nd `build_cpp` editor freeze in the same VM:**
    - A second C++ rebuild in the same VM can occasionally leave the restarted editor frozen (log frame counter stops advancing while CPU stays high, and `editor_status` stays `busy` with no progress).
    - **Fix (2–3 minute rule):** If there is no progress for 2–3 minutes after `build_cpp`, do not wait 15+ minutes—check `editor_status` + `room_screenshot`, and if frozen, restart the VM (`room_stop` → wait until `room_status` confirms stopped → `room_start`).

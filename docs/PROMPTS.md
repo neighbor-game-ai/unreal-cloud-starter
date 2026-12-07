@@ -37,10 +37,10 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 ## 4. Generate a 3D Prop with `forma` + Blender and Import to UE
 
 **English:**
-> In my running room, use `forma` to generate a stylized sci-fi crate with `preview: true` so we can inspect the 4-view render first. Once it looks good, export it to `SourceAssets/scifi_crate.glb`, import it into `/Game/Models`, place it in my writable map, and save the asset and level.
+> In my running room, use `forma` to generate a stylized sci-fi crate with `preview: true` so we can inspect the 4-view render first. Once it looks good, export it to `SourceAssets/scifi_crate.glb`, import it into `/Game/Models`, place it in my map (e.g., `/Game/Maps/Main`), and save the asset and level.
 
 **日本語:**
-> 起動中の部屋で、`forma` を使って SF 風の木箱を作り、`preview: true` で 4 面プレビューを見せて。問題なければ `SourceAssets/scifi_crate.glb` に書き出して `/Game/Models` にインポートし、自分の編集用レベルに配置して保存して。
+> 起動中の部屋で、`forma` を使って SF 風の木箱を作り、`preview: true` で 4 面プレビューを見せて。問題なければ `SourceAssets/scifi_crate.glb` に書き出して `/Game/Models` にインポートし、レベル（例: `/Game/Maps/Main`）に配置して保存して。
 
 ---
 

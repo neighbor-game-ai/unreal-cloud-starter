@@ -5,7 +5,7 @@
 ## Flexible First-Playable Checklist
 
 - [ ] **Task 1 — Core Space & First Visual (~5–10 Min)**
-  - Goal: Before booting a VM (free), verify engine/asset requirements for your game, shortlist matching assets (`web_assets` / `fab`) if needed, and draft initial code/scripts (note: brand-new projects need an initial cloud save before offline `file_write`). Right after `room_start`, create your own writable map/scene (never rely on editing read-only template maps), stage the core space, lighting/backdrop, and focal subject(s) so the scene already reflects your game's direction rather than an empty greybox.
+  - Goal: Before booting a VM (free), verify engine/asset requirements for your game, shortlist matching assets (`web_assets` / `fab`) if needed, and draft initial code/scripts (note: brand-new projects need an initial cloud save before offline `file_write`). Right after `room_start`, open the starter writable map/scene (UE 5.9 starts on writable `/Game/Maps/Main`) or create your own, stage the core space, lighting/backdrop, and focal subject(s) so the scene already reflects your game's direction rather than an empty greybox.
   - Verify: `room_screenshot` (or `godot_editor shot`) confirms the scene matches the intended style, and share an early `view_link` to align on direction.
 - [ ] **Task 2 — Core Controls, Camera & Responsiveness (~10–15 Min)**
   - Goal: Implement the primary camera and player input/movement/interaction that define your game (e.g., vehicle handling, puzzle piece selection, RTS camera, physics interaction, 2D controls, or character movement) so the core feel works cleanly.
@@ -26,6 +26,6 @@
 ## Every-Checkpoint Quality Gate (Check Every 10–15 Min)
 
 Before showing a checkpoint to the user, verify:
-- [ ] **Intentional visuals:** No unintended untextured greybox or leftover template clutter remains in the playable area (unless greyboxing was requested).
-- [ ] **Verified saves:** All modified maps/scenes/assets are saved to your own writable files (not a read-only template map) and confirmed saved.
+- [ ] **Intentional visuals:** No unintended untextured greybox or leftover placeholder clutter remains in the playable area (unless greyboxing was requested).
+- [ ] **Verified saves:** All modified maps/scenes/assets are saved to writable files (confirming `save_current_level()` returns `True` in UE) and confirmed saved.
 - [ ] **Core interaction works:** The main controls, camera, and feedback loop for *this* game work cleanly without silent fallbacks or unhandled errors.

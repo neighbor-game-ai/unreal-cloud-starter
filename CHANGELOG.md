@@ -3,13 +3,19 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-07.3] — Minimal Blank C++ UE 5.9 Starter Alignment
+
+### Changed
+- **Updated UE 5.9 project guidance to match the minimal Blank C++ starter:** New Unreal Cloud UE 5.9 projects start from a minimal, genre-agnostic Blank C++ project (`Empty`, `Source/Empty`, writable default map `/Game/Maps/Main`). Updated `AGENTS.md`, `unreal-engine-mcp/SKILL.md`, `unreal-cloud-workflow/SKILL.md`, `docs/TASKS.md`, `START_HERE.md`, `docs/PROMPTS.md`, and `README.md` to remove stale template-map / template-character assumptions while keeping verified `save_current_level() == True` checks.
+- **Added regression guard in `scripts/verify.mjs`:** Prevents removed template references and hardcoded hourly pricing strings from re-entering starter docs or skills.
+
 ## [2026-12-07.2] — Genre-Agnostic Workflow, Pitfalls, Headless Auth & Global Install
 
 ### Changed
 - **Removed character-action bias across all docs and skills:** Rewrote `AGENTS.md`, `docs/GAME.md`, `docs/TASKS.md`, `docs/PROMPTS.md`, `START_HERE.md`, `README.md`, `README.ja.md`, and `asset-pipeline/SKILL.md` to be completely genre-agnostic. The starter no longer assumes a hero character, weapon, or enemies—creators can build driving/racing games, puzzles, sims, strategy games, physics sandboxes, 2D arcades, architectural spaces, character games, or anything else.
 - **Concrete stall recovery (2–3 minute rule):** Added explicit timing thresholds and a step-by-step recovery ladder (`editor_status` → `room_screenshot` → logs → `editor_dialog` / `build_cpp` / room restart) in `AGENTS.md`, `unreal-cloud-workflow/SKILL.md`, and `unreal-engine-mcp/SKILL.md`, noting that `editor_dialog` can misflag normal windows (Message Log, Content Browser) as blocking.
 - **Documented real-world pitfalls:**
-  - Template maps (e.g., `Lvl_ThirdPerson.umap`) can be read-only on disk—always duplicate/save into your own writable map and verify `save_current_level()` returns `True`.
+  - Read-only maps on disk—always verify `save_current_level()` returns `True` (and save into a writable `/Game/Maps/...` map if needed).
   - After `room_stop` → `room_start`, verify custom C++ classes load (run `build_cpp` once if they silently fall back to default Pawn/Camera).
   - Recovery steps if a 2nd `build_cpp` in the same VM hangs the editor.
   - Inspect/count/merge large multi-part environment packs in Blender (`asset_prep`) or `hullyeah` before importing into UE to avoid multi-hour distance-field / Mesh Card builds.
