@@ -2,20 +2,23 @@
 
 [English README](./README.md)
 
-**[Unreal Cloud](https://unrealcloud.ai/)**（`https://mcp.unrealcloud.ai/mcp`）を **Claude Code**・**Codex CLI**・**Cursor** からすぐ使い始めるためのオープンソース雛形リポジトリです。ローカルにゲームエンジンをインストールする必要はありません。
+**[Unreal Cloud](https://unrealcloud.ai/)**（`https://mcp.unrealcloud.ai/mcp`）を **Claude Code**・**Codex CLI**・**Cursor**・**Gemini CLI** からすぐ使い始めるためのオープンソース雛形リポジトリです。ローカルにゲームエンジンをインストールする必要はありません。
 
-初心者の方はそのままクローンして始められ、上級者の方は不要な Skills を削除して最小構成（MCP 設定＋`AGENTS.md` のみ）として使うこともできます。
+初めての方は **[START_HERE.md](./START_HERE.md)** から読むのがおすすめです。上級者の方は不要な Skills や企画テンプレートを削除して最小構成（MCP 設定＋`AGENTS.md` のみ）として使うこともできます。
 
 ## 入っているもの
 
 | パス | 役割 |
 |---|---|
+| `START_HERE.md` | 初心者向けの3ステップ導入ガイド（ルートを開く→接続→最初のひと言） |
 | `.mcp.json` | Claude Code 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`・Streamable HTTP + OAuth 2.1） |
 | `.codex/config.toml` | Codex CLI 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`） |
 | `.cursor/mcp.json` | Cursor 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`） |
-| `AGENTS.md` | Codex・Claude Code 共通の基本ルール（課金防止・ツール一覧・UE 5.9 の注意点） |
-| `CLAUDE.md` | Claude Code 用の入口（`AGENTS.md` を読み込み） |
+| `AGENTS.md` | 各エージェント共通の基本ルール（課金防止・タスク別参照表・制作ループ・UE 5.9 の注意点） |
+| `CLAUDE.md` / `GEMINI.md` | 各エージェント用の入口（`AGENTS.md` を読み込み） |
 | `.claude/skills/`・`.agents/skills/` | 4 つの小さな Skills（VM 運用・UE 5.9 MCP・`forma`＋Blender アセット処理・Godot / Unity） |
+| `docs/CHOOSING_AN_ENGINE.md` | Unreal Cloud 上での UE 5.9・Godot 4.7・Unity 6（BYOL）選び方ガイド |
+| `docs/GAME.md`・`docs/TASKS.md` | 任意の 1 ページ企画メモ＆小さな実装チェックリスト（VM 起動前の整理用） |
 | `docs/PROMPTS.md` | そのまま貼って使えるサンプルプロンプト集 |
 | `docs/ECOSYSTEM.md` | 外部の 3D アセット系 MCP やコミュニティ製 UE Skills の任意導入ガイド |
 
@@ -32,7 +35,15 @@
 
 ## クイックスタート
 
-このリポジトリをクローン（または GitHub の **Use this template**）して、お使いの AI エージェントで開きます。
+このリポジトリをクローン（または GitHub の **Use this template**）して、**必ずリポジトリのルートフォルダ**をお使いの AI エージェントで開きます（MCP 設定や Skills が自動で読み込まれます）。
+
+### 最初のひと言（無料・まだ VM は起動しません）
+
+接続できたら、まずこれを貼り付けてみてください：
+
+```text
+まず VM は起動せずに projects_list と room_status で Unreal Cloud の接続確認をして。そのあと、エンジンを選んで docs/GAME.md に1ページの企画メモを作ってからクラウド部屋を起動しよう。
+```
 
 ### Claude Code
 

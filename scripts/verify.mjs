@@ -31,6 +31,32 @@ for (const rel of [".mcp.json", ".cursor/mcp.json"]) {
   check(raw.includes('url = "https://mcp.unrealcloud.ai/mcp"'), `.codex/config.toml: missing MCP URL`);
 }
 
+// 2b. Validate AGENTS.md compactness, pointer files, and core starter docs
+{
+  const agentsLines = readFileSync(join(ROOT, "AGENTS.md"), "utf8").split("\n").length;
+  check(agentsLines <= 150, `AGENTS.md is ${agentsLines} lines (keep <= 150 lines)`);
+  for (const ptr of ["CLAUDE.md", "GEMINI.md"]) {
+    const raw = readFileSync(join(ROOT, ptr), "utf8");
+    check(raw.includes("@AGENTS.md"), `${ptr}: expected @AGENTS.md import`);
+  }
+  for (const doc of [
+    "START_HERE.md",
+    "docs/CHOOSING_AN_ENGINE.md",
+    "docs/GAME.md",
+    "docs/TASKS.md",
+    "docs/PROMPTS.md",
+    "docs/ECOSYSTEM.md",
+    ".github/workflows/verify.yml",
+  ]) {
+    try {
+      const s = statSync(join(ROOT, doc));
+      check(s.isFile() && s.size > 0, `${doc}: must be a non-empty file`);
+    } catch {
+      errors.push(`${doc}: missing required file`);
+    }
+  }
+}
+
 // 3. Verify .agents/skills and .claude/skills are identical and have valid frontmatter
 function listFiles(dir) {
   const out = [];

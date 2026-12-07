@@ -40,6 +40,28 @@ Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each
 - **Unity 6 (`unity_consent`)**:
   - If `room_status` reports `unity.state == "needs_consent"`, ask the user explicitly before calling `unity_consent(accept: true)`.
 
+## Load Only What the Task Needs
+
+Keep this file compact (under 150 lines). Do not bulk-read docs or skills at startup—read only the row that matches the current task:
+
+| Task | Read before acting |
+|---|---|
+| Starting a brand-new game from an idea | `docs/GAME.md`, `docs/TASKS.md`, and `docs/CHOOSING_AN_ENGINE.md` (if engine is undecided) |
+| VM start/stop, offline edits, `view_link`, `github_sync` | `.agents/skills/unreal-cloud-workflow/SKILL.md` (or `.claude/skills/...`) |
+| Unreal Engine 5.9 `editor_tools`, Blueprints, Python, C++ | `.agents/skills/unreal-engine-mcp/SKILL.md` |
+| Procedural 3D props (`forma`) or Blender prep (`asset_prep`) | `.agents/skills/asset-pipeline/SKILL.md` |
+| Godot 4.7 or Unity 6 (BYOL) workflows | `.agents/skills/godot-and-unity/SKILL.md` |
+| Adding optional external 3D asset MCPs | `docs/ECOSYSTEM.md` |
+
+## Game-Building Loop (When Starting From Scratch)
+
+When the user asks to "make me a game" or starts a new prototype without a concrete spec:
+1. **Plan before booting a GPU (free):** Ask 3–4 short questions (genre, feel, art style, engine—offer a default so "you pick" works). Write a 1-page brief in `docs/GAME.md` and break the first playable milestone into small steps in `docs/TASKS.md`.
+2. **One vertical slice at a time:** Only call `room_start` once the user approves the plan. Complete one task, visually verify with `room_screenshot` (or `godot_editor` `shot`), and report what passed, what is still broken, and what has not been played by a human yet.
+3. **Human playtest & clean stop:** Generate a `view_link` so the user can test in their browser, save all modified assets/scenes/levels, and call `room_stop` when the session ends.
+
+If the user gives a direct, specific technical instruction (e.g., edit a Blueprint, import a mesh, run a build), skip the kickoff ceremony and execute directly.
+
 ## Optional Skills
 
 This starter includes focused, opt-in skills under `.agents/skills/` and `.claude/skills/`:
@@ -48,4 +70,4 @@ This starter includes focused, opt-in skills under `.agents/skills/` and `.claud
 - `asset-pipeline` — `forma` + Blender 5.2.4 (`asset_prep`) to engine import
 - `godot-and-unity` — Godot 4.7 and Unity 6 (BYOL) workflows
 
-Delete any skill folder you do not want; the MCP connection works independently of these skills.
+Delete any skill folder or `docs/GAME.md` / `docs/TASKS.md` you do not want; the MCP connection and `AGENTS.md` work independently.

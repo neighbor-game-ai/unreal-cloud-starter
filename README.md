@@ -2,20 +2,23 @@
 
 [日本語版 README はこちら (README.ja.md)](./README.ja.md)
 
-An open-source starter template for using **[Unreal Cloud](https://unrealcloud.ai/)** (`https://mcp.unrealcloud.ai/mcp`) with **Claude Code**, **Codex CLI**, and **Cursor**—zero local game-engine installation required.
+An open-source starter template for using **[Unreal Cloud](https://unrealcloud.ai/)** (`https://mcp.unrealcloud.ai/mcp`) with **Claude Code**, **Codex CLI**, **Cursor**, and **Gemini CLI**—zero local game-engine installation required.
 
-Use this repository as-is if you want a guided setup with ready-to-use agent instructions and focused skills, or strip out the skills folder if you only want the minimal MCP config.
+New to AI game dev or Unreal Cloud? Read **[START_HERE.md](./START_HERE.md)** first. Prefer a minimal setup? Delete the skills folder and planning templates at any time—the MCP configs and `AGENTS.md` work on their own.
 
 ## What's Included
 
 | Path | Purpose |
 |---|---|
+| `START_HERE.md` | Beginner-friendly 3-step guide (open repo root, connect, send your first message) |
 | `.mcp.json` | Claude Code project MCP config (`https://mcp.unrealcloud.ai/mcp`, Streamable HTTP + OAuth 2.1) |
 | `.codex/config.toml` | Codex CLI project MCP config (`https://mcp.unrealcloud.ai/mcp`) |
 | `.cursor/mcp.json` | Cursor project MCP config (`https://mcp.unrealcloud.ai/mcp`) |
-| `AGENTS.md` | Shared operational rules for Codex & Claude Code (VM cost safety, tool map, UE 5.9 quirks) |
-| `CLAUDE.md` | Claude Code entry point importing `AGENTS.md` |
+| `AGENTS.md` | Shared operational rules for coding agents (VM cost safety, task routing, game-building loop, UE 5.9 quirks) |
+| `CLAUDE.md` / `GEMINI.md` | Agent entry points importing `AGENTS.md` |
 | `.claude/skills/` & `.agents/skills/` | 4 small, focused skills (VM workflow, UE 5.9 MCP, `forma` + Blender asset pipeline, Godot & Unity) |
+| `docs/CHOOSING_AN_ENGINE.md` | Decision tree comparing UE 5.9, Godot 4.7, and Unity 6 (BYOL) on Unreal Cloud |
+| `docs/GAME.md` & `docs/TASKS.md` | Optional 1-page game brief and vertical-slice checklist (plan before booting a GPU) |
 | `docs/PROMPTS.md` | Copy-paste starter prompts for common tasks |
 | `docs/ECOSYSTEM.md` | Opt-in curated guide to external 3D asset MCPs and community UE skills/toolkits |
 
@@ -32,7 +35,15 @@ Use this repository as-is if you want a guided setup with ready-to-use agent ins
 
 ## Quickstart
 
-Clone this repository (or click **Use this template** on GitHub) and open it in your preferred AI agent.
+Clone this repository (or click **Use this template** on GitHub) and **open the repository root** in your preferred AI agent so project MCP configs and skills load automatically.
+
+### Your First Message (Free — No VM Start)
+
+Once connected, paste this into your agent:
+
+```text
+Check my Unreal Cloud connection with projects_list and room_status (do not start a VM yet). Then help me pick an engine and write a 1-page game brief in docs/GAME.md before we boot a cloud room.
+```
 
 ### Claude Code
 
