@@ -5,7 +5,7 @@ description: Work with Godot 4.7 (godot_editor, godot_export) and Unity 6 BYOL (
 
 # Godot 4.7 & Unity 6 Workflows on Unreal Cloud
 
-Unreal Cloud supports selecting `godot` ($0.15/hr) or `unity` ($0.90/hr) in `project_create` and `room_start`. Both include Blender 5.2.4, `forma`, and Git LFS.
+Unreal Cloud supports selecting `godot` or `unity` in `project_create` and `room_start` (check [app.unrealcloud.ai](https://app.unrealcloud.ai/) for current hourly rates). Both include Blender 5.2.4, `forma`, and Git LFS.
 
 ## Godot 4.7
 

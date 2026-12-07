@@ -9,7 +9,7 @@ Do you want high-end 3D visuals (Lumen, Nanite, AAA lighting) or Blueprint/C++ w
   └─ yes → Unreal Engine 5.9  (1,800+ typed MCP editor_tools, built-in C++ builds)
 
 Do you want 2D, stylized 3D, plain-text scenes, fast iteration, or a browser (Web) export?
-  └─ yes → Godot 4.7  (lowest cloud hourly cost, text-based .tscn/.gd files, Web export)
+  └─ yes → Godot 4.7  (lightweight cloud runtime, text-based .tscn/.gd files, Web export)
 
 Do you already work in Unity / C# and have your own Unity ID?
   └─ yes → Unity 6 (BYOL)  (official Unity MCP, C# workflow; sign in with your own Unity ID)

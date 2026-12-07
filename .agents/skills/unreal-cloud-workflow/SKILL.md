@@ -24,7 +24,7 @@ When only inspecting or editing source/config text files (`.cpp`, `.h`, `.cs`, `
 
 ## 3. Starting and Working in a Room
 
-- Call `room_start(engine?, project_id?)` (`unreal` $0.60/hr, `godot` $0.15/hr, `unity` $0.90/hr).
+- Call `room_start(engine?, project_id?)` (`unreal`, `godot`, or `unity`; check [app.unrealcloud.ai](https://app.unrealcloud.ai/) for current hourly rates).
 - Startup takes ~3–5 minutes; poll `room_status(session_id)` until `running`.
 - If a room is already active, `room_start` reuses it (`reused: true`) and returns its `session_id`.
 - To let the user inspect or playtest in their browser (desktop or phone), call `view_link(session_id)` (10-minute single-viewer link; pass `takeover: true` to replace an existing viewer).
