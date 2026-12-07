@@ -27,7 +27,8 @@ When only inspecting or editing source/config text files (`.cpp`, `.h`, `.cs`, `
 - Call `room_start(engine?, project_id?)` (`unreal`, `godot`, or `unity`; check [app.unrealcloud.ai](https://app.unrealcloud.ai/) for current hourly rates).
 - Startup takes ~3–5 minutes; poll `room_status(session_id)` until `running`.
 - If a room is already active, `room_start` reuses it (`reused: true`) and returns its `session_id`.
-- To let the user inspect or playtest in their browser (desktop or phone), call `view_link(session_id)` (10-minute single-viewer link; pass `takeover: true` to replace an existing viewer).
+- To let the user inspect or playtest in their browser (desktop or phone), call `view_link(session_id)` (10-minute single-viewer link; pass `takeover: true` to replace an existing viewer). Aim for a playable checkpoint every **10–15 minutes** rather than running silently for 30–60 minutes.
+- **Do not interrupt an active human playtester:** Before restarting PIE, running `build_cpp`, or passing `takeover: true` on `view_link`, check `room_status` for an active viewer / recent input and wait or ask first.
 - Use `room_screenshot(session_id)` for visual verification, `room_record(session_id, ...)` to capture short 0.5–5s clips of animations/VFX/motion, and `room_input(session_id, actions)` only when UI input is needed.
 
 ## 4. Saving and Stopping

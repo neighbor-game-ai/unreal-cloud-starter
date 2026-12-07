@@ -14,7 +14,9 @@ Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each
    - Call `room_stop` when the session finishes so billing stops immediately.
 3. **Prefer offline tools when no GPU is needed.**
    - `files_list`, `file_read`, `file_write`, `web_assets` (`sources` / `search` / `describe`), and `fab` (`status` / `search` / `details` / `library`) work even while the VM is stopped (free). Text writes queue and apply on the next `room_start`.
-4. **Never ask the user to paste tokens or edit MCP files manually** if OAuth 2.1 browser authorization handles it.
+4. **Do not interrupt an active human playtester.**
+   - Before restarting PIE, running `build_cpp`, or taking over `view_link`, check `room_status` for an active viewer and wait or ask first.
+5. **Never ask the user to paste tokens or edit MCP files manually** if OAuth 2.1 browser authorization handles it.
 
 ## MCP Tool Map
 
@@ -56,10 +58,14 @@ Keep this file compact (under 150 lines). Do not bulk-read docs or skills at sta
 
 ## Game-Building Loop (When Starting From Scratch)
 
-When the user asks to "make me a game" or starts a new prototype without supplying their own assets, **build a visual-first "wow" scene before spending time on deep mechanics** so the user sees a real world—not grey walls and a default mannequin—within the first 5–10 minutes after boot:
-1. **Plan & shortlist assets before booting a GPU (free):** Ask 3–4 short questions (genre, feel, art style, engine—offer a default so "you pick" works). Write a 1-page brief in `docs/GAME.md` and break milestones into `docs/TASKS.md`. While the VM is still stopped, use `web_assets(action: "search")` (plus `fab(action: "status")` on UE 5.9) to shortlist 3–5 cohesive CC0 assets: an HDRI sky, 1–2 PBR ground/surface materials, a real hero character with animations (`kaykit` / `opengameart`, or plan to rig/animate with `bonedry`), and 2–3 landmark props.
+When the user asks to "make me a game" or starts a new prototype without supplying their own assets, **build a visual-first "wow" scene before spending time on deep mechanics** so the user sees a real world—not grey walls and a default mannequin—within the first 5–10 minutes after boot, and check in with a playable slice every **10–15 minutes** (never run silently for 30–60 minutes):
+1. **Plan & shortlist assets before booting a GPU (free):** Ask 3–4 short questions (genre, feel, art style, engine—offer a default so "you pick" works). Write a 1-page brief in `docs/GAME.md` and break milestones into `docs/TASKS.md`. While the VM is still stopped, use `web_assets(action: "search")` (and always check `fab(action: "status")` on UE 5.9) to shortlist 3–5 cohesive assets: an HDRI sky, 1–2 PBR ground/surface materials, a real hero character with animations (`kaykit` / `opengameart`, or plan to rig/animate with `bonedry`), and 2–3 landmark props/weapons. Prefer ready-made 3D assets over boxy primitive `forma` stand-ins for characters, weapons, and recognizable props.
 2. **Stage a "wow" first impression right after `room_start` (~5–10 min):** Only call `room_start` once the user approves the plan. Immediately batch-import the shortlisted assets (`web_assets(action: "import")` / `fab`), dress the initial scene (sky/atmosphere, PBR ground, landmark props, hero character in frame), verify visually with `room_screenshot` (or `godot_editor shot`), and give the user a `view_link` early so they can explore a real-looking world before you iterate on mechanics.
-3. **Layer gameplay & motion one vertical slice at a time:** Add responsive controls, character motion (imported animations or `bonedry`, checked via `room_record`), core loop, and SFX (`web_assets` `openverse`)—reporting what passed, what is still broken, and what has not been played by a human yet after each slice.
+3. **Layer gameplay in 10–15 min vertical slices (Look → Motion → Action Feel → Enemies/Mission):**
+   - **Motion states first:** Responsive controls plus complete animation states (idle, walk/run, **jump/airborne**, and aim/action stance—including upper-body pose blending when acting while moving).
+   - **Core action feel next:** Align projectiles/effects to the actual weapon muzzle or hand socket (not just screen center), and add readable tracers/arcs, muzzle or hit flash, recoil, and SFX (`openverse`) instead of thin debug beams.
+   - **Enemies & mission loop after feel works:** Add targets/enemies, clear win/lose objective, and restart flow.
+   - **Checkpoint quality gate (every 10–15 min):** Before sharing each `view_link`, verify no untextured grey walls, default mannequins/boxy stand-ins, or missing animation states remain, and report what passed, what is still rough, and what needs human playtesting.
 4. **Human playtest & clean stop:** Share a `view_link` for playtesting, save all modified assets/scenes/levels, and call `room_stop` when the session ends.
 
 **Direct technical request or bringing your own assets?** Skip the kickoff ceremony and visual-first asset search completely—execute the user's instruction directly.
