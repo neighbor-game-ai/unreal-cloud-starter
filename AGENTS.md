@@ -13,9 +13,9 @@ Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each
    - Only saved assets/scenes/levels persist across `room_stop`.
    - Call `room_stop` when GPU work finishes **and** whenever you are waiting on the user's reply, feedback, or design decision (unless a human is actively playtesting via `view_link`—check `room_status` first).
    - Do **not** stop/restart during short (<5 min) gaps while actively iterating—startup takes ~3–5 min, so batch work cleanly instead of thrashing.
-3. **Write before booting (prefer free offline tools).**
-   - `files_list`, `file_read`, `file_write`, `web_assets` (`sources` / `search` / `describe`), and `fab` (`status` / `search` / `details` / `library`) work while the VM is stopped (free).
-   - Draft plans, shortlist assets, **and write initial C++ / Python / GDScript / C# / config files via `file_write` before calling `room_start`** (writes queue and apply automatically on boot). Don't keep a GPU VM idle while thinking through or writing large code blocks.
+3. **Build & prep before booting (use free offline tools without a GPU VM).**
+   - Omit `session_id` (optionally pass `project_id` and `engine`) to run **`files_list`, `file_read`, `file_write`, `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `asset_prep` (Blender 5.2.4), `web_assets` (`sources`/`search`/`describe`/`import`), `github_sync` (`config`/`status`/`init_ue`/`clone`/`pull`/`commit`/`push`/`log`), and `fab` (`status`/`search`/`details`/`library`)** while the VM is stopped—outputs save directly to project cloud storage and appear automatically on the next `room_start`.
+   - Draft plans, write initial C++ / Python / GDScript / C# / config files, generate/condition/rig/preview 3D meshes, download CC0 assets into `SourceAssets/`, and sync Git **before calling `room_start`** (and pass `idle_timeout_minutes` 5–60 on `room_start` to avoid idle waste).
 4. **Fail fast on stalls and do not interrupt an active human playtester.**
    - If an import or tool call times out, immediately inspect `editor_status` / `editor_dialog` to clear dialogs or recover instead of waiting silently on a hung editor.
    - Before restarting PIE, running `build_cpp`, stopping a room, or taking over `view_link`, check `room_status` for an active viewer and wait or ask first.
@@ -26,15 +26,15 @@ Unreal Cloud runs Unreal Engine 5.9, Godot 4.7, and Unity 6 on cloud GPUs—each
 | Area | Tools | Notes |
 |---|---|---|
 | Projects | `projects_list`, `project_create` | Isolated cloud saves (up to 5 GB each, max 20 projects). |
-| Room lifecycle | `room_start`, `room_status`, `room_stop`, `view_link`, `room_screenshot`, `room_record`, `room_input` | Startup takes ~3–5 min. `view_link` creates a browser stream (`ttl_minutes` 1–1440, default 10; `action: "status"` checks viewers). `room_record` captures 0.5–5s clips. |
-| Web export & publish | `unreal_web_export`, `godot_export`, `unity_build`, `web_publish` | Export to Web and publish a public playable URL (`https://play.unrealcloud.ai/<id>/`) that works even after `room_stop`. First UE Wasm export takes ~5–15 min, so use at milestones (not mid-iteration checks). |
+| Room lifecycle | `room_start`, `room_status`, `room_stop`, `view_link`, `room_screenshot`, `room_record`, `room_input` | Startup takes ~3–5 min. `room_start` supports `idle_timeout_minutes` (5–60, default 20). `view_link` creates a browser stream (`ttl_minutes` 1–1440, default 10; `action: "status"` checks viewers). `room_record` captures 0.5–5s clips. |
+| Web export & publish | `unreal_web_export`, `godot_export`, `unity_build`, `web_publish` | Export to Web and publish a public playable URL (`https://play.unrealcloud.ai/<id>/`) that works even after `room_stop` (no ongoing VM needed for playtesting). First UE Wasm export takes ~5–15 min, so use at milestones (not mid-iteration checks). |
 | Files (offline/online) | `files_list`, `file_read`, `file_write` | UTF-8 text files; pass `base_sha256` for safe updates. |
 | Unreal Engine 5.9 | `editor_tools`, `editor_status`, `editor_dialog`, `editor_python`, `blueprint_set_defaults`, `build_cpp`, `build_status` | 1,800+ typed Editor tools (`list` → `describe` → `call`), non-blocking status/dialog handling, flat Python shortcut, atomic BP defaults. |
-| Web Assets & Fab | `web_assets`, `fab` | Free offline search (`kaykit`, `opengameart`, `polyhaven`, `ambientcg`, `openverse`; EN/JA queries) + direct HTTPS URL import. `fab` searches/installs Fab & Megascans into `/Game/Fab/` when `fab(action: "status")` is ready. |
-| 3D Asset Prep | `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `asset_prep` | `forma`: procedural CAD/mesh. `hullyeah`: decimate/UV/LOD/collision. `bonedry`: headless rig & animation. `jolteon`: PBR PNG preview. `gltf_validate`: Khronos glTF 2.0 check. `asset_prep`: headless Blender 5.2.4 (`bpy`). |
+| Web Assets & Fab | `web_assets`, `fab` | Free offline search & download (`kaykit`, `opengameart`, `polyhaven`, `ambientcg`, `openverse`; EN/JA queries) + direct HTTPS URL import (omit `session_id` to download into `SourceAssets/` without a VM). `fab` searches/installs Fab & Megascans into `/Game/Fab/` when `fab(action: "status")` is ready. |
+| 3D Asset Prep (offline/online) | `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `asset_prep` | All work without a GPU VM when `session_id` is omitted (save directly to project cloud storage): `forma` (CAD/mesh), `hullyeah` (decimate/UV/LOD/collision), `bonedry` (rig/anim), `jolteon` (PBR PNG preview), `gltf_validate` (glTF 2.0 check), `asset_prep` (Blender 5.2.4 `bpy`). |
 | Godot 4.7 | `godot_editor`, `godot_export` | Scene tree, GDScript `run`, viewport `shot`, Web export. |
 | Unity 6 (BYOL) | `unity_mcp`, `unity_consent`, `unity_retry`, `unity_build`, `build_status` | User signs in with their own Unity ID first (`unity.state == "editor_open"`). |
-| GitHub (optional) | `github_sync` | Optional per-project Git + Git LFS sync (background jobs for multi-GB transfers). |
+| GitHub (offline/online) | `github_sync` | Optional per-project Git + Git LFS sync. Works without a GPU VM when `session_id` is omitted (or inside a running room for multi-GB background transfers). |
 
 ## Critical Engine Quirks
 
