@@ -44,8 +44,6 @@ for (const rel of [".mcp.json", ".cursor/mcp.json"]) {
   for (const doc of [
     "START_HERE.md",
     "CHANGELOG.md",
-    "docs/AUTH_HEADLESS.md",
-    "docs/CHOOSING_AN_ENGINE.md",
     "docs/GAME.md",
     "docs/TASKS.md",
     "docs/PROMPTS.md",
@@ -61,6 +59,10 @@ for (const rel of [".mcp.json", ".cursor/mcp.json"]) {
     } catch {
       errors.push(`${doc}: missing required file`);
     }
+  }
+  // Single-source-of-truth guard: guides live exclusively on Unreal Cloud MCP (never duplicated here)
+  for (const removed of ["docs/AUTH_HEADLESS.md", "docs/CHOOSING_AN_ENGINE.md"]) {
+    check(!existsSync(join(ROOT, removed)), `${removed}: must not be duplicated in starter (canonical source is https://mcp.unrealcloud.ai/guides/)`);
   }
 }
 
@@ -88,6 +90,10 @@ for (const rel of agentSkillFiles) {
   check(a === c, `Skill content drift between .agents/skills/${rel} and .claude/skills/${rel}`);
   if (rel.endsWith("SKILL.md")) {
     check(/^---\nname:\s+\S+\ndescription:\s+.+\n---\n/s.test(a), `Invalid SKILL.md frontmatter in ${rel}`);
+    const lineCount = a.split("\n").length;
+    check(lineCount <= 35, `${rel} is ${lineCount} lines — starter skills must stay thin pointers (<= 35 lines) to canonical MCP guides`);
+    check(a.includes('guide(topic:'), `${rel}: must point to canonical MCP guide(topic: "...")`);
+    check(a.includes("https://mcp.unrealcloud.ai/guides/"), `${rel}: must link to canonical https://mcp.unrealcloud.ai/guides/<topic>`);
   }
 }
 
@@ -170,6 +176,8 @@ const FORBIDDEN_PATTERNS = [
   { name: "possible secret token", re: /\b(sk_live_|sk_test_|ghp_|gho_|github_pat_|AIza[0-9A-Za-z_-]{20,})\b/ },
   { name: "removed UE third-person template reference", re: /\b(Lvl_ThirdPerson|TP_ThirdPerson)\b|\/Game\/ThirdPerson/i },
   { name: "hardcoded price", re: /\$\d+(?:\.\d+)?\s*(?:\/hr|\/hour|\/min|per\s+hour|per\s+minute)\b/i },
+  { name: "forbidden internal brand", re: /\bkumo(?:deck)?\b/i },
+  { name: "stale local doc reference", re: /\b(AUTH_HEADLESS|CHOOSING_AN_ENGINE)\.md\b/ },
 ];
 
 function walkAll(dir) {
@@ -188,6 +196,7 @@ for (const file of walkAll(ROOT)) {
   if (rel === "scripts/verify.mjs") continue;
   const content = readFileSync(file, "utf8");
   for (const { name, re } of FORBIDDEN_PATTERNS) {
+    if (name === "stale local doc reference" && rel === "CHANGELOG.md") continue;
     if (re.test(content)) {
       errors.push(`${rel}: matched ${name}`);
     }

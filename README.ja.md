@@ -12,21 +12,21 @@
 |---|---|
 | `START_HERE.md` | 初心者向けの3ステップ導入ガイド（ルートを開く／グローバル導入→接続→最初のひと言） |
 | `CHANGELOG.md` | 更新履歴・バージョン一覧 |
-| `docs/AUTH_HEADLESS.md` | ブラウザ認可が使えない環境（SSH / コンテナ等）向けのデバイスコード認証・`refresh_token` 更新手順 |
-| `scripts/install-global.mjs` | 同梱 Skills と `AGENTS.md` をユーザー領域へ導入し、どのフォルダからでも効かせるスクリプト |
+| `scripts/install-global.mjs` | 軽量 Skill トリガーと `AGENTS.md` をユーザー領域へ導入し、どのフォルダからでも効かせるスクリプト |
 | `.mcp.json` | Claude Code 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`・Streamable HTTP + OAuth 2.1） |
 | `.codex/config.toml` | Codex CLI 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`） |
 | `.cursor/mcp.json` | Cursor 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`） |
-| `AGENTS.md` | 各エージェント共通の基本ルール（VM 運用ルール・タスク別参照表・UE 5.9 の注意点） |
+| `AGENTS.md` | 各エージェント共通の基本ルールと、Unreal Cloud MCP 正本ガイドへの参照表 |
 | `CLAUDE.md` / `GEMINI.md` | 各エージェント用の入口（`AGENTS.md` を読み込み） |
-| `.claude/skills/`・`.agents/skills/` | 4 つの小さな Skills（VM 運用・UE 5.9 MCP・`web_assets`＋`forma`＋Blender アセット処理・Godot / Unity） |
-| `docs/CHOOSING_AN_ENGINE.md` | Unreal Cloud 上での UE 5.9・Godot 4.7・Unity 6（BYOL）選び方ガイド |
+| `.claude/skills/`・`.agents/skills/` | Unreal Cloud MCP の最新 `guide` トピックへ誘導する 4 つの軽量 Skill トリガー（文書の二重持ちなし） |
 | `docs/GAME.md`・`docs/TASKS.md` | 任意の自由メモ＆タスクチェックリスト |
 | `docs/PROMPTS.md` | そのまま貼って使えるサンプルプロンプト集 |
 | `docs/ECOSYSTEM.md`・`docs/skills-catalog.json` | 外部 3D アセット系 MCP とオンデマンド導入できるコミュニティ Skills カタログ（`scripts/install-skill.mjs`） |
 
+> **コツ・ガイドの正本（1 か所に集約）:** 詳細な運用手順・UE 5.9 の落とし穴・並列ワーカー・アセット処理・エンジン比較・ヘッドレス認証などのガイドは、すべて Unreal Cloud MCP 側（無料の `guide` ツール・`unreal-cloud://guides/*`・公開 URL **[mcp.unrealcloud.ai/guides](https://mcp.unrealcloud.ai/guides)**）に 1 か所で管理されています。このリポジトリ側に同じ内容を二重持ちしないため、古いクローンでも常に最新ガイドを参照できます。
+>
 > **Skills を入れたくない場合（上級者向け）**
-> `.claude/skills/` と `.agents/skills/` は丸ごと削除しても問題ありません。`.mcp.json` / `.codex/config.toml` と `AGENTS.md` だけで動作します。
+> `.claude/skills/` と `.agents/skills/` は丸ごと削除しても問題ありません（スターター自体をクローンせずに使うこともできます）。`.mcp.json` / `.codex/config.toml` と `AGENTS.md` だけで動作します。
 
 ## 事前準備
 
@@ -103,16 +103,16 @@ node scripts/install-global.mjs
 
 ### ブラウザ認可が使えない環境（SSH / リモート / コンテナ）
 
-ローカルのブラウザへリダイレクト（`127.0.0.1`）できない環境では、**[docs/AUTH_HEADLESS.md](./docs/AUTH_HEADLESS.md)** のデバイスコード方式（RFC 8628）と `refresh_token` による自動更新手順を使ってください。
+ローカルのブラウザへリダイレクト（`127.0.0.1`）できない環境では、公開ガイド **[Headless OAuth](https://mcp.unrealcloud.ai/guides/headless-auth)**（`curl -s https://mcp.unrealcloud.ai/guides/headless-auth`）のデバイスコード方式（RFC 8628）と `refresh_token` による自動更新手順を使ってください。
 
-## 同梱 Skills（任意・用途別）
+## 同梱 Skill トリガー（任意・正本参照型）
 
-必要なときだけ働くよう、用途ごとに 4 つへ小さく分けています。
+各 Skill は Unreal Cloud MCP の最新ガイド（`guide(topic)`・`unreal-cloud://guides/*`・`https://mcp.unrealcloud.ai/guides/*`）へ誘導する軽量トリガーのみで、中身をリポジトリに二重持ちしません。
 
-1. **`unreal-cloud-workflow`** — 課金前の状態確認、VM の起動・停止、ブラウザ操作リンク（`view_link`）、スクショ・短尺録画（`room_screenshot` / `room_record`）、停止中のテキスト編集、Web 書き出し＆公開 URL 発行（`web_publish` → `https://play.unrealcloud.ai/<id>/`、VM 停止後もプレイ可能）、`github_sync`（Git + Git LFS）。
-2. **`unreal-engine-mcp`** — UE 5.9 の 1,800 以上の `editor_tools` 活用、`editor_status` / `editor_dialog` / `editor_python` / `blueprint_set_defaults`、Blueprint 編集の注意点、C++ ビルド（`build_cpp`）、Web 書き出し（`unreal_web_export`）。
-3. **`asset-pipeline`** — `web_assets` による無料 CC0 素材（KayKit / OpenGameArt / Poly Haven / ambientCG / Openverse・公開 HTTPS URL）の検索＆部屋への直接取り込み＋`fab`（連携時）、`forma` による高速 3D 生成、`bonedry` による自動リグ・モーション、`hullyeah` / `jolteon` / `gltf_validate`、ヘッドレス Blender 5.2.4（`asset_prep`）。
-4. **`godot-and-unity`** — Godot 4.7（`godot_editor` / `godot_export`）と Unity 6（自分の Unity ID でログインする BYOL 方式：`unity_consent` / `unity_mcp` / `unity_build`）。
+1. **`unreal-cloud-workflow`** → `workflow` / `web-publish` / `headless-auth` / `engines`
+2. **`unreal-engine-mcp`** → `ue-pitfalls` / `ue-scripting` / `ue-parallel` / `web-publish`
+3. **`asset-pipeline`** → `assets` / `ue-pitfalls`
+4. **`godot-and-unity`** → `godot-unity` / `web-publish` / `engines`
 
 ## 外部の 3D アセット MCP・コミュニティ Skills との併用
 

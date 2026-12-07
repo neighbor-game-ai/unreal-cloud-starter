@@ -4,7 +4,7 @@
 
 ## Project
 - **Cloud project name:**
-- **Engine:** (Unreal Engine 5.9 / Godot 4.7 / Unity 6 — see [CHOOSING_AN_ENGINE.md](./CHOOSING_AN_ENGINE.md) if undecided)
+- **Engine:** (Unreal Engine 5.9 / Godot 4.7 / Unity 6 — see [Choosing an Engine](https://mcp.unrealcloud.ai/guides/engines) or call `guide(topic: "engines")` if undecided)
 
 ## What You Are Building
 <!-- Describe your idea, references, or goals in your own words. -->

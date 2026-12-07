@@ -12,21 +12,21 @@ New to AI game dev or Unreal Cloud? Read **[START_HERE.md](./START_HERE.md)** fi
 |---|---|
 | `START_HERE.md` | Beginner-friendly 3-step guide (open repo root or install globally, connect, send your first message) |
 | `CHANGELOG.md` | Version history and recent starter updates |
-| `docs/AUTH_HEADLESS.md` | Device-code OAuth & `refresh_token` guide for SSH / headless / no-browser environments |
-| `scripts/install-global.mjs` | Install bundled skills and `AGENTS.md` globally so they work from any folder |
+| `scripts/install-global.mjs` | Install lightweight skill triggers and `AGENTS.md` globally so they work from any folder |
 | `.mcp.json` | Claude Code project MCP config (`https://mcp.unrealcloud.ai/mcp`, Streamable HTTP + OAuth 2.1) |
 | `.codex/config.toml` | Codex CLI project MCP config (`https://mcp.unrealcloud.ai/mcp`) |
 | `.cursor/mcp.json` | Cursor project MCP config (`https://mcp.unrealcloud.ai/mcp`) |
-| `AGENTS.md` | Shared operational rules for coding agents (VM safety, task routing, UE 5.9 quirks) |
+| `AGENTS.md` | Shared baseline rules and routing table to canonical Unreal Cloud MCP guides |
 | `CLAUDE.md` / `GEMINI.md` | Agent entry points importing `AGENTS.md` |
-| `.claude/skills/` & `.agents/skills/` | 4 small, focused skills (VM workflow, UE 5.9 MCP, `web_assets` + `forma` + Blender asset pipeline, Godot & Unity) |
-| `docs/CHOOSING_AN_ENGINE.md` | Decision tree comparing UE 5.9, Godot 4.7, and Unity 6 (BYOL) on Unreal Cloud |
+| `.claude/skills/` & `.agents/skills/` | 4 lightweight skill triggers that route straight to Unreal Cloud's live MCP `guide` topics (zero duplicated docs) |
 | `docs/GAME.md` & `docs/TASKS.md` | Optional freeform project notes and task checklist |
 | `docs/PROMPTS.md` | Copy-paste starter prompts for common tasks |
 | `docs/ECOSYSTEM.md` & `docs/skills-catalog.json` | Curated opt-in catalog of external 3D MCPs and on-demand community skills (`scripts/install-skill.mjs`) |
 
+> **Canonical Guides (Single Source of Truth):** All detailed tips, pitfalls, engine comparisons, parallel worker recipes, asset workflows, and headless OAuth docs live in **one place** on Unreal Cloud MCP—via the free `guide` tool, MCP resources (`unreal-cloud://guides/*`), and public HTTP at **[mcp.unrealcloud.ai/guides](https://mcp.unrealcloud.ai/guides)**—so they never drift or go stale in local clones.
+>
 > **Prefer a minimal setup?**
-> You do not have to keep the skills. Delete `.claude/skills/` and `.agents/skills/` at any time—the MCP connection and `AGENTS.md` work on their own.
+> You do not have to keep the skills (or even clone this repo). Delete `.claude/skills/` and `.agents/skills/` at any time—the MCP connection and `AGENTS.md` work on their own.
 
 ## Prerequisites
 
@@ -103,16 +103,16 @@ This installs the 4 bundled skills into your user-level skill folders (`~/.claud
 
 ### Headless / SSH / No-Browser Environments
 
-If your agent runs on a remote machine or container where browser OAuth redirect (`127.0.0.1`) cannot complete, see **[docs/AUTH_HEADLESS.md](./docs/AUTH_HEADLESS.md)** for RFC 8628 Device Code authorization and `refresh_token` renewal.
+If your agent runs on a remote machine or container where browser OAuth redirect (`127.0.0.1`) cannot complete, see the live **[Headless OAuth guide](https://mcp.unrealcloud.ai/guides/headless-auth)** (`curl -s https://mcp.unrealcloud.ai/guides/headless-auth`) for RFC 8628 Device Code authorization and `refresh_token` renewal.
 
-## Included Skills (Optional & Modular)
+## Included Skill Triggers (Optional & Single-Source)
 
-Each skill is kept short and scoped to one area so it only activates when relevant:
+Each skill is a tiny trigger stub that points your agent directly to the canonical live guides served by Unreal Cloud MCP (`guide(topic)` / `unreal-cloud://guides/*` / `https://mcp.unrealcloud.ai/guides/*`)—nothing is duplicated in this repo:
 
-1. **`unreal-cloud-workflow`** — Non-billing status checks, starting/stopping cloud rooms, `view_link` browser streaming, `room_screenshot` / `room_record` verification, offline file editing (`files_list` / `file_read` / `file_write`), publishing playable Web builds (`web_publish` → `https://play.unrealcloud.ai/<id>/`, playable even after `room_stop`), and optional `github_sync` (Git + Git LFS).
-2. **`unreal-engine-mcp`** — Working efficiently with UE 5.9's 1,800+ `editor_tools`, `editor_status` / `editor_dialog` / `editor_python` / `blueprint_set_defaults`, Blueprint mutation vs. read-only DSL, C++ `build_cpp`, and WebAssembly/WebGPU export (`unreal_web_export`).
-3. **`asset-pipeline`** — Searching and importing free CC0 3D models, 2D textures/sprites, PBR materials, HDRIs, audio, and direct HTTPS URLs with `web_assets` (KayKit, OpenGameArt, Poly Haven, ambientCG, Openverse) + `fab` (when connected), procedural props (`forma`), rigging/animation (`bonedry`), mesh optimization/preview (`hullyeah`, `jolteon`, `gltf_validate`), and headless Blender 5.2.4 (`asset_prep`).
-4. **`godot-and-unity`** — Controlling Godot 4.7 (`godot_editor`, `godot_export`) and Unity 6 with your own Unity ID (`unity_consent`, `unity_mcp`, `unity_build`).
+1. **`unreal-cloud-workflow`** → `workflow`, `web-publish`, `headless-auth`, `engines`
+2. **`unreal-engine-mcp`** → `ue-pitfalls`, `ue-scripting`, `ue-parallel`, `web-publish`
+3. **`asset-pipeline`** → `assets`, `ue-pitfalls`
+4. **`godot-and-unity`** → `godot-unity`, `web-publish`, `engines`
 
 ## Extending with External 3D Asset MCPs & Community Skills
 

@@ -30,9 +30,10 @@ function usage() {
   node scripts/install-global.mjs --remove [--target all|claude|agents|gemini] [--dry-run]
 
 What this does:
-  1. Copies the bundled Unreal Cloud skills from .agents/skills/ into user-level
+  1. Copies the lightweight Unreal Cloud skill triggers from .agents/skills/ into user-level
      skill directories under ${HOME} (~/.claude/skills, ~/.agents/skills, ~/.gemini/skills).
-  2. Copies AGENTS.md, CHANGELOG.md, and docs/AUTH_HEADLESS.md into ${GLOBAL_GUIDE_DIR}.
+  2. Copies AGENTS.md and CHANGELOG.md into ${GLOBAL_GUIDE_DIR}.
+     (Canonical live guides—including headless OAuth—live on https://mcp.unrealcloud.ai/guides.)
   3. Never modifies your existing ~/.claude/CLAUDE.md or ~/.gemini/GEMINI.md automatically.`);
 }
 
@@ -80,12 +81,11 @@ function installGlobal(targets, dryRun) {
   const guideFiles = [
     { src: join(ROOT, "AGENTS.md"), dst: join(GLOBAL_GUIDE_DIR, "AGENTS.md") },
     { src: join(ROOT, "CHANGELOG.md"), dst: join(GLOBAL_GUIDE_DIR, "CHANGELOG.md") },
-    { src: join(ROOT, "docs", "AUTH_HEADLESS.md"), dst: join(GLOBAL_GUIDE_DIR, "docs", "AUTH_HEADLESS.md") },
   ];
 
   console.log(`\n${dryRun ? "[dry-run] " : ""}Installing shared guide to: ${GLOBAL_GUIDE_DIR}`);
   if (!dryRun) {
-    mkdirSync(join(GLOBAL_GUIDE_DIR, "docs"), { recursive: true });
+    mkdirSync(GLOBAL_GUIDE_DIR, { recursive: true });
   }
   for (const { src, dst } of guideFiles) {
     console.log(`  - ${dst}`);

@@ -3,6 +3,15 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-08.1] — Single Source of Truth on Unreal Cloud MCP
+
+### Changed
+- **Consolidated all tips, pitfalls, engine guides, and headless OAuth docs into one canonical source on Unreal Cloud MCP** (`guide` tool, `unreal-cloud://guides/*` MCP resources, and public HTTP `https://mcp.unrealcloud.ai/guides/<topic>`):
+  - Converted `.agents/skills/*/SKILL.md` and `.claude/skills/*/SKILL.md` into lightweight trigger stubs that point directly to the live MCP guides—eliminating dual-maintenance drift and stale local clones.
+  - Slimmed `AGENTS.md` down to baseline guardrails + canonical topic routing table + starter-only workspace features.
+  - Removed duplicated `docs/AUTH_HEADLESS.md` and `docs/CHOOSING_AN_ENGINE.md`; linked directly to `https://mcp.unrealcloud.ai/guides/headless-auth` and `https://mcp.unrealcloud.ai/guides/engines` across `README.md`, `README.ja.md`, `START_HERE.md`, `AGENTS.md`, `docs/GAME.md`, and `scripts/install-global.mjs`.
+  - Updated `scripts/verify.mjs` with an anti-duplication guard ensuring starter skills remain thin pointers to the canonical MCP guides and duplicated doc files do not return.
+
 ## [2026-12-07.6] — On-Demand MCP Guides & Resources
 
 ### Added

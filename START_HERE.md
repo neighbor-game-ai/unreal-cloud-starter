@@ -13,7 +13,7 @@ If you only read one file before starting, read this one.
    ```bash
    node scripts/install-global.mjs
    ```
-   This copies the 4 Unreal Cloud skills into your user-level skill directories (`~/.claude/skills/`, `~/.agents/skills/`, `~/.gemini/skills/`) and saves `AGENTS.md` to `~/.unreal-cloud-starter/AGENTS.md` so you can use them in any project folder.
+   This installs the 4 lightweight skill triggers (which point to Unreal Cloud's live canonical MCP guides) into your user-level skill directories (`~/.claude/skills/`, `~/.agents/skills/`, `~/.gemini/skills/`) and saves `AGENTS.md` to `~/.unreal-cloud-starter/AGENTS.md` so you can use them in any project folder.
 
 ---
 
@@ -24,7 +24,7 @@ If you only read one file before starting, read this one.
    - **Claude Code:** `claude` → approve the `unreal-cloud` MCP server → sign in once in your browser.
    - **Codex CLI:** `codex mcp login unreal-cloud && codex`
    - **Cursor:** Open the folder → enable `unreal-cloud` in MCP settings → sign in once in your browser.
-   - **Headless / SSH / no local browser?** Use the Device Code OAuth flow in [docs/AUTH_HEADLESS.md](./docs/AUTH_HEADLESS.md).
+   - **Headless / SSH / no local browser?** Use the Device Code OAuth flow in the [Headless OAuth guide](https://mcp.unrealcloud.ai/guides/headless-auth) (or `curl -s https://mcp.unrealcloud.ai/guides/headless-auth`).
 
 ---
 
@@ -50,7 +50,8 @@ Check my Unreal Cloud connection with projects_list and room_status (do not star
 
 Work however you like—there is no required template or build order. Here are the core cloud tools you can combine in any order:
 
-- **Pick any engine:** Unreal Engine 5.9, Godot 4.7, or Unity 6 (BYOL). See [docs/CHOOSING_AN_ENGINE.md](./docs/CHOOSING_AN_ENGINE.md) if undecided.
+- **Pick any engine:** Unreal Engine 5.9, Godot 4.7, or Unity 6 (BYOL). See the [Choosing an Engine guide](https://mcp.unrealcloud.ai/guides/engines) (or ask your agent to call `guide(topic: "engines")`) if undecided.
+- **Always-current guides (single source of truth):** All detailed workflows, UE 5.9 pitfalls, parallel headless workers, asset pipeline, and Web publish guides are served live from Unreal Cloud MCP via `guide(topic)` / `unreal-cloud://guides/*` and publicly at [mcp.unrealcloud.ai/guides](https://mcp.unrealcloud.ai/guides)—nothing is duplicated in this starter so guides never go stale.
 - **Prep for free while stopped:** Edit code/text files (`files_list`, `file_read`, `file_write`), search or prepare assets (`web_assets`, `fab`, `forma`, `hullyeah`, `bonedry`, `jolteon`, `asset_prep`), or sync Git (`github_sync`) without starting a GPU VM. *(Brand-new projects need one initial boot+stop before offline `file_write` works.)*
 - **Start a room & inspect live:** Call `room_start` when you need the engine/GPU (UE 5.9 starts on a minimal Blank C++ project with writable `/Game/Maps/Main`), check results with `room_screenshot` (or `godot_editor shot`), and open a live browser `view_link` whenever you want to inspect or test directly.
 - **Publish to the Web when you want to share (optional):** Export (`unreal_web_export`, `godot_export`, or `unity_build`) and call `web_publish` to get a public URL (`https://play.unrealcloud.ai/<id>/`) that keeps working after the VM stops. *(Note: the first Unreal Engine Web export takes ~5–15 minutes.)*
