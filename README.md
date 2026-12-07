@@ -1,0 +1,115 @@
+# Unreal Cloud Starter
+
+[日本語版 README はこちら (README.ja.md)](./README.ja.md)
+
+An open-source starter template for using **[Unreal Cloud](https://unrealcloud.ai/)** (`https://mcp.unrealcloud.ai/mcp`) with **Claude Code**, **Codex CLI**, and **Cursor**—zero local game-engine installation required.
+
+Use this repository as-is if you want a guided setup with ready-to-use agent instructions and focused skills, or strip out the skills folder if you only want the minimal MCP config.
+
+## What's Included
+
+| Path | Purpose |
+|---|---|
+| `.mcp.json` | Claude Code project MCP config (`https://mcp.unrealcloud.ai/mcp`, Streamable HTTP + OAuth 2.1) |
+| `.codex/config.toml` | Codex CLI project MCP config (`https://mcp.unrealcloud.ai/mcp`) |
+| `.cursor/mcp.json` | Cursor project MCP config (`https://mcp.unrealcloud.ai/mcp`) |
+| `AGENTS.md` | Shared operational rules for Codex & Claude Code (VM cost safety, tool map, UE 5.9 quirks) |
+| `CLAUDE.md` | Claude Code entry point importing `AGENTS.md` |
+| `.claude/skills/` & `.agents/skills/` | 4 small, focused skills (VM workflow, UE 5.9 MCP, `forma` + Blender asset pipeline, Godot & Unity) |
+| `docs/PROMPTS.md` | Copy-paste starter prompts for common tasks |
+| `docs/ECOSYSTEM.md` | Opt-in curated guide to external 3D asset MCPs and community UE skills/toolkits |
+
+> **Prefer a minimal setup?**
+> You do not have to keep the skills. Delete `.claude/skills/` and `.agents/skills/` at any time—the MCP connection and `AGENTS.md` work on their own.
+
+## Prerequisites
+
+1. An **Unreal Cloud** account with access to [app.unrealcloud.ai](https://app.unrealcloud.ai/) (join the waitlist at [unrealcloud.ai](https://unrealcloud.ai/) if you do not have an invite yet).
+2. One of:
+   - [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
+   - [OpenAI Codex CLI](https://github.com/openai/codex)
+   - [Cursor](https://cursor.com/) (or any MCP client supporting Streamable HTTP + OAuth 2.1)
+
+## Quickstart
+
+Clone this repository (or click **Use this template** on GitHub) and open it in your preferred AI agent.
+
+### Claude Code
+
+```bash
+git clone https://github.com/neighbor-game-ai/unreal-cloud-starter.git
+cd unreal-cloud-starter
+claude
+```
+
+1. Approve the project `.mcp.json` server (`unreal-cloud`) when prompted.
+2. Complete the one-time browser OAuth approval (tokens refresh automatically for 30 days).
+3. Ask Claude to check your projects (`projects_list` and `room_status`—no GPU billing).
+
+Alternatively, register the MCP server globally without cloning:
+
+```bash
+claude mcp add --transport http unreal-cloud https://mcp.unrealcloud.ai/mcp
+```
+
+### Codex CLI
+
+```bash
+git clone https://github.com/neighbor-game-ai/unreal-cloud-starter.git
+cd unreal-cloud-starter
+codex mcp login unreal-cloud
+codex
+```
+
+1. `codex mcp login unreal-cloud` opens your browser for the one-time OAuth 2.1 approval.
+2. Start `codex` in this folder; Codex reads `.codex/config.toml`, `AGENTS.md`, and `.agents/skills/` automatically.
+
+Alternatively, register the MCP server globally without cloning:
+
+```bash
+codex mcp add unreal-cloud --url https://mcp.unrealcloud.ai/mcp
+codex mcp login unreal-cloud
+```
+
+### Cursor
+
+Open this folder in Cursor. `.cursor/mcp.json` pre-configures `https://mcp.unrealcloud.ai/mcp`. Enable the `unreal-cloud` server in MCP settings and complete the one-time OAuth sign-in.
+
+## Included Skills (Optional & Modular)
+
+Each skill is kept short and scoped to one area so it only activates when relevant:
+
+1. **`unreal-cloud-workflow`** — Non-billing status checks, starting/stopping cloud rooms, `view_link` browser streaming, offline file editing (`files_list` / `file_read` / `file_write`), and optional `github_sync` (Git + Git LFS).
+2. **`unreal-engine-mcp`** — Working efficiently with UE 5.9's 1,800+ `editor_tools`, Blueprint mutation vs. read-only DSL, Editor Python rules, and C++ `build_cpp`.
+3. **`asset-pipeline`** — Generating watertight 3D props with `forma` (with inline 4-view PNG previews) and converting/fixing meshes in headless Blender 5.2.4 (`asset_prep`), then importing into UE / Godot / Unity.
+4. **`godot-and-unity`** — Controlling Godot 4.7 (`godot_editor`, `godot_export`) and Unity 6 with your own Unity ID (`unity_consent`, `unity_mcp`, `unity_build`).
+
+## Extending with External 3D Asset MCPs & Community Skills
+
+Unreal Cloud already includes UE 5.9 MCP, Unity official MCP, Godot Editor control, Blender 5.2.4, `forma`, and Git LFS inside every cloud room—so external MCPs are **not** enabled by default.
+
+If you want to combine Unreal Cloud with external AI 3D generators (Tripo, Meshy, Itemsmith, Gobkit, Cozu, 3D Texel, etc.) or community Unreal Engine toolkits, see **[docs/ECOSYSTEM.md](./docs/ECOSYSTEM.md)** for opt-in setup notes.
+
+## Starter Prompts
+
+Not sure what to ask first? See **[docs/PROMPTS.md](./docs/PROMPTS.md)** for ready-to-paste prompts.
+
+## Verification (For Contributors)
+
+```bash
+node scripts/verify.mjs
+```
+
+Validates `.mcp.json`, `.cursor/mcp.json`, `.codex/config.toml`, skill frontmatter, and ensures `.claude/skills/` and `.agents/skills/` remain in sync.
+
+## License & Legal
+
+- **License**: [MIT](./LICENSE) — Copyright © 2026 NEIGHBOR Inc.
+- **Operator**: NEIGHBOR Inc. (株式会社 NEIGHBOR)
+- **Service**: [https://unrealcloud.ai/](https://unrealcloud.ai/) · [Console](https://app.unrealcloud.ai/)
+
+---
+
+Unreal® and Unreal Engine® are trademarks or registered trademarks of Epic Games, Inc. in the United States of America and elsewhere. GODOT is a registered trademark of the Godot Foundation. Unity is a trademark or registered trademark of Unity Technologies or its affiliates. Blender is a registered trademark of the Blender Foundation.
+
+This service and repository are not affiliated with or endorsed by Epic Games, Inc., the Godot Foundation, Unity Technologies, or the Blender Foundation.

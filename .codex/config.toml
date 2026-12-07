@@ -1,0 +1,5 @@
+# Project-scoped MCP configuration for Codex CLI
+# After cloning, run `codex mcp login unreal-cloud` once to authorize via OAuth 2.1.
+
+[mcp_servers.unreal-cloud]
+url = "https://mcp.unrealcloud.ai/mcp"

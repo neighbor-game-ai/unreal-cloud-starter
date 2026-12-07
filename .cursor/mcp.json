@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "unreal-cloud": {
+      "url": "https://mcp.unrealcloud.ai/mcp"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+# Starter Prompts
+
+Copy and paste any of these into Claude Code, Codex, or Cursor after connecting to `https://mcp.unrealcloud.ai/mcp`.
+
+---
+
+## 1. First Connection Check (Free — No VM Start)
+
+**English:**
+> Check my Unreal Cloud connection using `projects_list` and `room_status`. Do not start a VM yet. Tell me what projects I have and ask what I want to build.
+
+**日本語:**
+> `projects_list` と `room_status` で Unreal Cloud の接続確認をして。まだ VM は起動しないで、今あるプロジェクト一覧と状態を報告して。
+
+---
+
+## 2. Create a Playable Unreal Engine 5.9 Prototype
+
+**English:**
+> Create a new Unreal Engine project called `ArenaProto`, start the room, and build a small playable arena level with a floor, walls, lighting, and a player start. Capture a screenshot for me to review, generate a `view_link` so I can test it in my browser, and stop the room once I say I'm done.
+
+**日本語:**
+> `ArenaProto` という Unreal Engine プロジェクトを作って VM を起動し、床・壁・ライティング・PlayerStart がある小さな試作レベルを作って。スクリーンショットで進捗を見せつつ、ブラウザから触れる `view_link` を出して。終わったら声をかけるのでその時に保存して VM を止めて。
+
+---
+
+## 3. Generate a 3D Prop with `forma` + Blender and Import to UE
+
+**English:**
+> In my running room, use `forma` to generate a stylized sci-fi crate with `preview: true` so we can inspect the 4-view render first. Once it looks good, export it to `SourceAssets/scifi_crate.glb`, import it into `/Game/Models`, place it in the current level, and save the asset and level.
+
+**日本語:**
+> 起動中の部屋で、`forma` を使って SF 風の木箱を作り、`preview: true` で 4 面プレビューを見せて。問題なければ `SourceAssets/scifi_crate.glb` に書き出して `/Game/Models` にインポートし、レベルに配置して保存して。
+
+---
+
+## 4. Offline Code Edit (Free — No VM Required)
+
+**English:**
+> Without starting a VM, list the files in my project (`files_list`), inspect the `Source/` folder, and explain the project structure.
+
+**日本語:**
+> VM を起動せずに `files_list` でプロジェクトのファイル一覧を見て、`Source/` の構成を教えて。
+
+---
+
+## 5. Godot 4.7 Quick Start
+
+**English:**
+> Create a Godot project called `Arcade2D`, start a Godot room, inspect the scene tree with `godot_editor`, and create a simple playable scene. Show me a viewport screenshot (`op: "shot"`).
+
+**日本語:**
+> `Arcade2D` という Godot プロジェクトを作って Godot の部屋を起動し、`godot_editor` でシンプルな遊べるシーンを作って。ビューポートのスクショ（`op: "shot"`）も見せて。
+
+---
+
+## 6. Unity 6 Quick Start (BYOL)
+
+**English:**
+> Create a Unity project called `UnityProto` and start a Unity room. Guide me through Unity ID sign-in if needed, ask before accepting Unity Personal terms, and once `editor_open` is ready, list the available `unity_mcp` tools.
+
+**日本語:**
+> `UnityProto` という Unity プロジェクトを作って Unity の部屋を起動して。Unity ID サインインが必要なら案内して、規約同意が必要なら必ず私に確認してから進めて。`editor_open` になったら `unity_mcp` で使える道具一覧を確認して。

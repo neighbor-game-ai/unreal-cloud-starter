@@ -1,0 +1,21 @@
+# OS & editors
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local secrets & overrides
+.env
+.env.*
+*.local.json
+.claude/settings.local.json
+
+# Local scratch & downloaded project archives
+exports/
+downloads/
+tmp/
+*.tar.zst
+*.tar.gz
+*.zip
