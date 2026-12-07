@@ -52,7 +52,7 @@ Keep this file compact (under 150 lines). Do not bulk-read docs or skills at sta
 | Unreal Engine 5.9 `editor_tools`, Blueprints, Python, C++ | `.agents/skills/unreal-engine-mcp/SKILL.md` |
 | Free web assets (`web_assets`), procedural props (`forma`), or Blender prep (`asset_prep`) | `.agents/skills/asset-pipeline/SKILL.md` |
 | Godot 4.7 or Unity 6 (BYOL) workflows | `.agents/skills/godot-and-unity/SKILL.md` |
-| Adding optional external 3D asset MCPs | `docs/ECOSYSTEM.md` |
+| Adding optional external 3D asset MCPs or community skills (e.g., `sakurai-skill`) | `docs/ECOSYSTEM.md` |
 
 ## Game-Building Loop (When Starting From Scratch)
 

@@ -1,4 +1,4 @@
-# Ecosystem & Opt-In Extensions (External MCPs & UE Skills)
+# Ecosystem & Opt-In Extensions (External MCPs & Community Skills)
 
 Unreal Cloud already includes **UE 5.9 MCP (1,800+ tools)**, **Unity Official MCP**, **Godot 4.7 Editor control**, **`web_assets`** (zero-login live search & import from Poly Haven, ambientCG, Openverse, and public HTTPS URLs), **Blender 5.2.4 (`asset_prep`)**, **`forma`**, and **Git LFS** inside every cloud room—so **none of the external tools below are enabled by default**.
 
@@ -52,4 +52,30 @@ codex mcp add itemsmith --url https://game-assets.realisticragdollengine.com/mcp
 
 ---
 
-*All third-party repositories and MCP endpoints listed above are independent projects not operated by NEIGHBOR Inc. Verify licenses, terms of service, and credentials before using them in commercial projects.*
+## 4. Game Design & Game-Feel Skills (Opt-In)
+
+| Repository | License | What It Does | Notes for Unreal Cloud Users |
+|---|---|---|---|
+| [kociden/sakurai-skill](https://github.com/kociden/sakurai-skill) | None specified (All Rights Reserved) | Unofficial fan-made **Japanese** Agent Skill (`SKILL.md` + 14 reference files) summarizing game design and game-feel principles (hitstop, controls, rewards, difficulty, UI, sound, planning) from 257 episodes of YouTube *"桜井政博のゲーム作るには"* | **Not bundled** in this starter because upstream specifies no open-source license (and to keep default skills minimal for advanced users). Install directly from upstream into your user-level skills directory if you want Japanese game-feel or design review. |
+
+Opt-in install directly from upstream (keeps your project repo clean and avoids redistributing upstream files):
+
+```bash
+git clone --depth 1 https://github.com/kociden/sakurai-skill.git /tmp/sakurai-skill
+
+# Claude Code (user-level)
+mkdir -p ~/.claude/skills && cp -r /tmp/sakurai-skill/skills/sakurai ~/.claude/skills/sakurai
+
+# Codex CLI / Agents (user-level)
+mkdir -p ~/.agents/skills && cp -r /tmp/sakurai-skill/skills/sakurai ~/.agents/skills/sakurai
+
+rm -rf /tmp/sakurai-skill
+```
+
+Once installed, ask your agent in Japanese (e.g., 「桜井さんならどうする？」「このゲームの手応えをレビューして」) when planning or polishing a playable build.
+
+> **License & Disclaimer:** `kociden/sakurai-skill` is an unofficial fan-made project not affiliated with Masahiro Sakurai or Sora Ltd. Because the upstream repository does not specify an open-source license, do **not** commit or redistribute its files into your own repositories.
+
+---
+
+*All third-party repositories, skills, and MCP endpoints listed above are independent projects not operated by NEIGHBOR Inc. Verify licenses, terms of service, and credentials before using them in commercial projects.*

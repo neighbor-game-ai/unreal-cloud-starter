@@ -95,11 +95,11 @@ codex mcp login unreal-cloud
 3. **`asset-pipeline`** — `web_assets` による無料 CC0 素材（Poly Haven / ambientCG / Openverse・公開 HTTPS URL）の検索＆部屋への直接取り込み、`forma` による高速 3D 生成＋4 面プレビュー、ヘッドレス Blender 5.2.4（`asset_prep`）での変換・調整。
 4. **`godot-and-unity`** — Godot 4.7（`godot_editor` / `godot_export`）と Unity 6（自分の Unity ID でログインする BYOL 方式：`unity_consent` / `unity_mcp` / `unity_build`）。
 
-## 外部の 3D アセット MCP・UE Skills との併用
+## 外部の 3D アセット MCP・コミュニティ Skills との併用
 
-Unreal Cloud には UE 5.9 公式 MCP・Unity 公式 MCP・Godot 操作・`web_assets`（Poly Haven・ambientCG・Openverse・公開 HTTPS URL からの無料素材検索＆取り込み）・Blender 5.2.4・`forma`・Git LFS が最初から入っているため、外部 MCP は**既定では有効にしていません**。
+Unreal Cloud には UE 5.9 公式 MCP・Unity 公式 MCP・Godot 操作・`web_assets`（Poly Haven・ambientCG・Openverse・公開 HTTPS URL からの無料素材検索＆取り込み）・Blender 5.2.4・`forma`・Git LFS が最初から入っているため、外部 MCP や外部 Skills は**既定では有効にしていません**。
 
-Tripo・Meshy・Itemsmith・Gobkit・Cozu・3D Texel などの外部 3D アセット系 MCP やコミュニティ製 UE ツールを追加したい場合は、**[docs/ECOSYSTEM.md](./docs/ECOSYSTEM.md)** を参照してください。
+Tripo・Meshy・Itemsmith・Gobkit・Cozu・3D Texel などの外部 3D アセット系 MCP、コミュニティ製 UE ツール、またはゲーム企画・手応えレビュー用の日本語 Skill **[kociden/sakurai-skill](https://github.com/kociden/sakurai-skill)**（ライセンス未指定のため同梱せず、上流から任意導入）を併用したい場合は、**[docs/ECOSYSTEM.md](./docs/ECOSYSTEM.md)** を参照してください。
 
 ## 最初のプロンプト例
 

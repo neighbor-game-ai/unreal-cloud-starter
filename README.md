@@ -99,7 +99,7 @@ Each skill is kept short and scoped to one area so it only activates when releva
 
 Unreal Cloud already includes UE 5.9 MCP, Unity official MCP, Godot Editor control, `web_assets` (live zero-login search & import from Poly Haven, ambientCG, Openverse, and public HTTPS URLs), Blender 5.2.4, `forma`, and Git LFS inside every cloud room—so external MCPs are **not** enabled by default.
 
-If you want to combine Unreal Cloud with external AI 3D generators (Tripo, Meshy, Itemsmith, Gobkit, Cozu, 3D Texel, etc.) or community Unreal Engine toolkits, see **[docs/ECOSYSTEM.md](./docs/ECOSYSTEM.md)** for opt-in setup notes.
+If you want to combine Unreal Cloud with external AI 3D generators (Tripo, Meshy, Itemsmith, Gobkit, Cozu, 3D Texel, etc.), community Unreal Engine toolkits, or opt-in game-design review skills such as **[kociden/sakurai-skill](https://github.com/kociden/sakurai-skill)** (Japanese, installed directly from upstream), see **[docs/ECOSYSTEM.md](./docs/ECOSYSTEM.md)** for setup notes.
 
 ## Starter Prompts
 
