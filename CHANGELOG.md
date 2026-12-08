@@ -3,6 +3,14 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-08.8] — Opt-In MetaHuman Creator (`metahuman`), Fab `.mhpkg` Packages & Procedural Guide Pointer
+
+### Added & Changed
+- Added canonical pointer to the new **`metahuman`** MCP guide (`guide(topic: "metahuman")` / `https://mcp.unrealcloud.ai/guides/metahuman`, served in guides `v2026-12-08.13`) across `AGENTS.md`, `asset-pipeline/SKILL.md`, and `unreal-engine-mcp/SKILL.md` (`.agents` & `.claude` synced):
+  - **Opt-in MetaHuman setup (`metahuman` tool):** Enables `MetaHumanCharacter`, `MetaHumanGenerator`, and the 3 required GPU SkinCache renderer settings per project (offline or live) while keeping default blank projects lightweight with zero startup overhead.
+  - **Zero-login Fab `.mhpkg` packages:** `fab(action: "search", asset_formats: "metahuman", preview: true)` and `fab(action: "install", asset_format: "metahuman")` support direct binary MetaHuman Characters, Outfits, and Grooms (`.mhpkg`) via Unreal Cloud's shared Fab account.
+  - **Procedural workflows:** Documents UE 5.9 built-in PCG, Geometry Scripting, Dataflow, Blender Geometry Nodes, and `forma` as ready-to-use alternatives where Houdini / Houdini Engine is unavailable.
+
 ## [2026-12-08.7] — Automatic Local Skill & `AGENTS.md` Updates (`sync-global.mjs`, `SessionStart` Hooks & Cursor/Codex Targets)
 
 ### Added & Changed

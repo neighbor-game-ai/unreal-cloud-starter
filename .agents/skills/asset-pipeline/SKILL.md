@@ -8,6 +8,7 @@ description: Search and visually vet free CC0 web assets (web_assets: KayKit, Op
 All asset sourcing, `SourceAssets/` rules, `web_assets`, `fab`, `import_jobs`, `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, and Blender `asset_prep` recipes are maintained in one place on the Unreal Cloud MCP server so they never drift or go stale. Before acting, load the canonical guide (free, instant, offline — no VM required):
 
 - **Asset pipeline guide:** call `guide(topic: "assets")` or read `unreal-cloud://guides/assets` ([web / raw](https://mcp.unrealcloud.ai/guides/assets))
+- **MetaHuman Creator, Fab `.mhpkg` & procedural workflows (PCG / Houdini):** call `guide(topic: "metahuman")` or read `unreal-cloud://guides/metahuman` ([web / raw](https://mcp.unrealcloud.ai/guides/metahuman))
 - **UE 5.9 heavy-pack / distance-field pitfalls (if targeting UE):** call `guide(topic: "ue-pitfalls")` or read `unreal-cloud://guides/ue-pitfalls` ([web / raw](https://mcp.unrealcloud.ai/guides/ue-pitfalls))
 
 You can also search across all topics with `guide(query: "<keyword>")` (English or Japanese).

@@ -1,6 +1,6 @@
 # AGENTS.md — Unreal Cloud Workspace Guide
 
-> Starter version: `2026-12-08.7` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
+> Starter version: `2026-12-08.8` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
 
 This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) via MCP (Streamable HTTP + OAuth 2.1).
 
@@ -29,7 +29,8 @@ Read only the topic matching your current task (free, instant, works offline wit
 | 1-VM parallel headless UE 5.9 workers (`editor_workers`), OFPA merge, GUI toggle | `ue-parallel` | `https://mcp.unrealcloud.ai/guides/ue-parallel` |
 | UE 5.9 pitfalls (read-only maps, C++ reload after restart, rebuild freeze, heavy packs) | `ue-pitfalls` | `https://mcp.unrealcloud.ai/guides/ue-pitfalls` |
 | UE 5.9 fast toolsets, `scene_shot` in-camera lookdev & bookmarks, Blueprints, `editor_python`, C++ (`-Werror`) | `ue-scripting` | `https://mcp.unrealcloud.ai/guides/ue-scripting` |
-| `web_assets` & `fab` (visual `preview: true` + offline staging), `forma`, `hullyeah`, `bonedry`, `jolteon`, Blender `asset_prep` | `assets` | `https://mcp.unrealcloud.ai/guides/assets` |
+| `web_assets` & `fab` (visual `preview: true` + offline staging + `.mhpkg`), `forma`, `hullyeah`, `bonedry`, `jolteon`, Blender `asset_prep` | `assets` | `https://mcp.unrealcloud.ai/guides/assets` |
+| MetaHuman Creator (`metahuman` opt-in), Fab `.mhpkg` packages, built-in presets & procedural workflows (PCG / Houdini) | `metahuman` | `https://mcp.unrealcloud.ai/guides/metahuman` |
 | Godot 4.7 (`godot_editor`) & Unity 6 BYOL (`unity_consent`, `unity_mcp`) | `godot-unity` | `https://mcp.unrealcloud.ai/guides/godot-unity` |
 | Web export (`unreal_web_export` / `godot_export` / `unity_build`) & `web_publish` | `web-publish` | `https://mcp.unrealcloud.ai/guides/web-publish` |
 | Headless / SSH OAuth (RFC 8628 Device Code & `refresh_token`) | `headless-auth` | `https://mcp.unrealcloud.ai/guides/headless-auth` |
