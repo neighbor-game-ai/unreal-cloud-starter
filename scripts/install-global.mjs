@@ -5,7 +5,7 @@
  *
  * Zero npm dependencies; works on macOS, Linux, and Windows.
  */
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -20,6 +20,7 @@ const CLAUDE_DIR = process.env.CLAUDE_CONFIG_DIR
   ? resolve(process.env.CLAUDE_CONFIG_DIR)
   : join(HOME, ".claude");
 const GLOBAL_GUIDE_DIR = join(HOME, ".unreal-cloud-starter");
+const MARKER_FILENAME = ".unreal-cloud-managed";
 
 const TARGET_ROOTS = {
   claude: { detectDir: CLAUDE_DIR, skillsDir: join(CLAUDE_DIR, "skills") },
@@ -29,21 +30,55 @@ const TARGET_ROOTS = {
 
 function usage() {
   console.log(`Usage:
-  node scripts/install-global.mjs [--target auto|all|claude|agents|gemini] [--dry-run]
-  node scripts/install-global.mjs --remove [--target all|claude|agents|gemini] [--dry-run]
+  node scripts/install-global.mjs [--target auto|all|claude|agents|gemini] [--dry-run] [--force]
+  node scripts/install-global.mjs --remove [--target all|claude|agents|gemini] [--dry-run] [--force]
 
 What this does:
   1. Copies the lightweight Unreal Cloud skill triggers from .agents/skills/ into user-level
-     skill directories (${CLAUDE_DIR}/skills [honors CLAUDE_CONFIG_DIR], ~/.agents/skills, ~/.gemini/skills).
-  2. Copies AGENTS.md and CHANGELOG.md into ${GLOBAL_GUIDE_DIR}.
+     skill directories (${CLAUDE_DIR}/skills [honors CLAUDE_CONFIG_DIR], ~/.agents/skills, ~/.gemini/skills),
+     marking each installed skill folder with ${MARKER_FILENAME}.
+  2. Never overwrites or removes an existing skill directory with the same name unless it was
+     installed by unreal-cloud-starter (or --force is explicitly passed).
+  3. Copies AGENTS.md and CHANGELOG.md into ${GLOBAL_GUIDE_DIR}.
      (Canonical live guides—including headless OAuth—live on https://mcp.unrealcloud.ai/guides.)
-  3. Never modifies your existing ${join(CLAUDE_DIR, "CLAUDE.md")} or ~/.gemini/GEMINI.md automatically.`);
+  4. Never modifies your existing ${join(CLAUDE_DIR, "CLAUDE.md")} or ~/.gemini/GEMINI.md automatically.`);
 }
 
 function listBundledSkills() {
   return readdirSync(BUNDLED_SKILLS_DIR)
     .filter((entry) => statSync(join(BUNDLED_SKILLS_DIR, entry)).isDirectory())
     .sort();
+}
+
+function isManagedSkillDir(dir) {
+  if (!existsSync(dir)) return false;
+  if (existsSync(join(dir, MARKER_FILENAME))) return true;
+  // Backwards-compatible detection for skills installed by unreal-cloud-starter <= 2026-12-08.2
+  const skillMd = join(dir, "SKILL.md");
+  if (existsSync(skillMd)) {
+    try {
+      const content = readFileSync(skillMd, "utf8");
+      if (
+        content.includes("https://mcp.unrealcloud.ai/guides/") ||
+        content.includes("unreal-cloud://guides/")
+      ) {
+        return true;
+      }
+    } catch {
+      return false;
+    }
+  }
+  return false;
+}
+
+function readStarterVersion() {
+  try {
+    const agents = readFileSync(join(ROOT, "AGENTS.md"), "utf8");
+    const m = agents.match(/Starter version:\s*`([^`]+)`/);
+    return m ? m[1] : "unknown";
+  } catch {
+    return "unknown";
+  }
 }
 
 function resolveTargets(targetArg) {
@@ -63,20 +98,36 @@ function resolveTargets(targetArg) {
   return parts;
 }
 
-function installGlobal(targets, dryRun) {
+function installGlobal(targets, dryRun, force) {
   const skills = listBundledSkills();
+  const starterVersion = readStarterVersion();
+  const markerPayload = JSON.stringify(
+    { managedBy: "unreal-cloud-starter", version: starterVersion },
+    null,
+    2
+  ) + "\n";
+
   console.log(`${dryRun ? "[dry-run] " : ""}Installing ${skills.length} Unreal Cloud skills to: ${targets.join(", ")}`);
 
+  let skipped = 0;
   for (const t of targets) {
     const skillsDir = TARGET_ROOTS[t].skillsDir;
     if (!dryRun) mkdirSync(skillsDir, { recursive: true });
     for (const name of skills) {
       const src = join(BUNDLED_SKILLS_DIR, name);
       const dst = join(skillsDir, name);
+      if (existsSync(dst) && !isManagedSkillDir(dst) && !force) {
+        console.warn(
+          `  ! [skip] ${dst} already exists and is not managed by unreal-cloud-starter (pass --force to overwrite)`
+        );
+        skipped++;
+        continue;
+      }
       console.log(`  - ${dst}`);
       if (!dryRun) {
         rmSync(dst, { recursive: true, force: true });
         cpSync(src, dst, { recursive: true });
+        writeFileSync(join(dst, MARKER_FILENAME), markerPayload, "utf8");
       }
     }
   }
@@ -95,8 +146,15 @@ function installGlobal(targets, dryRun) {
     if (!dryRun) cpSync(src, dst);
   }
 
+  if (dryRun) {
+    console.log(
+      `\n[dry-run] Complete. No files were written or modified.${skipped > 0 ? ` (${skipped} unmanaged skill directory(s) would be skipped.)` : ""}`
+    );
+    return;
+  }
+
   console.log(`
-Done! Your Unreal Cloud skills now load from any working directory.
+Done! Your Unreal Cloud skills now load from any working directory.${skipped > 0 ? `\nNote: Skipped ${skipped} unmanaged skill directory(s) with the same name (pass --force to overwrite).` : ""}
 
 Optional next steps:
   1. Register the Unreal Cloud MCP server globally (if not already added):
@@ -106,17 +164,24 @@ Optional next steps:
      @${join(GLOBAL_GUIDE_DIR, "AGENTS.md")}`);
 }
 
-function removeGlobal(targets, dryRun) {
+function removeGlobal(targets, dryRun, force) {
   const skills = listBundledSkills();
   let removed = 0;
+  let skipped = 0;
   for (const t of targets) {
     for (const name of skills) {
       const dst = join(TARGET_ROOTS[t].skillsDir, name);
-      if (existsSync(dst)) {
-        console.log(`${dryRun ? "[dry-run] " : ""}Removing ${dst}`);
-        if (!dryRun) rmSync(dst, { recursive: true, force: true });
-        removed++;
+      if (!existsSync(dst)) continue;
+      if (!isManagedSkillDir(dst) && !force) {
+        console.warn(
+          `${dryRun ? "[dry-run] " : ""}[skip] ${dst} is not managed by unreal-cloud-starter; leaving untouched (pass --force to remove)`
+        );
+        skipped++;
+        continue;
       }
+      console.log(`${dryRun ? "[dry-run] " : ""}Removing ${dst}`);
+      if (!dryRun) rmSync(dst, { recursive: true, force: true });
+      removed++;
     }
   }
   if (existsSync(GLOBAL_GUIDE_DIR)) {
@@ -124,7 +189,13 @@ function removeGlobal(targets, dryRun) {
     if (!dryRun) rmSync(GLOBAL_GUIDE_DIR, { recursive: true, force: true });
     removed++;
   }
-  if (removed === 0) {
+  if (dryRun) {
+    console.log(
+      `[dry-run] Complete. No files were removed.${removed > 0 ? ` (${removed} path(s) would be removed.)` : ""}${skipped > 0 ? ` (${skipped} unmanaged skill directory(s) would be skipped.)` : ""}`
+    );
+    return;
+  }
+  if (removed === 0 && skipped === 0) {
     console.log("Nothing to remove.");
   }
 }
@@ -139,6 +210,7 @@ function main() {
   let targetArg = null;
   let removeMode = false;
   let dryRun = false;
+  let force = false;
 
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
@@ -146,6 +218,8 @@ function main() {
       removeMode = true;
     } else if (a === "--dry-run") {
       dryRun = true;
+    } else if (a === "--force") {
+      force = true;
     } else if (a === "--target") {
       targetArg = args[++i];
       if (!targetArg) throw new Error("--target requires a value");
@@ -155,9 +229,9 @@ function main() {
   }
 
   if (removeMode) {
-    removeGlobal(resolveTargets(targetArg || "all"), dryRun);
+    removeGlobal(resolveTargets(targetArg || "all"), dryRun, force);
   } else {
-    installGlobal(resolveTargets(targetArg || "auto"), dryRun);
+    installGlobal(resolveTargets(targetArg || "auto"), dryRun, force);
   }
 }
 

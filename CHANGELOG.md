@@ -3,6 +3,13 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-08.3] — Safe Ownership Guard & Accurate `--dry-run` Output in Global Installer
+
+### Fixed
+- **Prevent accidental overwrite/removal of unrelated skills (`scripts/install-global.mjs`):** Each globally installed Unreal Cloud skill folder now includes a `.unreal-cloud-managed` marker file. On install and `--remove`, existing skill directories with the same name (such as `asset-pipeline`) that were not installed by `unreal-cloud-starter` are skipped with a warning instead of being silently deleted (pass `--force` to override explicitly; prior `unreal-cloud-starter` installs upgrade seamlessly).
+- **Accurate `--dry-run` output:** `scripts/install-global.mjs --dry-run` (and `--remove --dry-run`) now clearly reports that no files were written or removed instead of printing `"Done! Your Unreal Cloud skills now load from any working directory."`
+- Expanded `scripts/verify.mjs` to test `--dry-run`, `.unreal-cloud-managed` markers, third-party skill preservation, legacy upgrade, and `--force`.
+
 ## [2026-12-08.2] — Honor `CLAUDE_CONFIG_DIR` in Global Installer
 
 ### Fixed

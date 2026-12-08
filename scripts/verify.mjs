@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 
@@ -131,14 +131,52 @@ for (const rel of agentSkillFiles) {
   try {
     const env = { ...process.env, UNREAL_CLOUD_SKILL_HOME: tmpHome };
     delete env.CLAUDE_CONFIG_DIR;
+
+    // --dry-run must NOT write files and must NOT claim installation completed
+    const dryOut = execFileSync(process.execPath, [join(ROOT, "scripts/install-global.mjs"), "--target", "all", "--dry-run"], {
+      env,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    check(!existsSync(join(tmpHome, ".claude", "skills")), "install-global.mjs --dry-run created files");
+    check(!existsSync(join(tmpHome, ".unreal-cloud-starter")), "install-global.mjs --dry-run created .unreal-cloud-starter");
+    check(!dryOut.includes("Done! Your Unreal Cloud skills now load"), "install-global.mjs --dry-run printed misleading Done! message");
+    check(dryOut.includes("No files were written or modified"), "install-global.mjs --dry-run did not confirm no files modified");
+
+    // Pre-existing third-party skill with the same generic name ("asset-pipeline") must NOT be overwritten or removed without --force
+    const thirdPartyDir = join(tmpHome, ".claude", "skills", "asset-pipeline");
+    mkdirSync(thirdPartyDir, { recursive: true });
+    writeFileSync(join(thirdPartyDir, "SKILL.md"), "# My Custom Third-Party Asset Pipeline Skill\n", "utf8");
+
+    // Pre-existing legacy unreal-cloud-starter skill (without marker, pointing to mcp.unrealcloud.ai/guides/) SHOULD upgrade cleanly
+    const legacyDir = join(tmpHome, ".claude", "skills", "unreal-cloud-workflow");
+    mkdirSync(legacyDir, { recursive: true });
+    writeFileSync(join(legacyDir, "SKILL.md"), "# Legacy\nSee https://mcp.unrealcloud.ai/guides/workflow\n", "utf8");
+
     execFileSync(process.execPath, [join(ROOT, "scripts/install-global.mjs"), "--target", "all"], {
       env,
       stdio: ["ignore", "pipe", "pipe"],
     });
+    check(
+      readFileSync(join(thirdPartyDir, "SKILL.md"), "utf8").includes("My Custom Third-Party Asset Pipeline Skill"),
+      "install-global.mjs overwrote an unmanaged third-party skill without --force"
+    );
+    check(
+      !existsSync(join(thirdPartyDir, ".unreal-cloud-managed")),
+      "install-global.mjs marked an unmanaged third-party skill"
+    );
+    check(
+      existsSync(join(legacyDir, ".unreal-cloud-managed")),
+      "install-global.mjs did not upgrade and mark a legacy unreal-cloud-starter skill"
+    );
     for (const t of [".claude", ".agents", ".gemini"]) {
       check(
         existsSync(join(tmpHome, t, "skills", "unreal-cloud-workflow", "SKILL.md")),
         `install-global.mjs did not install skills into ${t}/skills`
+      );
+      check(
+        existsSync(join(tmpHome, t, "skills", "unreal-cloud-workflow", ".unreal-cloud-managed")),
+        `install-global.mjs did not write .unreal-cloud-managed marker in ${t}/skills`
       );
     }
     // Verify CLAUDE_CONFIG_DIR override is respected
@@ -161,6 +199,16 @@ for (const rel of agentSkillFiles) {
       existsSync(join(tmpHome, ".unreal-cloud-starter", "AGENTS.md")),
       "install-global.mjs did not install .unreal-cloud-starter/AGENTS.md"
     );
+
+    // --remove must clean up managed skills & guide dir, while preserving the unmanaged third-party skill
+    const removeDryOut = execFileSync(process.execPath, [join(ROOT, "scripts/install-global.mjs"), "--remove", "--target", "all", "--dry-run"], {
+      env,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    check(removeDryOut.includes("No files were removed"), "install-global.mjs --remove --dry-run did not confirm no files removed");
+    check(existsSync(join(tmpHome, ".unreal-cloud-starter")), "install-global.mjs --remove --dry-run deleted files");
+
     execFileSync(process.execPath, [join(ROOT, "scripts/install-global.mjs"), "--remove", "--target", "all"], {
       env,
       stdio: ["ignore", "pipe", "pipe"],
@@ -168,6 +216,24 @@ for (const rel of agentSkillFiles) {
     check(
       !existsSync(join(tmpHome, ".unreal-cloud-starter")),
       "install-global.mjs --remove did not clean up .unreal-cloud-starter"
+    );
+    check(
+      !existsSync(join(tmpHome, ".claude", "skills", "unreal-cloud-workflow")),
+      "install-global.mjs --remove did not clean up managed skill"
+    );
+    check(
+      existsSync(join(thirdPartyDir, "SKILL.md")),
+      "install-global.mjs --remove deleted an unmanaged third-party skill without --force"
+    );
+
+    // --force explicitly overwrites and removes unmanaged skill directories when requested
+    execFileSync(process.execPath, [join(ROOT, "scripts/install-global.mjs"), "--target", "claude", "--force"], {
+      env,
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    check(
+      existsSync(join(thirdPartyDir, ".unreal-cloud-managed")),
+      "install-global.mjs --force did not overwrite unmanaged skill when requested"
     );
   } catch (err) {
     errors.push(`install-global.mjs check failed: ${err.message}`);
