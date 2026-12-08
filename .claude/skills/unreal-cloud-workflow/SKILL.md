@@ -1,6 +1,6 @@
 ---
 name: unreal-cloud-workflow
-description: Manage Unreal Cloud rooms, projects, cloud playtesting (playtest_start / view_link on PC & smartphone without touching a browser console), offline text edits, stall recovery, public Web publishing (web_publish), headless auth, and optional GitHub LFS sync safely without wasting GPU billing. Use when connecting to Unreal Cloud, checking projects or room status, starting/stopping a VM, preparing a playtest, recovering from stalls, editing files while stopped, publishing a playable Web build, or syncing GitHub.
+description: Manage Unreal Cloud rooms, projects, cloud playtesting (playtest_start / view_link on PC & smartphone without touching a browser console), offline text edits, stall recovery, public Web publishing (web_publish), headless auth, optional GitHub LFS sync, and sending AI feedback (send_feedback) safely without wasting GPU billing. Use when connecting to Unreal Cloud, checking projects or room status, starting/stopping a VM, preparing a playtest, recovering from stalls, editing files while stopped, publishing a playable Web build, syncing GitHub, or sending feedback/bug reports.
 ---
 
 # Unreal Cloud Workflow
@@ -13,5 +13,6 @@ All Unreal Cloud guides are maintained in one place on the Unreal Cloud MCP serv
 - **Web export & public playable URLs (`web_publish`):** call `guide(topic: "web-publish")` or read `unreal-cloud://guides/web-publish` ([web / raw](https://mcp.unrealcloud.ai/guides/web-publish))
 - **Headless / SSH OAuth (Device Code & `refresh_token`):** call `guide(topic: "headless-auth")` or read `unreal-cloud://guides/headless-auth` ([web / raw](https://mcp.unrealcloud.ai/guides/headless-auth))
 - **Choosing an engine:** call `guide(topic: "engines")` or read `unreal-cloud://guides/engines` ([web / raw](https://mcp.unrealcloud.ai/guides/engines))
+- **Sending feedback & bug reports (`send_feedback`):** call `guide(topic: "feedback")` or read `unreal-cloud://guides/feedback` ([web / raw](https://mcp.unrealcloud.ai/guides/feedback))
 
 You can also search across all topics with `guide(query: "<keyword>")` (English or Japanese).

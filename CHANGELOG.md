@@ -3,6 +3,12 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-08.9] — AI Agent Feedback Tool (`send_feedback`) & Canonical `feedback` Guide Pointer
+
+### Added & Changed
+- Added canonical pointer to the new **`feedback`** MCP guide (`guide(topic: "feedback")` / `https://mcp.unrealcloud.ai/guides/feedback`, served in guides `v2026-12-08.14`) across `AGENTS.md` and `unreal-cloud-workflow/SKILL.md` (`.agents` & `.claude` synced):
+  - **Consent-first AI feedback (`send_feedback`):** Free, offline MCP tool for sending bug reports, UX friction, feature requests, or session impressions directly to the Unreal Cloud team (always confirm with the user first; never include secrets, emails, or confidential game code).
+
 ## [2026-12-08.8] — Opt-In MetaHuman Creator (`metahuman`), Fab `.mhpkg` Packages & Procedural Guide Pointer
 
 ### Added & Changed
