@@ -1,6 +1,6 @@
 # AGENTS.md — Unreal Cloud Workspace Guide
 
-> Starter version: `2026-12-08.5` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
+> Starter version: `2026-12-08.6` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
 
 This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) via MCP (Streamable HTTP + OAuth 2.1).
 
@@ -8,8 +8,8 @@ This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) v
 
 1. **Check unified state first & stay MCP-first:** Call free read-only `projects_list` and `room_status` (returns unified `readiness` across auth/VM/Editor/PIE/view_link in one call) first; never call `room_start` without user intent. Always control VMs, Editors, Play mode, and screen links directly via MCP—NEVER open the Unreal Cloud web console in a browser or ask the user to manually click "Start VM", "Open Editor", or "Play".
 2. **Instant cloud playtesting (PC & smartphone):** When the user wants to play or playtest, call `playtest_start` (or `room_start` → `room_status(wait_until: "editor_ready")` → `StartPIE` → `view_link`) and hand them the direct `view_link` URL—session links stay valid and reusable across PC & smartphone (up to 8 viewers) for the entire running VM lifetime, with built-in mobile virtual WASD Pad, virtual QWERTY keyboard, and PC 360° mouse lock (no extra mobile UI or Web export needed just to playtest).
-3. **No fixed molds — visual-first & 1-cut in-camera lookdev (with advanced-user bypass):** Never impose a genre, camera, art style, option menu, or numbered task list. For open-ended new-game requests, visually vet assets offline first (`fab` / `web_assets` `preview: true`), establish lighting/PostProcess/materials early, lock your project's in-game camera framing with `scene_shot(save_bookmark: "main_cam")`, judge every swap fast via `scene_shot(bookmark: "main_cam", compare_previous: true)` (no StartPIE/StopPIE loop), and show live progress quickly with `playtest_start`/`view_link`; when an advanced user gives direct technical instructions, skip this default and execute directly.
-4. **Save, respect active viewers, and stop when done or waiting:** Verify saves succeeded before `room_stop`, check `room_status` before interrupting an active human viewer, and stop the VM when GPU work finishes or pauses for user input.
+3. **First-run flow without fixed molds (with advanced-user bypass):** Never impose a genre, camera, art style, option menu, or numbered task list. For brand-new games whose look/direction isn't locked yet, follow the free offline `guide(topic: "first-run")`: (a) align visually first (if you have image generation, show 1 single "in-action gameplay screen mockup" with camera, player/subject, interactive target, and only needed HUD—NOT a poster or movie still; otherwise vet real assets offline via `fab`/`web_assets` `preview: true`), (b) build **one focused scene** with real assets, lighting/PostProcess/materials, lock `scene_shot(save_bookmark: "main_cam")`, and confirm a real engine screenshot (`compare_previous: true`) before expanding, (c) verify live via `playtest_start`/`view_link`. When an advanced user gives direct technical instructions or resumes a specific task, skip this default and execute directly.
+4. **Save, respect active viewers, and stop cleanly (with idle auto-stop safeguard):** Verify saves succeeded before `room_stop`, check `room_status` before interrupting an active human viewer, and stop the VM when GPU work finishes or pauses for user input. (Unreal Cloud also auto-saves and stops idle VMs after inactivity—default 20 min, configurable 5–60 min via `idle_timeout_minutes`.)
 
 ## Canonical Guides (Single Source of Truth)
 
@@ -23,6 +23,7 @@ Read only the topic matching your current task (free, instant, works offline wit
 | Situation | Topic (`guide(topic: ...)`) | Public URL |
 |---|---|---|
 | Guide directory | `index` | `https://mcp.unrealcloud.ai/guides` |
+| First-run new-game flow (gameplay mockup alignment → 1 scene in UE → real engine check, advanced-user bypass, idle auto-stop) | `first-run` | `https://mcp.unrealcloud.ai/guides/first-run` |
 | VM lifecycle, visual-first craft (no molds), offline prep (`files_list`/`file_write`), 2–3 min stall recovery, GitHub LFS | `workflow` | `https://mcp.unrealcloud.ai/guides/workflow` |
 | Cloud playtesting on PC & smartphone (`playtest_start`, `view_link`, built-in mobile Pad/Keyboard, no browser console) | `playtest` | `https://mcp.unrealcloud.ai/guides/playtest` |
 | 1-VM parallel headless UE 5.9 workers (`editor_workers`), OFPA merge, GUI toggle | `ue-parallel` | `https://mcp.unrealcloud.ai/guides/ue-parallel` |

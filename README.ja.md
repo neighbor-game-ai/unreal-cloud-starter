@@ -40,12 +40,12 @@
 
 このリポジトリをクローン（または GitHub の **Use this template**）して、**必ずリポジトリのルートフォルダ**をお使いの AI エージェントで開きます（MCP 設定や Skills が自動で読み込まれます）。
 
-### 最初のひと言（無料・まだ VM は起動しません）
+### 最初のひと言（入口の 1 行）
 
-接続できたら、まずこれを貼り付けてみてください：
+お使いの AI エージェントにこの 1 行を貼り付けるだけで始められます（進め方は接続後に MCP の `guide(topic: "first-run")` から自動で案内されます）：
 
 ```text
-まず VM は起動せずに projects_list と room_status で Unreal Cloud の接続確認をして。今あるプロジェクトと状態を報告して、こちらの指示を待って。
+Unreal Cloud（https://mcp.unrealcloud.ai/mcp）に接続して、初回ガイドに沿ってゲームを作って。
 ```
 
 ### Claude Code
@@ -109,7 +109,7 @@ node scripts/install-global.mjs
 
 各 Skill は Unreal Cloud MCP の最新ガイド（`guide(topic)`・`unreal-cloud://guides/*`・`https://mcp.unrealcloud.ai/guides/*`）へ誘導する軽量トリガーのみで、中身をリポジトリに二重持ちしません。
 
-1. **`unreal-cloud-workflow`** → `workflow` / `web-publish` / `headless-auth` / `engines`
+1. **`unreal-cloud-workflow`** → `first-run` / `workflow` / `playtest` / `web-publish` / `headless-auth` / `engines`
 2. **`unreal-engine-mcp`** → `ue-pitfalls` / `ue-scripting` / `ue-parallel` / `web-publish`
 3. **`asset-pipeline`** → `assets` / `ue-pitfalls`
 4. **`godot-and-unity`** → `godot-unity` / `web-publish` / `engines`

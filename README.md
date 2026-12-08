@@ -40,12 +40,12 @@ New to AI game dev or Unreal Cloud? Read **[START_HERE.md](./START_HERE.md)** fi
 
 Clone this repository (or click **Use this template** on GitHub) and **open the repository root** in your preferred AI agent so project MCP configs and skills load automatically.
 
-### Your First Message (Free — No VM Start)
+### Your First Message (1-Line Entry)
 
-Once connected, paste this into your agent:
+Paste this single line into your agent (detailed guidance lives on the MCP server in `guide(topic: "first-run")`):
 
 ```text
-Check my Unreal Cloud connection with projects_list and room_status (do not start a VM yet). Tell me what projects I have and wait for what I want to work on.
+Connect to Unreal Cloud (https://mcp.unrealcloud.ai/mcp) and follow the first-run guide to build a game.
 ```
 
 ### Claude Code
@@ -109,7 +109,7 @@ If your agent runs on a remote machine or container where browser OAuth redirect
 
 Each skill is a tiny trigger stub that points your agent directly to the canonical live guides served by Unreal Cloud MCP (`guide(topic)` / `unreal-cloud://guides/*` / `https://mcp.unrealcloud.ai/guides/*`)—nothing is duplicated in this repo:
 
-1. **`unreal-cloud-workflow`** → `workflow`, `web-publish`, `headless-auth`, `engines`
+1. **`unreal-cloud-workflow`** → `first-run`, `workflow`, `playtest`, `web-publish`, `headless-auth`, `engines`
 2. **`unreal-engine-mcp`** → `ue-pitfalls`, `ue-scripting`, `ue-parallel`, `web-publish`
 3. **`asset-pipeline`** → `assets`, `ue-pitfalls`
 4. **`godot-and-unity`** → `godot-unity`, `web-publish`, `engines`

@@ -4,6 +4,16 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 
 ---
 
+## 0. One-Line Entry (New Game via First-Run MCP Guide)
+
+**English:**
+> Connect to Unreal Cloud (https://mcp.unrealcloud.ai/mcp) and follow the first-run guide to build a game.
+
+**日本語:**
+> Unreal Cloud（https://mcp.unrealcloud.ai/mcp）に接続して、初回ガイドに沿ってゲームを作って。
+
+---
+
 ## 1. First Connection Check (Free — No VM Start)
 
 **English:**

@@ -3,6 +3,13 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-08.6] — One-Line Entry Prompt & Canonical `first-run` MCP Guide Pointer
+
+### Added & Changed
+- Added canonical pointer to the new **`first-run`** MCP guide (`guide(topic: "first-run")` / `https://mcp.unrealcloud.ai/guides/first-run`, served in guides `v2026-12-08.11`) across `AGENTS.md`, `unreal-cloud-workflow/SKILL.md` (`.agents` & `.claude` synced), `START_HERE.md`, `docs/PROMPTS.md`, `README.md`, and `README.ja.md`:
+  - **One-line entry prompt** (`Unreal Cloud（https://mcp.unrealcloud.ai/mcp）に接続して、初回ガイドに沿ってゲームを作って。` / `Connect to Unreal Cloud (https://mcp.unrealcloud.ai/mcp) and follow the first-run guide to build a game.`), moving workflow instructions to the MCP side.
+  - **Gameplay screen mockup alignment → single scene in UE → real engine/device check** (with image-generation mockup guidance—camera, player/subject, interactive target, and needed HUD, never a poster/movie still—offline real-asset preview fallback, advanced-user direct-instruction bypass, and product-side idle auto-stop note).
+
 ## [2026-12-08.5] — Fast In-Camera Lookdev (`scene_shot`), Unified Readiness, VM-Lifetime Links & Offline Visual Asset Vetting
 
 ### Added & Changed

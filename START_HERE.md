@@ -28,18 +28,20 @@ If you only read one file before starting, read this one.
 
 ---
 
-## Step 2: Send Your First Message (Free — No VM Started Yet)
+## Step 2: Send Your First Message (1-Line Entry — Free Until You Start a VM)
 
-Copy and paste this into your AI agent:
+Copy and paste this single line into your AI agent (your AI reads the live [First-Run Guide](https://mcp.unrealcloud.ai/guides/first-run) from MCP after connecting):
 
 ```text
-Check my Unreal Cloud connection with projects_list and room_status (do not start a VM yet). Tell me what projects I have and wait for what I want to work on.
+Connect to Unreal Cloud (https://mcp.unrealcloud.ai/mcp) and follow the first-run guide to build a game.
 ```
 
 **日本語:**
 ```text
-まず VM は起動せずに projects_list と room_status で Unreal Cloud の接続確認をして。今あるプロジェクトと状態を報告して、こちらの指示を待って。
+Unreal Cloud（https://mcp.unrealcloud.ai/mcp）に接続して、初回ガイドに沿ってゲームを作って。
 ```
+
+*(Prefer just checking projects first? Ask your agent to run `projects_list` and `room_status` without starting a VM. Already know the exact technical task? Skip the first-run flow and tell your agent directly.)*
 
 > **Don't write code yourself?** Add this line to your first message:
 > *"Explain each change in plain words and tell me exactly what to click or test."*
@@ -55,6 +57,6 @@ Work however you like—there is no required template or build order. Here are t
 - **Prep for free while stopped:** Edit code/text files (`files_list`, `file_read`, `file_write`), visually search or stage assets (`web_assets` / `fab` with `preview: true` and offline `download_only: true`, `forma`, `hullyeah`, `bonedry`, `jolteon`, `asset_prep`), or sync Git (`github_sync`) without starting a GPU VM. *(Brand-new projects need one initial boot+stop before offline `file_write` works.)*
 - **Start a room, iterate in-camera & playtest live (PC or smartphone):** Call `room_start` when you need the engine/GPU (UE 5.9 starts on a minimal Blank C++ project with writable `/Game/Maps/Main`), use `scene_shot` (with `save_bookmark` / `compare_previous: true` / `mode: "pie"`) for fast in-game camera lookdev without slow PIE restart loops, and call `playtest_start` (or `view_link`) whenever you want to playtest—your AI boots the VM, launches the Editor + Play mode, and hands you a clickable URL that stays valid and reusable across PC and smartphone for the entire running VM lifetime (with built-in virtual WASD Pad & virtual keyboard), with no need to touch the web console. See the [Cloud Playtesting guide](https://mcp.unrealcloud.ai/guides/playtest).
 - **Publish to the Web when you want to share (optional):** Export (`unreal_web_export`, `godot_export`, or `unity_build`) and call `web_publish` to get a public URL (`https://play.unrealcloud.ai/<id>/`) that keeps working after the VM stops. *(Note: the first Unreal Engine Web export takes ~5–15 minutes.)*
-- **Save and stop when done or pausing:** Verify modified assets/scenes/levels are saved and call `room_stop` whenever you finish or pause for feedback.
+- **Save and stop cleanly (plus idle auto-stop):** Verify modified assets/scenes/levels are saved and call `room_stop` whenever you finish or pause for feedback. Idle VMs also auto-save and stop after inactivity (default 20 min, configurable 5–60 min via `idle_timeout_minutes`).
 
 Need optional scratchpads? See [docs/GAME.md](./docs/GAME.md) and [docs/TASKS.md](./docs/TASKS.md) (or delete them). Need prompt examples? See [docs/PROMPTS.md](./docs/PROMPTS.md). Want to see what changed recently? See [CHANGELOG.md](./CHANGELOG.md).
