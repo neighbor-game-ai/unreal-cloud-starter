@@ -3,6 +3,14 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-08.5] — Fast In-Camera Lookdev (`scene_shot`), Unified Readiness, VM-Lifetime Links & Offline Visual Asset Vetting
+
+### Added & Changed
+- Updated `AGENTS.md`, `START_HERE.md`, and `docs/PROMPTS.md` with thin pointers to the updated canonical MCP guides (`v2026-12-08.10`):
+  - **`scene_shot`** for fast 1-cut in-game camera verification, persistent camera bookmarks (`save_bookmark`), side-by-side `[BEFORE | AFTER]` comparisons (`compare_previous: true`), multi-angle contact sheets, and atomic 1-call `mode: "pie"` checks.
+  - **Unified `room_status` readiness** (`authenticated`, `vm`, `editor`, `playable`, `stage`, `view_link`) and **VM-lifetime reusable session `view_link` / `playtest_start` URLs** (valid across PC & smartphone for the entire running VM lifetime).
+  - **Offline visual asset vetting** (`fab` & `web_assets` `preview: true` thumbnails + offline `fab(action: "install", download_only: true)` staging) and a genre-agnostic UE 5.9 lookdev baseline (no fixed genre molds or templates).
+
 ## [2026-12-08.4] — Cloud Playtest Flow (`playtest_start`), MCP-First Rule & Visual-First Craft Pointer
 
 ### Added & Changed

@@ -24,13 +24,23 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 
 ---
 
-## 3. Search & Import Free CC0 Web Assets (`web_assets`)
+## 3. Visually Search & Stage Free Assets Offline (`fab` / `web_assets`)
 
 **English:**
-> Before starting a VM, use `web_assets` (`action: "search"`) for free to search for `<describe the models, textures, HDRIs, or audio you need>`. Show me the top candidates and licenses; once I pick what I want, download or import them.
+> Before starting a VM, search for `<describe the models, textures, HDRIs, or audio you need>` using `fab` (`action: "search"`, `preview: true`) and/or `web_assets` (`action: "search"`, `preview: true`) for free so we can inspect the visual thumbnails, poly counts, and licenses first. Once I pick what fits, stage them offline into `SourceAssets/`.
 
 **日本語:**
-> まず VM を起動せずに無料で `web_assets`（`action: "search"`）を使い、`<欲しいモデル・テクスチャ・HDRI・音などの内容>`を探して候補とライセンスを見せて。選んだものだけダウンロード／取り込みをして。
+> まず VM を起動せずに無料で `fab`（`action: "search"`, `preview: true`）や `web_assets`（`action: "search"`, `preview: true`）を使い、`<欲しいモデル・テクスチャ・HDRI・音などの内容>`を探してサムネイル画像・ライセンス・サイズを見ながら候補を絞って。選んだものだけオフラインで `SourceAssets/` に取り込んで。
+
+---
+
+## 3b. Lock an In-Game Lookdev Camera & Compare Swaps Fast (`scene_shot`)
+
+**English:**
+> Lock our actual in-game camera framing with `scene_shot(save_bookmark: "main_cam")`, and whenever you swap an asset, material, foliage, or lighting setup, verify the change in-camera using `scene_shot(bookmark: "main_cam", compare_previous: true)` instead of repeating StartPIE / screenshot / StopPIE cycles.
+
+**日本語:**
+> `scene_shot(save_bookmark: "main_cam")` で実際のゲーム内カメラの 1 カットを基準として保存して。以降、素材・マテリアル・植生・ライティングを差し替えるたびに、PIE 再生の往復ではなく `scene_shot(bookmark: "main_cam", compare_previous: true)` で Before/After を確認して合否を決めて。
 
 ---
 
