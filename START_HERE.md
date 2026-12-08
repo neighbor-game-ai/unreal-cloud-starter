@@ -9,11 +9,12 @@ If you only read one file before starting, read this one.
 ## Two Ways to Use This Starter
 
 1. **Open this repository's root folder** in Claude Code, Codex CLI, Cursor, or Gemini CLI (project MCP configs, `AGENTS.md`, and skills load automatically).
-2. **Or install globally so it works from ANY folder:**
+2. **Or install globally with automatic updates so it works from ANY folder:**
    ```bash
    node scripts/install-global.mjs
    ```
-   This installs the 4 lightweight skill triggers (which point to Unreal Cloud's live canonical MCP guides) into your user-level skill directories (`~/.claude/skills/`, `~/.agents/skills/`, `~/.gemini/skills/`) and saves `AGENTS.md` to `~/.unreal-cloud-starter/AGENTS.md` so you can use them in any project folder.
+   *(Or without cloning this repo: `mkdir -p ~/.unreal-cloud-starter && curl -fsSL https://mcp.unrealcloud.ai/starter/sync.mjs -o ~/.unreal-cloud-starter/sync.mjs && node ~/.unreal-cloud-starter/sync.mjs --install-hooks`)*
+   This installs the lightweight skill triggers into your user-level skill directories (`~/.claude/skills/`, `~/.agents/skills/`, `~/.codex/skills/`, `~/.gemini/skills/`, `~/.cursor/skills/`), saves `AGENTS.md` and `sync.mjs` to `~/.unreal-cloud-starter/`, and registers a fast `SessionStart` sync hook (Claude Code, Cursor, Gemini CLI) so your local skills stay automatically up to date whenever Unreal Cloud MCP updates (run `node ~/.unreal-cloud-starter/sync.mjs` anytime in Codex or any other client).
 
 ---
 
@@ -54,7 +55,7 @@ Work however you like—there is no required template or build order. Here are t
 
 - **Pick any engine:** Unreal Engine 5.9, Godot 4.7, or Unity 6 (BYOL). See the [Choosing an Engine guide](https://mcp.unrealcloud.ai/guides/engines) (or ask your agent to call `guide(topic: "engines")`) if undecided.
 - **Always-current guides (single source of truth):** All detailed workflows, UE 5.9 pitfalls, parallel headless workers, asset pipeline, and Web publish guides are served live from Unreal Cloud MCP via `guide(topic)` / `unreal-cloud://guides/*` and publicly at [mcp.unrealcloud.ai/guides](https://mcp.unrealcloud.ai/guides)—nothing is duplicated in this starter so guides never go stale.
-- **Prep for free while stopped:** Edit code/text files (`files_list`, `file_read`, `file_write`), visually search or stage assets (`web_assets` / `fab` with `preview: true` and offline `download_only: true`, `forma`, `hullyeah`, `bonedry`, `jolteon`, `asset_prep`), or sync Git (`github_sync`) without starting a GPU VM. *(Brand-new projects need one initial boot+stop before offline `file_write` works.)*
+- **Prep for free while stopped:** Edit code/text files (`files_list`, `file_read`, `file_write`—works on brand-new projects too by staging files for the first boot), visually search or stage assets (`web_assets` / `fab` with `preview: true` and offline `download_only: true`, `forma`, `hullyeah`, `bonedry`, `jolteon`, `asset_prep`), or sync Git (`github_sync`) without starting a GPU VM.
 - **Start a room, iterate in-camera & playtest live (PC or smartphone):** Call `room_start` when you need the engine/GPU (UE 5.9 starts on a minimal Blank C++ project with writable `/Game/Maps/Main`), use `scene_shot` (with `save_bookmark` / `compare_previous: true` / `mode: "pie"`) for fast in-game camera lookdev without slow PIE restart loops, and call `playtest_start` (or `view_link`) whenever you want to playtest—your AI boots the VM, launches the Editor + Play mode, and hands you a clickable URL that stays valid and reusable across PC and smartphone for the entire running VM lifetime (with built-in virtual WASD Pad & virtual keyboard), with no need to touch the web console. See the [Cloud Playtesting guide](https://mcp.unrealcloud.ai/guides/playtest).
 - **Publish to the Web when you want to share (optional):** Export (`unreal_web_export`, `godot_export`, or `unity_build`) and call `web_publish` to get a public URL (`https://play.unrealcloud.ai/<id>/`) that keeps working after the VM stops. *(Note: the first Unreal Engine Web export takes ~5–15 minutes.)*
 - **Save and stop cleanly (plus idle auto-stop):** Verify modified assets/scenes/levels are saved and call `room_stop` whenever you finish or pause for feedback. Idle VMs also auto-save and stop after inactivity (default 20 min, configurable 5–60 min via `idle_timeout_minutes`).

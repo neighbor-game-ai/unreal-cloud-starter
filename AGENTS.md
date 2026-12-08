@@ -1,6 +1,6 @@
 # AGENTS.md — Unreal Cloud Workspace Guide
 
-> Starter version: `2026-12-08.6` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
+> Starter version: `2026-12-08.7` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
 
 This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) via MCP (Streamable HTTP + OAuth 2.1).
 
@@ -35,10 +35,11 @@ Read only the topic matching your current task (free, instant, works offline wit
 | Headless / SSH OAuth (RFC 8628 Device Code & `refresh_token`) | `headless-auth` | `https://mcp.unrealcloud.ai/guides/headless-auth` |
 | Choosing an engine (UE 5.9 / Godot 4.7 / Unity 6) | `engines` | `https://mcp.unrealcloud.ai/guides/engines` |
 
-## Optional Workspace Files & Global Install
+## Automatic Updates & Optional Workspace Files
 
-- **Optional local scratchpads:** `docs/GAME.md`, `docs/TASKS.md`, `docs/PROMPTS.md` (use or delete freely).
-- **Thin skill triggers:** `.agents/skills/` and `.claude/skills/` point directly to the live MCP `guide` topics above. Run `node scripts/install-global.mjs` to install these triggers and `AGENTS.md` globally for any folder. Delete any skill or doc you do not want; the MCP connection and `AGENTS.md` work independently.
+- **Live MCP updates (always current):** Unreal Cloud updates its MCP tools, server instructions, and canonical guides continuously on the server (with live `list_changed` notifications for open sessions and live `ETag` revalidation). Always trust live `guide(...)` output over any older local file.
+- **Auto-updating local skills & AGENTS.md:** `node scripts/install-global.mjs` (or standalone `curl -fsSL https://mcp.unrealcloud.ai/starter/sync.mjs -o ~/.unreal-cloud-starter/sync.mjs && node ~/.unreal-cloud-starter/sync.mjs --install-hooks`) installs the thin skill triggers and registers a fast, non-blocking `SessionStart` sync hook (Claude Code, Cursor, Gemini CLI) that automatically checks `https://mcp.unrealcloud.ai/starter/manifest.json` via `ETag` and refreshes managed skills & `AGENTS.md`. Run `node ~/.unreal-cloud-starter/sync.mjs` (or `--status`) anytime in any client (including Codex CLI) to refresh immediately.
+- **Optional local scratchpads:** `docs/GAME.md`, `docs/TASKS.md`, `docs/PROMPTS.md` (use or delete freely). Delete any skill or doc you do not want; the MCP connection and `AGENTS.md` work independently.
 
 ### On-Demand External Skills (Curated & Consent-First)
 

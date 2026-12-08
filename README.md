@@ -12,7 +12,8 @@ New to AI game dev or Unreal Cloud? Read **[START_HERE.md](./START_HERE.md)** fi
 |---|---|
 | `START_HERE.md` | Beginner-friendly 3-step guide (open repo root or install globally, connect, send your first message) |
 | `CHANGELOG.md` | Version history and recent starter updates |
-| `scripts/install-global.mjs` | Install lightweight skill triggers and `AGENTS.md` globally so they work from any folder |
+| `scripts/install-global.mjs` | Install lightweight skill triggers, `AGENTS.md`, and automatic `SessionStart` updates globally so they work from any folder |
+| `scripts/sync-global.mjs` | Standalone zero-dependency auto-updater (`~/.unreal-cloud-starter/sync.mjs`) that syncs managed skills & `AGENTS.md` from `https://mcp.unrealcloud.ai/starter/manifest.json` |
 | `.mcp.json` | Claude Code project MCP config (`https://mcp.unrealcloud.ai/mcp`, Streamable HTTP + OAuth 2.1) |
 | `.codex/config.toml` | Codex CLI project MCP config (`https://mcp.unrealcloud.ai/mcp`) |
 | `.cursor/mcp.json` | Cursor project MCP config (`https://mcp.unrealcloud.ai/mcp`) |
@@ -89,9 +90,9 @@ codex mcp login unreal-cloud
 
 Open this folder in Cursor. `.cursor/mcp.json` pre-configures `https://mcp.unrealcloud.ai/mcp`. Enable the `unreal-cloud` server in MCP settings and complete the one-time OAuth sign-in.
 
-### Use From Any Folder (Global Install)
+### Use From Any Folder & Auto-Update (Global Install)
 
-Project files (`.claude/skills/`, `.agents/skills/`, `AGENTS.md`) only auto-load when you open this repository's root folder. To use Unreal Cloud skills and rules from **any** working directory:
+Project files (`.claude/skills/`, `.agents/skills/`, `AGENTS.md`) only auto-load when you open this repository's root folder. To use Unreal Cloud skills and rules from **any** working directory—and keep them automatically updated whenever Unreal Cloud MCP changes:
 
 ```bash
 git clone https://github.com/neighbor-game-ai/unreal-cloud-starter.git
@@ -99,7 +100,13 @@ cd unreal-cloud-starter
 node scripts/install-global.mjs
 ```
 
-This installs the 4 bundled skills into your user-level skill folders (`~/.claude/skills/`, `~/.agents/skills/`, `~/.gemini/skills/`) and saves `AGENTS.md` to `~/.unreal-cloud-starter/AGENTS.md` (with instructions to import it globally if desired). Combine with `claude mcp add --transport http unreal-cloud https://mcp.unrealcloud.ai/mcp` or `codex mcp add unreal-cloud --url https://mcp.unrealcloud.ai/mcp`.
+Or install globally **without cloning this repository**:
+
+```bash
+mkdir -p ~/.unreal-cloud-starter && curl -fsSL https://mcp.unrealcloud.ai/starter/sync.mjs -o ~/.unreal-cloud-starter/sync.mjs && node ~/.unreal-cloud-starter/sync.mjs --install-hooks
+```
+
+This fetches the latest canonical skills and `AGENTS.md` from `https://mcp.unrealcloud.ai/starter/manifest.json` (with SHA-256 verification and automatic local fallback when offline), installs them into your detected user-level skill folders (`~/.claude/skills/`, `~/.agents/skills/`, `~/.codex/skills/`, `~/.gemini/skills/`, `~/.cursor/skills/`), saves `AGENTS.md` and `sync.mjs` to `~/.unreal-cloud-starter/`, and registers a fast, non-blocking `SessionStart` sync hook (Claude Code, Cursor, Gemini CLI; opt out with `--no-auto-update`). Run `node ~/.unreal-cloud-starter/sync.mjs` (or `--status`) anytime in Codex CLI or any other client to refresh immediately. Combine with `claude mcp add --transport http unreal-cloud https://mcp.unrealcloud.ai/mcp` or `codex mcp add unreal-cloud --url https://mcp.unrealcloud.ai/mcp`.
 
 ### Headless / SSH / No-Browser Environments
 
@@ -109,9 +116,9 @@ If your agent runs on a remote machine or container where browser OAuth redirect
 
 Each skill is a tiny trigger stub that points your agent directly to the canonical live guides served by Unreal Cloud MCP (`guide(topic)` / `unreal-cloud://guides/*` / `https://mcp.unrealcloud.ai/guides/*`)—nothing is duplicated in this repo:
 
-1. **`unreal-cloud-workflow`** → `first-run`, `workflow`, `playtest`, `web-publish`, `headless-auth`, `engines`
-2. **`unreal-engine-mcp`** → `ue-pitfalls`, `ue-scripting`, `ue-parallel`, `web-publish`
-3. **`asset-pipeline`** → `assets`, `ue-pitfalls`
+1. **`unreal-cloud-workflow`** → `first-run`, `workflow`, `playtest`, `web-publish`, `headless-auth`, `engines` (plus any newly added MCP guide topics)
+2. **`unreal-engine-mcp`** → `ue-pitfalls`, `ue-scripting` (including `scene_shot` lookdev), `ue-parallel`, `web-publish`
+3. **`asset-pipeline`** → `assets` (`web_assets`, `fab`, `import_jobs`, `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `asset_prep`), `ue-pitfalls`
 4. **`godot-and-unity`** → `godot-unity`, `web-publish`, `engines`
 
 ## Extending with External 3D Asset MCPs & Community Skills

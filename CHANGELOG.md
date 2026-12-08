@@ -3,6 +3,14 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-08.7] — Automatic Local Skill & `AGENTS.md` Updates (`sync-global.mjs`, `SessionStart` Hooks & Cursor/Codex Targets)
+
+### Added & Changed
+- **Automatic sync from live Unreal Cloud MCP (`scripts/sync-global.mjs` → `~/.unreal-cloud-starter/sync.mjs`):** Fetches the canonical live manifest from `https://mcp.unrealcloud.ai/starter/manifest.json` using `ETag` / `304 Not Modified` revalidation, verifies SHA-256 hashes of every `SKILL.md` and `AGENTS.md` before writing (never executing remote code), preserves unmanaged third-party skills via `.unreal-cloud-managed`, and cleans up any retired managed skills.
+- **Zero-touch `SessionStart` auto-update hooks (`scripts/install-global.mjs`):** Global installation now fetches the latest live manifest (falling back cleanly to local repo files when offline or `--offline` is passed), installs `sync.mjs`, and registers a fast, fail-open `SessionStart` hook (10-minute cooldown, 3s timeout, silent on offline/unchanged) for Claude Code (`settings.json`), Gemini CLI (`settings.json`), and Cursor (`hooks.json`). Opt out anytime with `--no-auto-update`, check/refresh anytime with `node ~/.unreal-cloud-starter/sync.mjs [--status|--force]`, and uninstall cleanly with `--remove` without touching other user hooks.
+- **Expanded global skill targets:** Added automatic detection for Cursor (`~/.cursor/skills`) and Codex (`~/.codex/skills` / `$CODEX_HOME/skills`) alongside Claude Code (`$CLAUDE_CONFIG_DIR/skills`), `~/.agents/skills`, and `~/.gemini/skills`.
+- **Refreshed bundled skill stubs & docs:** Updated `unreal-engine-mcp/SKILL.md` (`scene_shot` in-camera lookdev) and `asset-pipeline/SKILL.md` (`fab` visual `preview: true` + `import_jobs`), and removed the outdated offline `file_write` note in `START_HERE.md`.
+
 ## [2026-12-08.6] — One-Line Entry Prompt & Canonical `first-run` MCP Guide Pointer
 
 ### Added & Changed

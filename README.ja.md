@@ -12,7 +12,8 @@
 |---|---|
 | `START_HERE.md` | 初心者向けの3ステップ導入ガイド（ルートを開く／グローバル導入→接続→最初のひと言） |
 | `CHANGELOG.md` | 更新履歴・バージョン一覧 |
-| `scripts/install-global.mjs` | 軽量 Skill トリガーと `AGENTS.md` をユーザー領域へ導入し、どのフォルダからでも効かせるスクリプト |
+| `scripts/install-global.mjs` | 軽量 Skill トリガー・`AGENTS.md`・自動更新フックをユーザー領域へ導入し、どのフォルダからでも常に最新で効かせるスクリプト |
+| `scripts/sync-global.mjs` | 依存ゼロの自動同期スクリプト（`~/.unreal-cloud-starter/sync.mjs`）。`https://mcp.unrealcloud.ai/starter/manifest.json` から最新の Skills と `AGENTS.md` を自動反映 |
 | `.mcp.json` | Claude Code 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`・Streamable HTTP + OAuth 2.1） |
 | `.codex/config.toml` | Codex CLI 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`） |
 | `.cursor/mcp.json` | Cursor 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`） |
@@ -89,9 +90,9 @@ codex mcp login unreal-cloud
 
 このフォルダを Cursor で開くと `.cursor/mcp.json` が読み込まれます。MCP 設定から `unreal-cloud` を有効にし、初回 OAuth 承認を行ってください。
 
-### どのフォルダからでも使う（グローバル導入）
+### どのフォルダからでも使う＆自動アップデート（グローバル導入）
 
-`.claude/skills/`・`.agents/skills/`・`AGENTS.md` は、通常このリポジトリのルートフォルダを開いたときだけ読み込まれます。**どの作業フォルダからでも** Unreal Cloud の Skills とルールを効かせるには、次を実行してください：
+`.claude/skills/`・`.agents/skills/`・`AGENTS.md` は、通常このリポジトリのルートフォルダを開いたときだけ読み込まれます。**どの作業フォルダからでも** Unreal Cloud の Skills とルールを効かせ、さらに MCP 更新時に手元も自動最新化するには、次を実行してください：
 
 ```bash
 git clone https://github.com/neighbor-game-ai/unreal-cloud-starter.git
@@ -99,7 +100,13 @@ cd unreal-cloud-starter
 node scripts/install-global.mjs
 ```
 
-同梱の 4 つの Skills をユーザー領域（`~/.claude/skills/`・`~/.agents/skills/`・`~/.gemini/skills/`）へ配置し、`AGENTS.md` を `~/.unreal-cloud-starter/AGENTS.md` に保存します。`claude mcp add --transport http unreal-cloud https://mcp.unrealcloud.ai/mcp` や `codex mcp add unreal-cloud --url https://mcp.unrealcloud.ai/mcp` と組み合わせると、どのフォルダからでもすぐ使えます。
+リポジトリをクローンせず 1 コマンドでグローバル導入する場合：
+
+```bash
+mkdir -p ~/.unreal-cloud-starter && curl -fsSL https://mcp.unrealcloud.ai/starter/sync.mjs -o ~/.unreal-cloud-starter/sync.mjs && node ~/.unreal-cloud-starter/sync.mjs --install-hooks
+```
+
+`https://mcp.unrealcloud.ai/starter/manifest.json` から最新の Skills と `AGENTS.md` を SHA-256 検証付きで取得し（オフライン時はローカルへ自動フォールバック）、検出されたユーザー領域（`~/.claude/skills/`・`~/.agents/skills/`・`~/.codex/skills/`・`~/.gemini/skills/`・`~/.cursor/skills/`）と `~/.unreal-cloud-starter/` に配置します。あわせて Claude Code・Cursor・Gemini CLI の `SessionStart` 自動同期フック（非ブロッキング・ETag 差分確認・`--no-auto-update` で無効化可）も登録されるため、MCP のアップデート後も手元が古いまま残りません。Codex CLI など他クライアントでも `node ~/.unreal-cloud-starter/sync.mjs`（または `--status`）でいつでも即時更新できます。`claude mcp add --transport http unreal-cloud https://mcp.unrealcloud.ai/mcp` や `codex mcp add unreal-cloud --url https://mcp.unrealcloud.ai/mcp` と組み合わせると、どのフォルダからでもすぐ使えます。
 
 ### ブラウザ認可が使えない環境（SSH / リモート / コンテナ）
 
@@ -109,9 +116,9 @@ node scripts/install-global.mjs
 
 各 Skill は Unreal Cloud MCP の最新ガイド（`guide(topic)`・`unreal-cloud://guides/*`・`https://mcp.unrealcloud.ai/guides/*`）へ誘導する軽量トリガーのみで、中身をリポジトリに二重持ちしません。
 
-1. **`unreal-cloud-workflow`** → `first-run` / `workflow` / `playtest` / `web-publish` / `headless-auth` / `engines`
-2. **`unreal-engine-mcp`** → `ue-pitfalls` / `ue-scripting` / `ue-parallel` / `web-publish`
-3. **`asset-pipeline`** → `assets` / `ue-pitfalls`
+1. **`unreal-cloud-workflow`** → `first-run` / `workflow` / `playtest` / `web-publish` / `headless-auth` / `engines`（今後追加される MCP ガイドも自動反映）
+2. **`unreal-engine-mcp`** → `ue-pitfalls` / `ue-scripting`（`scene_shot` ルックデブ含む） / `ue-parallel` / `web-publish`
+3. **`asset-pipeline`** → `assets`（`web_assets`・`fab`・`import_jobs`・`forma`・`hullyeah`・`bonedry`・`jolteon`・`gltf_validate`・`asset_prep`） / `ue-pitfalls`
 4. **`godot-and-unity`** → `godot-unity` / `web-publish` / `engines`
 
 ## 外部の 3D アセット MCP・コミュニティ Skills との併用

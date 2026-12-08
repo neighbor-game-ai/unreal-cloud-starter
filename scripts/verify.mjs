@@ -1,8 +1,13 @@
 #!/usr/bin/env node
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
+import { promisify } from "node:util";
+
+const execFileAsync = promisify(execFile);
 
 const ROOT = resolve(new URL("..", import.meta.url).pathname);
 const errors = [];
@@ -51,6 +56,7 @@ for (const rel of [".mcp.json", ".cursor/mcp.json"]) {
     "docs/skills-catalog.json",
     "scripts/install-skill.mjs",
     "scripts/install-global.mjs",
+    "scripts/sync-global.mjs",
     ".github/workflows/verify.yml",
   ]) {
     try {
@@ -125,23 +131,66 @@ for (const rel of agentSkillFiles) {
   }
 }
 
-// 3c. Smoke-test scripts/install-global.mjs against an isolated temp home
+// 3c. Smoke-test scripts/install-global.mjs and scripts/sync-global.mjs against an isolated temp home
 {
   const tmpHome = mkdtempSync(join(tmpdir(), "uc-global-verify-"));
   try {
     const env = { ...process.env, UNREAL_CLOUD_SKILL_HOME: tmpHome };
     delete env.CLAUDE_CONFIG_DIR;
+    delete env.CODEX_HOME;
+
+    // Pre-populate existing user settings/hooks to verify non-destructive merge & removal
+    mkdirSync(join(tmpHome, ".claude"), { recursive: true });
+    writeFileSync(
+      join(tmpHome, ".claude", "settings.json"),
+      JSON.stringify(
+        {
+          theme: "dark",
+          hooks: {
+            SessionStart: [
+              { matcher: "startup", hooks: [{ type: "command", command: "echo existing-claude-hook" }] },
+            ],
+          },
+        },
+        null,
+        2
+      ) + "\n",
+      "utf8"
+    );
+    mkdirSync(join(tmpHome, ".cursor"), { recursive: true });
+    writeFileSync(
+      join(tmpHome, ".cursor", "hooks.json"),
+      JSON.stringify(
+        {
+          version: 1,
+          hooks: {
+            sessionStart: [{ command: "echo existing-cursor-hook" }],
+          },
+        },
+        null,
+        2
+      ) + "\n",
+      "utf8"
+    );
 
     // --dry-run must NOT write files and must NOT claim installation completed
-    const dryOut = execFileSync(process.execPath, [join(ROOT, "scripts/install-global.mjs"), "--target", "all", "--dry-run"], {
-      env,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
-    });
+    const dryOut = execFileSync(
+      process.execPath,
+      [join(ROOT, "scripts/install-global.mjs"), "--target", "all", "--offline", "--dry-run"],
+      {
+        env,
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "pipe"],
+      }
+    );
     check(!existsSync(join(tmpHome, ".claude", "skills")), "install-global.mjs --dry-run created files");
     check(!existsSync(join(tmpHome, ".unreal-cloud-starter")), "install-global.mjs --dry-run created .unreal-cloud-starter");
     check(!dryOut.includes("Done! Your Unreal Cloud skills now load"), "install-global.mjs --dry-run printed misleading Done! message");
     check(dryOut.includes("No files were written or modified"), "install-global.mjs --dry-run did not confirm no files modified");
+    check(
+      !readFileSync(join(tmpHome, ".claude", "settings.json"), "utf8").includes("sync.mjs"),
+      "install-global.mjs --dry-run modified Claude settings.json"
+    );
 
     // Pre-existing third-party skill with the same generic name ("asset-pipeline") must NOT be overwritten or removed without --force
     const thirdPartyDir = join(tmpHome, ".claude", "skills", "asset-pipeline");
@@ -153,7 +202,7 @@ for (const rel of agentSkillFiles) {
     mkdirSync(legacyDir, { recursive: true });
     writeFileSync(join(legacyDir, "SKILL.md"), "# Legacy\nSee https://mcp.unrealcloud.ai/guides/workflow\n", "utf8");
 
-    execFileSync(process.execPath, [join(ROOT, "scripts/install-global.mjs"), "--target", "all"], {
+    execFileSync(process.execPath, [join(ROOT, "scripts/install-global.mjs"), "--target", "all", "--offline"], {
       env,
       stdio: ["ignore", "pipe", "pipe"],
     });
@@ -169,7 +218,7 @@ for (const rel of agentSkillFiles) {
       existsSync(join(legacyDir, ".unreal-cloud-managed")),
       "install-global.mjs did not upgrade and mark a legacy unreal-cloud-starter skill"
     );
-    for (const t of [".claude", ".agents", ".gemini"]) {
+    for (const t of [".claude", ".agents", ".codex", ".gemini", ".cursor"]) {
       check(
         existsSync(join(tmpHome, t, "skills", "unreal-cloud-workflow", "SKILL.md")),
         `install-global.mjs did not install skills into ${t}/skills`
@@ -179,14 +228,48 @@ for (const rel of agentSkillFiles) {
         `install-global.mjs did not write .unreal-cloud-managed marker in ${t}/skills`
       );
     }
+
+    // Verify SessionStart hooks were registered non-destructively in Claude, Gemini, and Cursor configs
+    const claudeSettings = JSON.parse(readFileSync(join(tmpHome, ".claude", "settings.json"), "utf8"));
+    check(claudeSettings.theme === "dark", "install-global.mjs clobbered existing Claude settings keys");
+    check(
+      claudeSettings.hooks.SessionStart.some((g) => g.hooks.some((h) => h.command === "echo existing-claude-hook")),
+      "install-global.mjs removed pre-existing Claude SessionStart hook"
+    );
+    check(
+      claudeSettings.hooks.SessionStart.some((g) => g.hooks.some((h) => h.command.includes("sync.mjs"))),
+      "install-global.mjs did not register Claude SessionStart auto-sync hook"
+    );
+    const cursorHooks = JSON.parse(readFileSync(join(tmpHome, ".cursor", "hooks.json"), "utf8"));
+    check(cursorHooks.version === 1, "install-global.mjs did not preserve Cursor hooks.json version=1");
+    check(
+      cursorHooks.hooks.sessionStart.some((h) => h.command === "echo existing-cursor-hook"),
+      "install-global.mjs removed pre-existing Cursor sessionStart hook"
+    );
+    check(
+      cursorHooks.hooks.sessionStart.some((h) => h.command.includes("sync.mjs")),
+      "install-global.mjs did not register Cursor sessionStart auto-sync hook"
+    );
+    const geminiSettings = JSON.parse(readFileSync(join(tmpHome, ".gemini", "settings.json"), "utf8"));
+    check(
+      geminiSettings.hooks.SessionStart.some((g) => g.hooks.some((h) => h.command.includes("sync.mjs"))),
+      "install-global.mjs did not register Gemini SessionStart auto-sync hook"
+    );
+    check(existsSync(join(tmpHome, ".unreal-cloud-starter", "sync.mjs")), "install-global.mjs did not install sync.mjs");
+    check(existsSync(join(tmpHome, ".unreal-cloud-starter", "state.json")), "install-global.mjs did not write state.json");
+
     // Verify CLAUDE_CONFIG_DIR override is respected
     const customClaude = join(tmpHome, ".claude-custom");
     const envCustom = { ...env, CLAUDE_CONFIG_DIR: customClaude };
-    const outCustom = execFileSync(process.execPath, [join(ROOT, "scripts/install-global.mjs"), "--target", "claude"], {
-      env: envCustom,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
-    });
+    const outCustom = execFileSync(
+      process.execPath,
+      [join(ROOT, "scripts/install-global.mjs"), "--target", "claude", "--offline"],
+      {
+        env: envCustom,
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "pipe"],
+      }
+    );
     check(
       existsSync(join(customClaude, "skills", "unreal-cloud-workflow", "SKILL.md")),
       "install-global.mjs did not honor CLAUDE_CONFIG_DIR"
@@ -200,12 +283,147 @@ for (const rel of agentSkillFiles) {
       "install-global.mjs did not install .unreal-cloud-starter/AGENTS.md"
     );
 
-    // --remove must clean up managed skills & guide dir, while preserving the unmanaged third-party skill
-    const removeDryOut = execFileSync(process.execPath, [join(ROOT, "scripts/install-global.mjs"), "--remove", "--target", "all", "--dry-run"], {
-      env,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
+    // Live auto-sync test against a local loopback manifest server (ETag 304, cooldown, SHA-256 tamper rejection, retired skill cleanup, offline fail-open)
+    const sha256 = (s) => createHash("sha256").update(s, "utf8").digest("hex");
+    let serverVersion = "2026-12-08.99+aabbccdd";
+    let serverEtag = '"uc-test-v1"';
+    let tamperHash = false;
+    let requestCount = 0;
+
+    // Seed a retired managed skill to prove sync cleans it up safely
+    const retiredDir = join(tmpHome, ".claude", "skills", "old-retired-skill");
+    mkdirSync(retiredDir, { recursive: true });
+    writeFileSync(join(retiredDir, "SKILL.md"), "# Retired\n", "utf8");
+    writeFileSync(join(retiredDir, ".unreal-cloud-managed"), '{"managedBy":"unreal-cloud-starter"}\n', "utf8");
+
+    const server = createServer((req, res) => {
+      requestCount++;
+      if (req.headers["if-none-match"] === serverEtag && !tamperHash) {
+        res.writeHead(304, { etag: serverEtag });
+        res.end();
+        return;
+      }
+      const wfSkill =
+        "---\nname: unreal-cloud-workflow\ndescription: Updated workflow trigger\n---\n\n# Updated " +
+        serverVersion +
+        "\nCall `guide(topic: \"workflow\")` (`https://mcp.unrealcloud.ai/guides/workflow`).\n";
+      const apSkill =
+        "---\nname: asset-pipeline\ndescription: Updated asset trigger\n---\n\n# Updated Assets\nCall `guide(topic: \"assets\")` (`https://mcp.unrealcloud.ai/guides/assets`).\n";
+      const agentsMd = `# AGENTS.md\n> Live MCP version: \`${serverVersion}\`\n`;
+      const manifest = {
+        schema_version: 1,
+        version: serverVersion,
+        guides_version: "2026-12-08.99",
+        skills: [
+          { name: "unreal-cloud-workflow", content: wfSkill, sha256: tamperHash ? "0".repeat(64) : sha256(wfSkill) },
+          { name: "asset-pipeline", content: apSkill, sha256: sha256(apSkill) },
+        ],
+        retired_skills: ["old-retired-skill"],
+        docs: {
+          "AGENTS.md": { content: agentsMd, sha256: sha256(agentsMd) },
+        },
+      };
+      res.writeHead(200, { "content-type": "application/json", etag: serverEtag });
+      res.end(JSON.stringify(manifest));
     });
+    await new Promise((resolveListen) => server.listen(0, "127.0.0.1", resolveListen));
+    const port = server.address().port;
+    const manifestUrl = `http://127.0.0.1:${port}/starter/manifest.json`;
+    const syncEnv = {
+      ...env,
+      UNREAL_CLOUD_STARTER_MANIFEST_URL: manifestUrl,
+      UNREAL_CLOUD_SYNC_INTERVAL_SEC: "600",
+    };
+
+    try {
+      // 1st sync pulls v1, updates managed skills & AGENTS.md, preserves third-party asset-pipeline, removes retired managed skill
+      await execFileAsync(process.execPath, [join(tmpHome, ".unreal-cloud-starter", "sync.mjs"), "--force"], {
+        env: syncEnv,
+      });
+      check(
+        readFileSync(join(tmpHome, ".claude", "skills", "unreal-cloud-workflow", "SKILL.md"), "utf8").includes(serverVersion),
+        "sync.mjs did not update managed skill from live manifest"
+      );
+      check(
+        readFileSync(join(tmpHome, ".unreal-cloud-starter", "AGENTS.md"), "utf8").includes(serverVersion),
+        "sync.mjs did not update AGENTS.md from live manifest"
+      );
+      check(
+        readFileSync(join(thirdPartyDir, "SKILL.md"), "utf8").includes("My Custom Third-Party Asset Pipeline Skill"),
+        "sync.mjs overwrote unmanaged third-party skill"
+      );
+      check(!existsSync(retiredDir), "sync.mjs did not remove retired managed skill");
+
+      // --auto --quiet inside cooldown window must throttle without hitting network
+      const countBeforeThrottle = requestCount;
+      const { stdout: quietOut } = await execFileAsync(
+        process.execPath,
+        [join(tmpHome, ".unreal-cloud-starter", "sync.mjs"), "--auto", "--quiet"],
+        { env: syncEnv, encoding: "utf8" }
+      );
+      check(quietOut === "", "sync.mjs --auto --quiet emitted unexpected stdout");
+      check(requestCount === countBeforeThrottle, "sync.mjs --auto ignored cooldown throttle");
+
+      // With interval=0, --auto sends If-None-Match and receives 304 Not Modified cleanly
+      const zeroIntervalEnv = { ...syncEnv, UNREAL_CLOUD_SYNC_INTERVAL_SEC: "0" };
+      await execFileAsync(
+        process.execPath,
+        [join(tmpHome, ".unreal-cloud-starter", "sync.mjs"), "--auto", "--quiet"],
+        { env: zeroIntervalEnv }
+      );
+      check(requestCount === countBeforeThrottle + 1, "sync.mjs did not send conditional GET after cooldown");
+
+      // Server updates to v2 -> --auto picks it up immediately
+      serverVersion = "2026-12-08.100+11223344";
+      serverEtag = '"uc-test-v2"';
+      await execFileAsync(
+        process.execPath,
+        [join(tmpHome, ".unreal-cloud-starter", "sync.mjs"), "--auto", "--quiet"],
+        { env: zeroIntervalEnv }
+      );
+      check(
+        readFileSync(join(tmpHome, ".claude", "skills", "unreal-cloud-workflow", "SKILL.md"), "utf8").includes(serverVersion),
+        "sync.mjs --auto did not apply v2 manifest update"
+      );
+
+      // Tampered SHA-256 must fail loudly in manual mode without corrupting installed skill
+      tamperHash = true;
+      let tamperRejected = false;
+      try {
+        await execFileAsync(process.execPath, [join(tmpHome, ".unreal-cloud-starter", "sync.mjs"), "--force"], {
+          env: syncEnv,
+        });
+      } catch {
+        tamperRejected = true;
+      }
+      check(tamperRejected, "sync.mjs accepted a manifest with mismatched SHA-256");
+      tamperHash = false;
+    } finally {
+      server.close();
+    }
+
+    // Offline --auto --quiet must fail open (exit 0, silent)
+    const offlineAutoOut = execFileSync(
+      process.execPath,
+      [join(tmpHome, ".unreal-cloud-starter", "sync.mjs"), "--auto", "--quiet"],
+      {
+        env: { ...env, UNREAL_CLOUD_STARTER_MANIFEST_URL: "http://127.0.0.1:1/unreachable", UNREAL_CLOUD_SYNC_INTERVAL_SEC: "0" },
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "pipe"],
+      }
+    );
+    check(offlineAutoOut === "", "sync.mjs --auto --quiet did not stay silent when offline");
+
+    // --remove must clean up managed skills, our SessionStart hooks, & guide dir while preserving unmanaged skill & user hooks
+    const removeDryOut = execFileSync(
+      process.execPath,
+      [join(ROOT, "scripts/install-global.mjs"), "--remove", "--target", "all", "--dry-run"],
+      {
+        env,
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "pipe"],
+      }
+    );
     check(removeDryOut.includes("No files were removed"), "install-global.mjs --remove --dry-run did not confirm no files removed");
     check(existsSync(join(tmpHome, ".unreal-cloud-starter")), "install-global.mjs --remove --dry-run deleted files");
 
@@ -225,18 +443,45 @@ for (const rel of agentSkillFiles) {
       existsSync(join(thirdPartyDir, "SKILL.md")),
       "install-global.mjs --remove deleted an unmanaged third-party skill without --force"
     );
+    const claudeAfterRemove = JSON.parse(readFileSync(join(tmpHome, ".claude", "settings.json"), "utf8"));
+    check(claudeAfterRemove.theme === "dark", "install-global.mjs --remove lost existing Claude settings keys");
+    check(
+      claudeAfterRemove.hooks.SessionStart.some((g) => g.hooks.some((h) => h.command === "echo existing-claude-hook")),
+      "install-global.mjs --remove deleted pre-existing user Claude hook"
+    );
+    check(
+      !JSON.stringify(claudeAfterRemove).includes("sync.mjs"),
+      "install-global.mjs --remove left Unreal Cloud hook in Claude settings.json"
+    );
+    const cursorAfterRemove = JSON.parse(readFileSync(join(tmpHome, ".cursor", "hooks.json"), "utf8"));
+    check(
+      cursorAfterRemove.hooks.sessionStart.some((h) => h.command === "echo existing-cursor-hook"),
+      "install-global.mjs --remove deleted pre-existing user Cursor hook"
+    );
+    check(
+      !JSON.stringify(cursorAfterRemove).includes("sync.mjs"),
+      "install-global.mjs --remove left Unreal Cloud hook in Cursor hooks.json"
+    );
 
-    // --force explicitly overwrites and removes unmanaged skill directories when requested
-    execFileSync(process.execPath, [join(ROOT, "scripts/install-global.mjs"), "--target", "claude", "--force"], {
-      env,
-      stdio: ["ignore", "pipe", "pipe"],
-    });
+    // --force explicitly overwrites unmanaged skill directories when requested (--no-auto-update skips hooks)
+    execFileSync(
+      process.execPath,
+      [join(ROOT, "scripts/install-global.mjs"), "--target", "claude", "--offline", "--force", "--no-auto-update"],
+      {
+        env,
+        stdio: ["ignore", "pipe", "pipe"],
+      }
+    );
     check(
       existsSync(join(thirdPartyDir, ".unreal-cloud-managed")),
       "install-global.mjs --force did not overwrite unmanaged skill when requested"
     );
+    check(
+      !readFileSync(join(tmpHome, ".claude", "settings.json"), "utf8").includes("sync.mjs"),
+      "install-global.mjs --no-auto-update registered a SessionStart hook anyway"
+    );
   } catch (err) {
-    errors.push(`install-global.mjs check failed: ${err.message}`);
+    errors.push(`install-global.mjs / sync-global.mjs check failed: ${err.message}`);
   } finally {
     rmSync(tmpHome, { recursive: true, force: true });
   }

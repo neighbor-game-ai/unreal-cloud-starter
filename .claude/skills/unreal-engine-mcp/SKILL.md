@@ -1,6 +1,6 @@
 ---
 name: unreal-engine-mcp
-description: Control Unreal Engine 5.9 inside an Unreal Cloud room via editor_tools, Blueprint toolsets, Editor Python, C++ builds, and 1-VM parallel headless workers (editor_workers). Use when creating or editing levels, actors, Blueprints, materials, Python scripts, C++ code, or parallel headless tasks in an Unreal Engine room.
+description: Control Unreal Engine 5.9 inside an Unreal Cloud room via editor_tools, scene_shot in-camera lookdev, Blueprint toolsets, Editor Python, C++ builds, and 1-VM parallel headless workers (editor_workers). Use when creating or editing levels, actors, Blueprints, materials, Python scripts, C++ code, lookdev shots, or parallel headless tasks in an Unreal Engine room.
 ---
 
 # Unreal Engine 5.9 MCP
@@ -8,7 +8,7 @@ description: Control Unreal Engine 5.9 inside an Unreal Cloud room via editor_to
 All Unreal Engine 5.9 pitfalls, scripting rules, and parallel worker recipes are maintained in one place on the Unreal Cloud MCP server so they never drift or go stale. Before acting, load the relevant canonical guide (free, instant, offline — no VM required):
 
 - **Known UE 5.9 pitfalls (read-only maps, C++ reload, rebuild freeze, heavy packs):** call `guide(topic: "ue-pitfalls")` or read `unreal-cloud://guides/ue-pitfalls` ([web / raw](https://mcp.unrealcloud.ai/guides/ue-pitfalls))
-- **Fast toolsets, Blueprints, Editor Python, C++ (`-Werror`), visual verification:** call `guide(topic: "ue-scripting")` or read `unreal-cloud://guides/ue-scripting` ([web / raw](https://mcp.unrealcloud.ai/guides/ue-scripting))
+- **Fast toolsets, `scene_shot` in-camera lookdev & bookmarks, Blueprints, Editor Python, C++ (`-Werror`):** call `guide(topic: "ue-scripting")` or read `unreal-cloud://guides/ue-scripting` ([web / raw](https://mcp.unrealcloud.ai/guides/ue-scripting))
 - **1-VM parallel headless workers (`editor_workers`), OFPA merge & GUI toggle:** call `guide(topic: "ue-parallel")` or read `unreal-cloud://guides/ue-parallel` ([web / raw](https://mcp.unrealcloud.ai/guides/ue-parallel))
 - **WebAssembly/WebGPU export & `web_publish`:** call `guide(topic: "web-publish")` or read `unreal-cloud://guides/web-publish` ([web / raw](https://mcp.unrealcloud.ai/guides/web-publish))
 
