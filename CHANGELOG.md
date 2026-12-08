@@ -3,6 +3,12 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-08.4] — Cloud Playtest Flow (`playtest_start`), MCP-First Rule & Visual-First Craft Pointer
+
+### Added & Changed
+- Added canonical pointer to the new **`playtest`** MCP guide (`guide(topic: "playtest")` / `https://mcp.unrealcloud.ai/guides/playtest`) and `playtest_start` across `AGENTS.md`, `unreal-cloud-workflow/SKILL.md` (`.agents` & `.claude` synced), `START_HERE.md`, and `docs/PROMPTS.md`.
+- Documented the **MCP-first rule** (control VMs, Editors, Play mode, and `view_link` directly via MCP—never open the web console in a browser or ask the user to click Start VM / Open Editor / Play) and **visual-first early feedback without fixed molds** (with immediate bypass when advanced users give direct technical instructions).
+
 ## [2026-12-08.3] — Safe Ownership Guard & Accurate `--dry-run` Output in Global Installer
 
 ### Fixed

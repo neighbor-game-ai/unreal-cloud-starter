@@ -84,7 +84,17 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 
 ---
 
-## 9. Export & Publish a Playable Web Link (`web_publish`)
+## 9. Playtest Live on Unreal Cloud Right Now (PC or Smartphone — `playtest_start`)
+
+**English:**
+> I want to playtest `<project name or current project>` right now. Do not open the web console in a browser or ask me to click buttons—start the VM, Editor, and Play mode yourself using `playtest_start` and give me the clickable `view_link` URL (works on PC and smartphone).
+
+**日本語:**
+> `<プロジェクト名、または今のプロジェクト>` を今すぐプレイテストしたい。ブラウザで管理画面を開いたり私に手動操作を求めたりせず、あなた自身で `playtest_start` を使って VM・Editor・ゲーム再生まで起動し、PC でもスマホでもそのまま遊べる `view_link` の URL を渡して。
+
+---
+
+## 10. Export & Publish a Playable Web Link (`web_publish`)
 
 **English:**
 > Export my current project for the Web (`unreal_web_export` / `godot_export` / `unity_build`), publish it with `web_publish` so anyone can play at `https://play.unrealcloud.ai/<id>/`, and then save all assets and stop the room (`room_stop`) so people can keep playing without keeping a VM running.
