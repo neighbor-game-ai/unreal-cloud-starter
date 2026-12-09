@@ -3,6 +3,14 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-09.4] — Blender 5.2.4 Headless Modeling Skill, Inline Cycles Previews & Quantitative Audit (`v2026-12-09.4`)
+
+### Added & Changed
+- Added the thin auto-synced **`blender-modeling`** skill (`.agents/skills/blender-modeling/SKILL.md` & `.claude/skills/blender-modeling/SKILL.md`), synced `asset-pipeline/SKILL.md`, and updated `AGENTS.md` to point to the new canonical **`blender`** MCP guide (`guide(topic: "blender")` / `https://mcp.unrealcloud.ai/guides/blender`, served in `v2026-12-09.4`):
+  - **Visual previews & measurements built into `asset_prep`:** Added `preview: true` (inline 4-view Cycles Front/Side/Top/3-4 quad sheet — CUDA GPU in running rooms, CPU offline with zero GPU VM), `preview_paths` (up to 4 custom PNG/JPEG/WebP renders inline), and `audit: true` (`scene_audit` JSON: exact cm bounds, `min_z`, triangle count, non-manifold/normal checks, non-unit scale, missing UVs, BVH floating part gaps in mm, and unbaked procedural shader warnings).
+  - **Field-tested Blender 5.2.4 workflow & API traps (`guide(topic: "blender")` + MCP prompt `blender-modeling`):** Covers ruler-first `parts.json`, orthographic references, headless Cycles (`BLENDER_EEVEE_NEXT` -> `BLENDER_EEVEE` in 5.x, bundled `numpy` with no `PIL`, removed `action.fcurves` / `mesh.use_auto_smooth`), procedural-to-PBR Cycles baking (including the Metallic=0 diffuse bake fix) & single-mesh `join()` export for UE/Godot/Unity, plus organic generator mesh cleanup & rule-based rigging.
+  - **Multi-part `jolteon` preview fix:** Multi-part `.glb`/`.blend` renders whose occluded rear sub-meshes trigger `strict=FAIL` still return the rendered PNG cleanly (`strict_ok: false`, `isError: false`).
+
 ## [2026-12-09.3] — Reliable Web Export & Play Serving, Live Retargeting/Editor Progress & Resume Checkpoints (`v2026-12-09.3`)
 
 ### Added & Changed

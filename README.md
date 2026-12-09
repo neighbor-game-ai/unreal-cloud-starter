@@ -118,8 +118,9 @@ Each skill is a tiny trigger stub that points your agent directly to the canonic
 
 1. **`unreal-cloud-workflow`** → `first-run`, `workflow`, `playtest`, `web-publish`, `headless-auth`, `engines` (plus any newly added MCP guide topics)
 2. **`unreal-engine-mcp`** → `ue-pitfalls`, `ue-scripting` (including `scene_shot` lookdev), `ue-parallel`, `web-publish`
-3. **`asset-pipeline`** → `assets` (`web_assets`, `fab`, `import_jobs`, `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `asset_prep`), `ue-pitfalls`
-4. **`godot-and-unity`** → `godot-unity`, `web-publish`, `engines`
+3. **`asset-pipeline`** → `assets` (`web_assets`, `fab`, `import_jobs`, `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `asset_prep`), `blender`, `metahuman`, `animation`, `ue-pitfalls`
+4. **`blender-modeling`** → `blender` (headless Blender 5.2.4 modeling via `asset_prep` with inline Cycles `preview: true` / `preview_paths`, quantitative `audit: true`, `parts.json`, Cycles PBR baking & single-mesh export), `animation`, `assets`
+5. **`godot-and-unity`** → `godot-unity`, `web-publish`, `engines`
 
 ## Extending with External 3D Asset MCPs & Community Skills
 
