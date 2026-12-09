@@ -3,6 +3,13 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-09.15] — Roblox Studio Optional Encrypted Login Persistence & Multi-Seat A16 Specs (`v2026-12-09.15`)
+
+### Added & Changed
+- Synced `AGENTS.md`, `godot-and-unity/SKILL.md` (`.agents` & `.claude`), `README.md`, and `README.ja.md` with canonical Unreal Cloud MCP updates (`v2026-12-09.15`):
+  - **Optional opt-in encrypted Roblox Studio login persistence (`guide(topic: "roblox")`):** Documents the user-controlled Unreal Cloud Console opt-in toggle to persist Roblox Studio sign-in sessions across restarts—default remains cleared on `room_stop`, encrypted at rest with a 30-day TTL and 1-click forget in the Console, and kept strictly outside project saves, Git/LFS sync, and MCP tool access.
+  - **Roblox Studio multi-seat NVIDIA A16 specs (`guide(topic: "engines")`):** Documents shared multi-seat NVIDIA A16 specs for Roblox Studio cloud rooms (up to 4 isolated seats per A16, 14 GiB per-seat RAM cap).
+
 ## [2026-12-09.14] — First-Party `game-feel` Skill, Canonical `game-feel` Guide & Before/After Polish Workflow (`v2026-12-09.14`)
 
 ### Added & Changed

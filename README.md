@@ -121,7 +121,7 @@ Each skill is a tiny trigger stub that points your agent directly to the canonic
 3. **`asset-pipeline`** → `assets` (`web_assets`, `fab`, `import_jobs`, `sculta`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `asset_prep`), `blender`, `metahuman`, `animation`, `ue-pitfalls`
 4. **`blender-modeling`** → `blender` (headless Blender 5.2.4 modeling via `asset_prep` with inline Cycles `preview: true` / `preview_paths`, quantitative `audit: true`, `parts.json`, Cycles PBR baking & single-mesh export), `animation`, `assets`
 5. **`game-feel`** → `game-feel` (mold-free tactile feedback & Before/After polish: input responsiveness, easing/springs, hitstop/impact, camera response, world VFX, reactive UI, audio & comfort controls across UE 5.9, Godot 4.7, Unity 6 & Roblox Studio), `ue-scripting`, `playtest`, `assets`
-6. **`godot-and-unity`** → `godot-unity`, `roblox`, `web-publish`, `engines`
+6. **`godot-and-unity`** → `godot-unity`, `roblox` (BYO account, optional Console opt-in encrypted login persistence & built-in Studio MCP), `web-publish`, `engines` (incl. Roblox Studio multi-seat A16 specs)
 
 ## Extending with External 3D Asset MCPs & Community Skills
 

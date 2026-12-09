@@ -121,7 +121,7 @@ mkdir -p ~/.unreal-cloud-starter && curl -fsSL https://mcp.unrealcloud.ai/starte
 3. **`asset-pipeline`** → `assets`（`web_assets`・`fab`・`import_jobs`・`sculta`・`hullyeah`・`bonedry`・`jolteon`・`gltf_validate`・`asset_prep`） / `blender` / `metahuman` / `animation` / `ue-pitfalls`
 4. **`blender-modeling`** → `blender`（ヘッドレス Blender 5.2.4 `asset_prep` での数値先行 `parts.json`・モジュール分割スクリプト・インライン Cycles 四面図 `preview: true`・数値監査 `audit: true`・PBR ベイク＆エンジン出力） / `animation` / `assets`
 5. **`game-feel`** → `game-feel`（型にはめないゲームフィール＆ポリッシュ：操作応答・イージング/バネ・ヒットストップ/打撃感・カメラ演出・接地 VFX・反応する UI・音響・酔い/点滅配慮トグル・`scene_shot`/`room_record`/`playtest_start` による Before/After 確認） / `ue-scripting` / `playtest` / `assets`
-6. **`godot-and-unity`** → `godot-unity` / `roblox` / `web-publish` / `engines`
+6. **`godot-and-unity`** → `godot-unity` / `roblox`（自分の Roblox アカウント・管理画面オプトイン暗号化ログイン保持・Studio 組み込み MCP） / `web-publish` / `engines`（Roblox Studio マルチシート A16 含む VM スペック）
 
 ## 外部の 3D アセット MCP・コミュニティ Skills との併用
 
