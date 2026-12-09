@@ -1,6 +1,6 @@
 # AGENTS.md — Unreal Cloud Workspace Guide
 
-> Starter version: `2026-12-09.11` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
+> Starter version: `2026-12-09.12` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
 
 This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) via MCP (Streamable HTTP + OAuth 2.1).
 
@@ -9,7 +9,7 @@ This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) v
 1. **Check unified state first & stay MCP-first:** Call free read-only `projects_list` and `room_status` (returns unified `readiness` across auth/VM/Editor/PIE/view_link in one call) first; never call `room_start` without user intent. Always control VMs, Editors, Play mode, and screen links directly via MCP—NEVER open the Unreal Cloud web console in a browser or ask the user to manually click "Start VM", "Open Editor", or "Play".
 2. **Instant cloud playtesting (PC & smartphone):** When the user wants to play or playtest, call `playtest_start` (or `room_start` → `room_status(wait_until: "editor_ready")` → `StartPIE` → `view_link`) and hand them the direct `view_link` URL—session links stay valid and reusable across PC & smartphone (up to 8 viewers) for the entire running VM lifetime, with built-in mobile virtual WASD Pad, virtual QWERTY keyboard, and PC 360° mouse lock (no extra mobile UI or Web export needed just to playtest).
 3. **First-run flow without fixed molds (with advanced-user bypass):** Never impose a genre, camera, art style, option menu, or numbered task list. For brand-new games whose look/direction isn't locked yet, follow the free offline `guide(topic: "first-run")`: (a) align visually first (if you have image generation, show 1 single "in-action gameplay screen mockup" with camera, player/subject, interactive target, and only needed HUD—NOT a poster or movie still; otherwise vet real assets offline via `fab`/`web_assets` `preview: true`), (b) build **one focused scene** with real assets, lighting/PostProcess/materials, lock `scene_shot(save_bookmark: "main_cam")`, and confirm a real engine screenshot (`compare_previous: true`) before expanding, (c) verify live via `playtest_start`/`view_link`. When an advanced user gives direct technical instructions or resumes a specific task, skip this default and execute directly.
-4. **Save, respect active viewers, and stop cleanly (with idle auto-stop safeguard):** Verify saves succeeded before `room_stop`, check `room_status` before interrupting an active human viewer, and stop the VM when GPU work finishes or pauses for user input. (Unreal Cloud also auto-saves and stops idle VMs after inactivity—default 20 min, configurable 5–60 min via `idle_timeout_minutes`.)
+4. **Save, respect active viewers, and stop cleanly (with idle auto-stop safeguard):** Verify saves succeeded before `room_stop`, check `room_status` before interrupting an active human viewer, and stop the VM when GPU work finishes or pauses for user input. (Closing the browser does NOT stop the VM immediately; Unreal Cloud auto-saves and stops idle VMs after inactivity—default 20 min, configurable 5–60 min via `idle_timeout_minutes`, internal GPU/CPU compute alone does not reset the timer—and sessions hard-stop at 3h max.)
 
 ## Canonical Guides (Single Source of Truth)
 
@@ -24,7 +24,7 @@ Read only the topic matching your current task (free, instant, works offline wit
 |---|---|---|
 | Guide directory | `index` | `https://mcp.unrealcloud.ai/guides` |
 | First-run new-game flow (gameplay mockup alignment → ready-to-use environments/characters/animations map → 1 scene in UE → real engine check, advanced-user bypass, idle auto-stop) | `first-run` | `https://mcp.unrealcloud.ai/guides/first-run` |
-| VM lifecycle, live working disk vs 5 GB saves, visual-first craft (no molds), offline prep (`files_list`/`file_write`), 2–3 min stall recovery, GitHub LFS | `workflow` | `https://mcp.unrealcloud.ai/guides/workflow` |
+| VM lifecycle, disconnect/idle auto-stop, 3h cap, long renders, live working disk vs 5 GB saves, visual-first craft (no molds), offline prep (`files_list`/`file_write`), 2–3 min stall recovery, GitHub LFS | `workflow` | `https://mcp.unrealcloud.ai/guides/workflow` |
 | Cloud playtesting on PC & smartphone (`playtest_start`, `view_link`, built-in mobile Pad/Keyboard, no browser console) | `playtest` | `https://mcp.unrealcloud.ai/guides/playtest` |
 | 1-VM parallel headless UE 5.9 workers (`editor_workers`), OFPA merge, GUI toggle | `ue-parallel` | `https://mcp.unrealcloud.ai/guides/ue-parallel` |
 | UE 5.9 pitfalls (read-only maps, C++ reload after restart, rebuild freeze, heavy packs) | `ue-pitfalls` | `https://mcp.unrealcloud.ai/guides/ue-pitfalls` |
@@ -37,7 +37,7 @@ Read only the topic matching your current task (free, instant, works offline wit
 | Roblox Studio (BYO Roblox account, built-in Studio MCP `roblox_studio`, persistent `Documents/Roblox Projects/`, offline `.rbxlx`/`.luau` edits, Linux Wine/DXVK compatibility disclosure) | `roblox` | `https://mcp.unrealcloud.ai/guides/roblox` |
 | Web export (`unreal_web_export` with `texture_formats: "bc" \| "astc" \| "both"`, `orientation`, `cook_dirs`, MCP startup/runtime logs / `godot_export` / `unity_build`) & `web_publish` (`action: "check"` + automatic BC/ASTC, portrait, touch & cook checks on `play.unrealcloud.ai`) | `web-publish` | `https://mcp.unrealcloud.ai/guides/web-publish` |
 | Headless / SSH OAuth (RFC 8628 Device Code & `refresh_token`) | `headless-auth` | `https://mcp.unrealcloud.ai/guides/headless-auth` |
-| Choosing an engine (UE 5.9 / Godot 4.7 / Unity 6 / Roblox Studio) | `engines` | `https://mcp.unrealcloud.ai/guides/engines` |
+| Choosing an engine & cloud VM hardware specs (UE 5.9 / Godot 4.7 / Unity 6 / Roblox Studio: GPU/VRAM, vCPU, RAM, seat/concurrency/session limits) | `engines` | `https://mcp.unrealcloud.ai/guides/engines` |
 | Sending detailed AI agent usage feedback & bug reports (`send_feedback`, consent-first; `user_goal`, `usage_workflow`, `friction_points`, `outcome` + auto-captured code-free/PII-free session usage snapshot) | `feedback` | `https://mcp.unrealcloud.ai/guides/feedback` |
 
 ## Automatic Updates & Optional Workspace Files

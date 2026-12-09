@@ -3,6 +3,13 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-09.12] — Verified Cloud VM Hardware Specs (`vm_specs`), Disconnect/Idle Auto-Stop & Long-Render Limits (`v2026-12-09.12`)
+
+### Added & Changed
+- Synced `AGENTS.md` and `unreal-cloud-workflow/SKILL.md` (`.agents` & `.claude`) with canonical Unreal Cloud MCP updates (`v2026-12-09.12`):
+  - **Verified VM hardware specs & `room_status` `vm_specs` (`guide(topic: "engines")`):** Documents exact compute specs per engine (NVIDIA A16 16 GB VRAM / 6 vCPU / 60 GB host RAM with 20 GiB per-seat cap on shared 3-seat Unreal Engine 5.9; dedicated A16 / 6 vCPU / 60 GB RAM on Unity 6 & Roblox Studio; dedicated CPU-only 8 vCPU / 16 GB RAM on Godot 4.7; shared 2 vCPU / 4 GB RAM offline CPU worker), plus 1 active VM/account and 3-hour hard session cap.
+  - **Disconnect, idle auto-stop & long-render rules (`guide(topic: "workflow")`):** Clarifies that closing the browser does NOT stop the VM immediately, internal GPU/CPU compute alone does NOT reset the idle timer (default 20 min, configurable 5–60 min), every session hard-stops at ~2h 57m (`max_hours`) even while connected, and UE 5.9 background viewport throttling (`t.MaxFPS 10`) applies 30s after disconnect.
+
 ## [2026-12-09.11] — Roblox Studio Support (BYO Account, Built-In Studio MCP & Canonical `roblox` Guide) (`v2026-12-09.11`)
 
 ### Added & Changed
