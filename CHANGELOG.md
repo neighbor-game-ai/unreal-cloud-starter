@@ -3,6 +3,22 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-09.16] — First-Class Godot 4.7 Parity, Dedicated `godot` Guide & Clean 3-Way Engine Skill Split (`v2026-12-09.16`)
+
+### Added & Changed
+- **Clean 3-way split of `godot-and-unity` into dedicated auto-synced thin skills (`8` bundled skills total):**
+  - Added **`godot-engine`** (`.agents/skills/godot-engine/SKILL.md` & `.claude/skills/godot-engine/SKILL.md`) with EN/JA discovery triggers pointing to the new canonical **`godot`** MCP guide (`guide(topic: "godot")` / `https://mcp.unrealcloud.ai/guides/godot`), `first-run`, `game-feel`, `playtest`, `web-publish`, `assets`, and `blender`.
+  - Added **`unity-byol`** (`.agents/skills/unity-byol/SKILL.md` & `.claude/skills/unity-byol/SKILL.md`) covering Unity 6 BYOL (`unity_consent`, `unity_retry`, `unity_mcp`, `unity_build`).
+  - Added **`roblox-studio`** (`.agents/skills/roblox-studio/SKILL.md` & `.claude/skills/roblox-studio/SKILL.md`) covering Roblox Studio BYO-account workflows (`roblox`, optional Console opt-in encrypted login persistence, 4-seat shared NVIDIA A16 specs, `roblox_studio`, `game-feel`, `playtest`, `assets`, `blender`, `engines`) so Roblox Studio stays first-class and never orphaned.
+  - Retired `godot-and-unity` (listed in `retired_skills: ["godot-and-unity"]` in both live `/starter/manifest.json` and local offline `scripts/install-global.mjs` so existing global installs automatically remove the old managed folder while leaving unmanaged user folders untouched).
+  - Updated `unreal-cloud-workflow`, `asset-pipeline`, and `game-feel` skills (all 8 skills byte-for-byte identical to MCP `/starter/manifest.json`) for UE 5.9 + Godot 4.7 + Unity 6 + Roblox Studio parity.
+- **Canonical `godot` guide (`v2026-12-09.16`, 19 topics, 8 MCP prompts incl. `godot-start`) & starter doc parity:**
+  - Synced `AGENTS.md` (`2026-12-09.16`), `README.md`, `README.ja.md`, `START_HERE.md`, `docs/PROMPTS.md` (`3c` `mode: "pie" | "play"`, `6a`/`6b`/`6c` Godot prompts, preserving `7b` Roblox), `docs/TASKS.md`, and `docs/ECOSYSTEM.md` with first-class Godot 4.7 workflows (offline `.gd`/`.tscn`/`.tres`, preserving `[editor_plugins]` `addons/uc_editor_bridge/plugin.cfg`, `godot_editor` + `owner = root`, native `scene_shot` 2D/3D lookdev aligned to `SourceAssets/.uc_cameras.json`, dedicated 8-vCPU `llvmpipe` craft tips, mobile virtual pad WASD input mapping, landscape auto-maximize of Godot `(DEBUG)` window, `playtest_start` auto-Play `F5`, `github_sync(action: "init_godot")`, and WebGL2 `godot_export` + `web_publish` preflight checks).
+  - Fixed "cloud GPU" phrasing to accurately reflect cloud GPU/CPU VMs (fast dedicated 8-vCPU rooms for Godot 4.7) and added top-of-doc Godot quick-jump pointers in `README.md`, `README.ja.md`, and `START_HERE.md`.
+- **Installer & verifier upgrades:**
+  - Updated `scripts/install-skill.mjs` to support `codex` (`CODEX_HOME`), `cursor`, and `CLAUDE_CONFIG_DIR` for `claude`.
+  - Updated `scripts/verify.mjs` to hoist `bundledSkillNames` across all 5 client directories and added smoke tests verifying both `install-skill.mjs` targets and offline `install-global.mjs` cleanup of managed retired `godot-and-unity` directories (preserving unmanaged user dirs).
+
 ## [2026-12-09.15] — Roblox Studio Optional Encrypted Login Persistence & Multi-Seat A16 Specs (`v2026-12-09.15`)
 
 ### Added & Changed

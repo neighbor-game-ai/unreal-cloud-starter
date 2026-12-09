@@ -103,6 +103,10 @@ for (const rel of agentSkillFiles) {
   }
 }
 
+const bundledSkillNames = readdirSync(join(ROOT, ".agents/skills"))
+  .filter((entry) => statSync(join(ROOT, ".agents/skills", entry)).isDirectory())
+  .sort();
+
 // 3b. Validate docs/skills-catalog.json and ensure external skills are never bundled in-repo
 {
   try {
@@ -202,10 +206,30 @@ for (const rel of agentSkillFiles) {
     mkdirSync(legacyDir, { recursive: true });
     writeFileSync(join(legacyDir, "SKILL.md"), "# Legacy\nSee https://mcp.unrealcloud.ai/guides/workflow\n", "utf8");
 
+    // Pre-existing managed retired skill ("godot-and-unity" with sync marker) MUST be removed cleanly by offline install-global.mjs,
+    // while an unmanaged user directory with the same name MUST be left untouched!
+    const managedRetiredDir = join(tmpHome, ".claude", "skills", "godot-and-unity");
+    mkdirSync(managedRetiredDir, { recursive: true });
+    writeFileSync(join(managedRetiredDir, "SKILL.md"), "# Retired Managed Godot & Unity Skill\n", "utf8");
+    writeFileSync(join(managedRetiredDir, ".unreal-cloud-managed"), '{"managedBy":"unreal-cloud-starter"}\n', "utf8");
+
+    const unmanagedRetiredDir = join(tmpHome, ".agents", "skills", "godot-and-unity");
+    mkdirSync(unmanagedRetiredDir, { recursive: true });
+    writeFileSync(join(unmanagedRetiredDir, "SKILL.md"), "# My Own Custom Godot & Unity Notes\n", "utf8");
+
     execFileSync(process.execPath, [join(ROOT, "scripts/install-global.mjs"), "--target", "all", "--offline"], {
       env,
       stdio: ["ignore", "pipe", "pipe"],
     });
+    check(
+      !existsSync(managedRetiredDir),
+      "install-global.mjs --offline did not remove pre-seeded managed retired skill godot-and-unity"
+    );
+    check(
+      existsSync(join(unmanagedRetiredDir, "SKILL.md")) &&
+        readFileSync(join(unmanagedRetiredDir, "SKILL.md"), "utf8").includes("My Own Custom Godot & Unity Notes"),
+      "install-global.mjs --offline touched an unmanaged user directory named godot-and-unity"
+    );
     check(
       readFileSync(join(thirdPartyDir, "SKILL.md"), "utf8").includes("My Custom Third-Party Asset Pipeline Skill"),
       "install-global.mjs overwrote an unmanaged third-party skill without --force"
@@ -218,8 +242,11 @@ for (const rel of agentSkillFiles) {
       existsSync(join(legacyDir, ".unreal-cloud-managed")),
       "install-global.mjs did not upgrade and mark a legacy unreal-cloud-starter skill"
     );
+    check(bundledSkillNames.length === 8, `Expected 8 bundled skills, got ${bundledSkillNames.length}`);
     for (const t of [".claude", ".agents", ".codex", ".gemini", ".cursor"]) {
-      for (const reqSkill of ["unreal-cloud-workflow", "blender-modeling", "game-feel"]) {
+      for (const reqSkill of bundledSkillNames) {
+        // .claude/skills/asset-pipeline was seeded as an unmanaged third-party skill above
+        if (t === ".claude" && reqSkill === "asset-pipeline") continue;
         check(
           existsSync(join(tmpHome, t, "skills", reqSkill, "SKILL.md")),
           `install-global.mjs did not install ${reqSkill} skill into ${t}/skills`
@@ -229,6 +256,38 @@ for (const rel of agentSkillFiles) {
           `install-global.mjs did not write .unreal-cloud-managed marker for ${reqSkill} in ${t}/skills`
         );
       }
+    }
+
+    // Verify scripts/install-skill.mjs honors CLAUDE_CONFIG_DIR, CODEX_HOME, and supports cursor/codex targets
+    {
+      const customClaudeSkill = join(tmpHome, ".claude-ext", "skills", "sakurai");
+      const customCodexSkill = join(tmpHome, ".codex-ext", "skills", "sakurai");
+      const cursorSkill = join(tmpHome, ".cursor", "skills", "sakurai");
+      for (const d of [customClaudeSkill, customCodexSkill, cursorSkill]) {
+        mkdirSync(d, { recursive: true });
+        writeFileSync(join(d, "SKILL.md"), "# Seeded external skill\n", "utf8");
+      }
+      const extEnv = {
+        ...env,
+        CLAUDE_CONFIG_DIR: join(tmpHome, ".claude-ext"),
+        CODEX_HOME: join(tmpHome, ".codex-ext"),
+      };
+      const listOut = execFileSync(process.execPath, [join(ROOT, "scripts/install-skill.mjs"), "--list"], {
+        env: extEnv,
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+      check(
+        listOut.includes("installed (claude, codex, cursor)"),
+        `install-skill.mjs --list did not detect claude (CLAUDE_CONFIG_DIR), codex (CODEX_HOME), and cursor: ${listOut}`
+      );
+      execFileSync(process.execPath, [join(ROOT, "scripts/install-skill.mjs"), "--remove", "sakurai", "--target", "codex,cursor"], {
+        env: extEnv,
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+      check(!existsSync(customCodexSkill), "install-skill.mjs --remove did not remove codex skill under CODEX_HOME");
+      check(!existsSync(cursorSkill), "install-skill.mjs --remove did not remove cursor skill");
+      check(existsSync(customClaudeSkill), "install-skill.mjs --remove touched untargeted claude skill");
     }
 
     // Verify SessionStart hooks were registered non-destructively in Claude, Gemini, and Cursor configs
@@ -490,9 +549,6 @@ for (const rel of agentSkillFiles) {
 }
 
 // 4. Verify trademark & non-affiliation notices and bundled skill listing in README.md and README.ja.md
-const bundledSkillNames = readdirSync(join(ROOT, ".agents/skills"))
-  .filter((entry) => statSync(join(ROOT, ".agents/skills", entry)).isDirectory())
-  .sort();
 for (const readme of ["README.md", "README.ja.md"]) {
   const txt = readFileSync(join(ROOT, readme), "utf8");
   for (const req of ["Epic Games, Inc.", "Godot Foundation", "Unity Technologies", "Roblox Corporation", "Blender Foundation", "NEIGHBOR"]) {

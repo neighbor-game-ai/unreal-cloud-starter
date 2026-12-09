@@ -12,5 +12,6 @@ All asset sourcing, `SourceAssets/` rules, `web_assets`, `fab`, `import_jobs`, `
 - **MetaHuman Creator, Fab `.mhpkg` & procedural workflows (PCG / Houdini):** call `guide(topic: "metahuman")` or read `unreal-cloud://guides/metahuman` ([web / raw](https://mcp.unrealcloud.ai/guides/metahuman))
 - **Character animation: Pre-staged opt-in Game Animation Sample (`gasp`), Quaternius UAL 1/2 (CC0 via `web_assets`), Paragon 5,300+ (Fab selective ZIP), Mixamo BYO, Blender 5.2.4 & Cascadeur:** call `guide(topic: "animation")` or read `unreal-cloud://guides/animation` ([web / raw](https://mcp.unrealcloud.ai/guides/animation))
 - **UE 5.9 heavy-pack / distance-field pitfalls (if targeting UE):** call `guide(topic: "ue-pitfalls")` or read `unreal-cloud://guides/ue-pitfalls` ([web / raw](https://mcp.unrealcloud.ai/guides/ue-pitfalls))
+- **Godot 4.7 asset & `Skeleton3D` pipeline (`res://WebAssets/`, `.gdignore`, `rescan`):** call `guide(topic: "godot")` or read `unreal-cloud://guides/godot` ([web / raw](https://mcp.unrealcloud.ai/guides/godot))
 
 You can also search across all topics with `guide(query: "<keyword>")` (English or Japanese).

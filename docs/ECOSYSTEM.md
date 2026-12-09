@@ -1,6 +1,6 @@
 # Ecosystem & Opt-In Extensions (External MCPs & Community Skills)
 
-Unreal Cloud already includes **UE 5.9 MCP (1,800+ tools)**, **Unity Official MCP**, **Godot 4.7 Editor control**, **Roblox Studio (BYO account + built-in Studio MCP)**, **`web_assets`** (zero-login live search & import from KayKit, OpenGameArt, Poly Haven, ambientCG, Openverse, and public HTTPS URLs), **`fab`** (Fab/Megascans when connected), **Blender 5.2.4 (`asset_prep`)**, **`sculta`** (formerly `forma`), **`hullyeah`**, **`bonedry`**, **`jolteon`**, **`gltf_validate`**, and **Git LFS** inside every cloud room—so **none of the external tools below are enabled by default**.
+Unreal Cloud already includes **UE 5.9 MCP (1,800+ tools)**, **Godot 4.7 Editor control + native `scene_shot` + `godot_export`**, **Unity Official MCP**, **Roblox Studio (BYO account + built-in Studio MCP)**, **`web_assets`** (zero-login live search & import from KayKit, Polygonal Mind, Open Source Avatars, OpenGameArt, Poly Haven, ambientCG, Openverse, and public HTTPS URLs), **`fab`** (Fab/Megascans when connected), **Blender 5.2.4 (`asset_prep`)**, **`sculta`** (formerly `forma`), **`hullyeah`**, **`bonedry`**, **`jolteon`**, **`gltf_validate`**, and **Git LFS** inside every cloud room—so **none of the external tools below are enabled by default**.
 
 This page lists verified third-party MCP servers and open-source Unreal Engine skill repositories that pair well with Unreal Cloud if you want extra AI 3D generation, asset search, or offline `.uasset` inspection. Always review each third-party project's license, terms, and privacy policy before enabling it.
 
@@ -13,7 +13,7 @@ Instead of bundling third-party skills into this starter (which would bloat defa
 How the flow works:
 1. **Where the AI looks:** Your AI agent checks `docs/skills-catalog.json` (never randomly searching the open web for unvetted skills).
 2. **Where it fetches from:** Directly from the upstream author's GitHub repository listed in the catalog (sparse shallow clone of only the declared skill folder).
-3. **Where it installs:** Only into your **user-level** AI skill directory (`~/.claude/skills/<id>`, `~/.agents/skills/<id>`, `~/.gemini/skills/<id>`—auto-detected by `--target auto`), **never** into this project repository, so `git status` stays clean and third-party files are never committed or redistributed. Your AI always asks your permission first (showing the repo URL, license, and target path).
+3. **Where it installs:** Only into your **user-level** AI skill directory (`~/.claude/skills/<id>` [honors `CLAUDE_CONFIG_DIR`], `~/.agents/skills/<id>`, `~/.codex/skills/<id>` [honors `CODEX_HOME`], `~/.gemini/skills/<id>`, `~/.cursor/skills/<id>`—auto-detected by `--target auto`), **never** into this project repository, so `git status` stays clean and third-party files are never committed or redistributed. Your AI always asks your permission first (showing the repo URL, license, and target path).
 4. **Where it runs:** Your AI reads the installed `SKILL.md` immediately in the same session (no CLI restart needed) and applies its advice to your Unreal Cloud room via MCP (`editor_tools`, `godot_editor`, `unity_mcp`, `roblox_studio`). If you run an AI CLI inside a cloud VM in the future, the same command installs into that VM's home directory.
 
 Commands (usable by both you and your AI agent):
@@ -25,7 +25,7 @@ node scripts/install-skill.mjs --list
 # Install a curated skill into your user-level skill directory (e.g., sakurai)
 node scripts/install-skill.mjs sakurai
 
-# Optional: target a specific client (claude, agents, gemini, all) or uninstall
+# Optional: target a specific client (claude, agents, codex, gemini, cursor, all) or uninstall
 node scripts/install-skill.mjs sakurai --target claude
 node scripts/install-skill.mjs --remove sakurai
 ```

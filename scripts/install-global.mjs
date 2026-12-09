@@ -86,7 +86,7 @@ function buildLocalManifest() {
     version,
     guides_version: null,
     skills,
-    retired_skills: [],
+    retired_skills: ["godot-and-unity"],
     docs: {
       "AGENTS.md": {
         content: agentsContent,

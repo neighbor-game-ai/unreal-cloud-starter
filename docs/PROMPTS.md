@@ -44,23 +44,23 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 
 ---
 
-## 3b. Lock an In-Game Lookdev Camera & Compare Swaps Fast (`scene_shot`)
+## 3b. Lock an In-Game Lookdev Camera & Compare Swaps Fast (`scene_shot` — UE 5.9 & Godot 4.7)
 
 **English:**
-> Lock our actual in-game camera framing with `scene_shot(save_bookmark: "main_cam")`, and whenever you swap an asset, material, foliage, or lighting setup, verify the change in-camera using `scene_shot(bookmark: "main_cam", compare_previous: true)` instead of repeating StartPIE / screenshot / StopPIE cycles.
+> Lock our actual in-game camera framing with `scene_shot(save_bookmark: "main_cam")` (works natively on both UE 5.9 and Godot 4.7), and whenever you swap an asset, material, foliage, or lighting setup, verify the change in-camera using `scene_shot(bookmark: "main_cam", compare_previous: true)` instead of repeating Play / screenshot / Stop cycles.
 
 **日本語:**
-> `scene_shot(save_bookmark: "main_cam")` で実際のゲーム内カメラの 1 カットを基準として保存して。以降、素材・マテリアル・植生・ライティングを差し替えるたびに、PIE 再生の往復ではなく `scene_shot(bookmark: "main_cam", compare_previous: true)` で Before/After を確認して合否を決めて。
+> `scene_shot(save_bookmark: "main_cam")`（UE 5.9・Godot 4.7 両対応）で実際のゲーム内カメラの 1 カットを基準として保存して。以降、素材・マテリアル・植生・ライティングを差し替えるたびに、再生の往復ではなく `scene_shot(bookmark: "main_cam", compare_previous: true)` で Before/After を確認して合否を決めて。
 
 ---
 
 ## 3c. Polish Game Feel & Compare Before/After (`game-feel`)
 
 **English:**
-> Follow `guide(topic: "game-feel")` to improve the tactile feel of `<describe the core action or feel to sharpen>`. First capture a raw "Before" baseline clip using `scene_shot(mode: "pie", record_sec: 2.0, fps: 6, ...)` or `room_record(..., duration_sec: 2.0, fps: 6, format: "filmstrip")`, add only the feedback layers that fit this game's tone behind a clean toggle/comfort config (responsiveness, easing/springs, hitstop/impact contrast, camera response, world-grounded VFX, reactive UI, or CC0 SFX), record an identical "After" clip to compare side-by-side, and then run `playtest_start` so I can feel the difference live.
+> Follow `guide(topic: "game-feel")` to improve the tactile feel of `<describe the core action or feel to sharpen>`. First capture a raw "Before" baseline clip using `scene_shot(mode: "pie" | "play", record_sec: 2.0, fps: 6, ...)` (UE `"pie"` / Godot `"play"`) or `room_record(..., duration_sec: 2.0, fps: 6, format: "filmstrip")`, add only the feedback layers that fit this game's tone behind a clean toggle/comfort config (responsiveness, easing/springs, hitstop/impact contrast, camera response, world-grounded VFX, reactive UI, or CC0 SFX), record an identical "After" clip to compare side-by-side, and then run `playtest_start` so I can feel the difference live.
 
 **日本語:**
-> `guide(topic: "game-feel")` に沿って、`<手応えや操作感を良くしたいコアアクション>` のゲームフィールを磨き込んで。まず `scene_shot(mode: "pie", record_sec: 2.0, fps: 6, ...)` か `room_record(..., duration_sec: 2.0, fps: 6, format: "filmstrip")` で現状の Before を記録してから、このゲームの雰囲気に合う演出レイヤーだけをオン/オフ＆軽減設定つきで加え、同じ入力で After を録って並べて比較し、最後に `playtest_start` で実際に触って確かめられるようにして。
+> `guide(topic: "game-feel")` に沿って、`<手応えや操作感を良くしたいコアアクション>` のゲームフィールを磨き込んで。まず `scene_shot(mode: "pie" | "play", record_sec: 2.0, fps: 6, ...)`（UE は `"pie"`、Godot は `"play"`）か `room_record(..., duration_sec: 2.0, fps: 6, format: "filmstrip")` で現状の Before を記録してから、このゲームの雰囲気に合う演出レイヤーだけをオン/オフ＆軽減設定つきで加え、同じ入力で After を録って並べて比較し、最後に `playtest_start` で実際に触って確かめられるようにして。
 
 ---
 
@@ -84,23 +84,41 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 
 ---
 
-## 5. Offline Code Edit (Free — No VM Required)
+## 5. Offline Code & Scene Edit (Free — No VM Required)
 
 **English:**
-> Without starting a VM, list the files in my project (`files_list`), inspect the `Source/` folder, and explain the project structure.
+> Without starting a VM, list the files in my project (`files_list`), inspect the scripts/code (`Source/` in UE, `project.godot` / `.gd` / `.tscn` / `.tres` in Godot, or `.rbxlx` / `.luau` in Roblox), and explain the project structure.
 
 **日本語:**
-> VM を起動せずに `files_list` でプロジェクトのファイル一覧を見て、`Source/` の構成を教えて。
+> VM を起動せずに `files_list` でプロジェクトのファイル一覧を見て、コードやシーン構成（UE なら `Source/`、Godot なら `project.godot`・`.gd`・`.tscn`・`.tres`、Roblox なら `.rbxlx`・`.luau`）を教えて。
 
 ---
 
-## 6. Godot 4.7 Quick Start
+## 6. Godot 4.7 Workflows (Offline Prep, Lookdev, Playtest & Fast Web Export)
+
+### 6a. Offline `.gd` / `.tscn` Creation Before Booting (Free)
 
 **English:**
-> Create a Godot project called `MyGodotProject`, start a Godot room, inspect the scene tree with `godot_editor`, and show me a viewport screenshot (`op: "shot"`).
+> Read `guide(topic: "godot")`. Create a Godot 4.7 project called `MyGodotProject` and—without starting a VM yet—author the initial `project.godot` (keeping `gl_compatibility`, preserving `addons/uc_editor_bridge/plugin.cfg` in `[editor_plugins]`, and binding WASD alongside Arrow keys for mobile playtesting), main `.tscn` scene, and `.gd` scripts offline via `file_write`, and stage any needed CC0 assets via `web_assets(action: "search", preview: true)`. Wait for my go-ahead before calling `room_start`.
 
 **日本語:**
-> `MyGodotProject` という Godot プロジェクトを作って Godot の部屋を起動し、`godot_editor` でシーン構成を確認してビューポートのスクショ（`op: "shot"`）を見せて。
+> `guide(topic: "godot")` を読んで。`MyGodotProject` という Godot 4.7 プロジェクトを作り、まだ VM を起動せずに `file_write` で初期の `project.godot`（`gl_compatibility` 維持・`[editor_plugins]` の `addons/uc_editor_bridge/plugin.cfg` 保持・スマホ仮想パッド用に WASD もバインド）・メイン `.tscn` シーン・`.gd` スクリプトをオフライン作成し、必要な CC0 素材を `web_assets(action: "search", preview: true)` で候補出しして。`room_start` の前に確認させて。
+
+### 6b. Godot 4.7 Lookdev (`scene_shot`), Asset Import & Live Playtest (`playtest_start`)
+
+**English:**
+> Follow `guide(topic: "godot")`: import `<chosen web_assets / sculta / Blender .glb assets>` (`res://WebAssets/` or `res://assets/` + `godot_editor(op: "rescan")`), assemble the scene (setting `owner = root` in any `run` script and calling `save_scene`), lock a gameplay camera via `scene_shot(save_bookmark: "main_cam")`, show me a `compare_previous: true` real-engine check, and then run `playtest_start` so I can test it live via `view_link` on PC or phone.
+
+**日本語:**
+> `guide(topic: "godot")` に沿って `<選んだ web_assets / sculta / Blender の .glb 素材>` を取り込み（`res://WebAssets/` または `res://assets/`＋`godot_editor(op: "rescan")`）、シーンを組んで（`run` 時は `owner = root` 設定と `save_scene` を徹底）、`scene_shot(save_bookmark: "main_cam")` でカメラを固定して `compare_previous: true` の実機確認を見せて。OK が出たら `playtest_start` で PC・スマホからすぐ遊べる `view_link` を渡して。
+
+### 6c. Godot 4.7 Fast WebGL2 Export & Public Playable URL (`godot_export` + `web_publish`)
+
+**English:**
+> Verify my Godot 4.7 project saves cleanly (`godot_editor(op: "save_scene")`), run `godot_export` (with mobile VRAM compression enabled and `gl_compatibility`), inspect with `web_publish(action: "check")`, publish a public URL via `web_publish`, and stop the room (`room_stop`) once verified.
+
+**日本語:**
+> Godot 4.7 のシーンを `godot_editor(op: "save_scene")` で保存してから、`godot_export`（モバイル VRAM 圧縮・`gl_compatibility`）で Web 書き出しを実行して。`web_publish(action: "check")` で事前確認したうえで `web_publish` で公開 URL を発行し、確認できたら `room_stop` で VM を止めて。
 
 ---
 

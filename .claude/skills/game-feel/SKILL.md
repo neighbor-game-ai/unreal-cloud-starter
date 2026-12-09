@@ -9,6 +9,7 @@ All Unreal Cloud game-feel craft principles, engine-specific implementation patt
 
 - **Game feel, tactile feedback & Before/After polish guide:** call `guide(topic: "game-feel")` or read `unreal-cloud://guides/game-feel` ([web / raw](https://mcp.unrealcloud.ai/guides/game-feel))
 - **Fast in-camera Before/After shots & UE 5.9 lookdev (`scene_shot`, `room_record`):** call `guide(topic: "ue-scripting")` or read `unreal-cloud://guides/ue-scripting` ([web / raw](https://mcp.unrealcloud.ai/guides/ue-scripting))
+- **Godot 4.7 native `scene_shot(mode: "play")` lookdev & `godot_editor` workflows:** call `guide(topic: "godot")` or read `unreal-cloud://guides/godot` ([web / raw](https://mcp.unrealcloud.ai/guides/godot))
 - **Live cloud playtesting on PC & smartphone (`playtest_start`, `view_link`):** call `guide(topic: "playtest")` or read `unreal-cloud://guides/playtest` ([web / raw](https://mcp.unrealcloud.ai/guides/playtest))
 - **Free CC0 audio SFX, decals & VFX assets (`web_assets`, `fab`):** call `guide(topic: "assets")` or read `unreal-cloud://guides/assets` ([web / raw](https://mcp.unrealcloud.ai/guides/assets))
 

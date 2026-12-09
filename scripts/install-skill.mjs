@@ -4,9 +4,10 @@
  *
  * Design rules:
  * - Only installs skills declared in docs/skills-catalog.json (allowlist, no arbitrary URLs).
- * - Always installs into user-level skill directories (~/.claude/skills, ~/.agents/skills,
- *   ~/.gemini/skills) — NEVER into this repository, so third-party files are never
- *   accidentally committed or redistributed.
+ * - Always installs into user-level skill directories (~/.claude/skills [honors CLAUDE_CONFIG_DIR],
+ *   ~/.agents/skills, ~/.codex/skills [honors CODEX_HOME], ~/.gemini/skills, ~/.cursor/skills)
+ *   — NEVER into this repository, so third-party files are never accidentally committed or
+ *   redistributed.
  * - Zero npm dependencies; works on macOS, Linux, and Windows.
  */
 import { execFileSync } from "node:child_process";
@@ -22,21 +23,30 @@ const HOME = process.env.UNREAL_CLOUD_SKILL_HOME
   ? resolve(process.env.UNREAL_CLOUD_SKILL_HOME)
   : homedir();
 
+const CLAUDE_DIR = process.env.CLAUDE_CONFIG_DIR
+  ? resolve(process.env.CLAUDE_CONFIG_DIR)
+  : join(HOME, ".claude");
+const CODEX_DIR = process.env.CODEX_HOME
+  ? resolve(process.env.CODEX_HOME)
+  : join(HOME, ".codex");
+
 const TARGET_ROOTS = {
-  claude: { detectDir: join(HOME, ".claude"), skillsDir: join(HOME, ".claude", "skills") },
+  claude: { detectDir: CLAUDE_DIR, skillsDir: join(CLAUDE_DIR, "skills") },
   agents: { detectDir: join(HOME, ".agents"), skillsDir: join(HOME, ".agents", "skills") },
+  codex: { detectDir: CODEX_DIR, skillsDir: join(CODEX_DIR, "skills") },
   gemini: { detectDir: join(HOME, ".gemini"), skillsDir: join(HOME, ".gemini", "skills") },
+  cursor: { detectDir: join(HOME, ".cursor"), skillsDir: join(HOME, ".cursor", "skills") },
 };
 
 function usage() {
   console.log(`Usage:
   node scripts/install-skill.mjs --list
-  node scripts/install-skill.mjs <skill-id> [--target auto|claude|agents|gemini|all] [--force]
-  node scripts/install-skill.mjs --remove <skill-id> [--target all|claude|agents|gemini]
+  node scripts/install-skill.mjs <skill-id> [--target auto|claude|agents|codex|gemini|cursor|all] [--force]
+  node scripts/install-skill.mjs --remove <skill-id> [--target all|claude|agents|codex|gemini|cursor]
 
 Notes:
   - Only curated skills listed in docs/skills-catalog.json can be installed.
-  - Files are always installed into user-level directories under ${HOME}, never into this repo.`);
+  - Files are always installed into user-level directories (Claude honors CLAUDE_CONFIG_DIR, Codex honors CODEX_HOME), never into this repo.`);
 }
 
 function loadCatalog() {
@@ -59,7 +69,7 @@ function resolveTargets(targetArg) {
   const parts = targetArg.split(",").map((s) => s.trim()).filter(Boolean);
   for (const p of parts) {
     if (!TARGET_ROOTS[p]) {
-      throw new Error(`Unknown --target "${p}". Expected auto, all, claude, agents, or gemini.`);
+      throw new Error(`Unknown --target "${p}". Expected auto, all, claude, agents, codex, gemini, or cursor.`);
     }
   }
   return parts;

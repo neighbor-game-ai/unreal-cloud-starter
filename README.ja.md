@@ -2,7 +2,9 @@
 
 [English README](./README.md)
 
-**[Unreal Cloud](https://unrealcloud.ai/)**（`https://mcp.unrealcloud.ai/mcp`）を **Claude Code**・**Codex CLI**・**Cursor**・**Gemini CLI** からすぐ使い始めるためのオープンソース雛形リポジトリです。ローカルにゲームエンジンをインストールする必要はありません。
+**[Unreal Cloud](https://unrealcloud.ai/)**（`https://mcp.unrealcloud.ai/mcp`）を使って **Unreal Engine 5.9**・**Godot 4.7**・**Unity 6（BYOL）**・**Roblox Studio（自分のアカウント）** のゲームを **Claude Code**・**Codex CLI**・**Cursor**・**Gemini CLI** からすぐ作り始めるためのオープンソース雛形リポジトリです。ローカルにゲームエンジンをインストールする必要はありません。
+
+> **Godot 4.7 で作りたい方へ：** Godot は専用の高速 8-vCPU ルームでファーストクラス対応しています（オフライン `.gd`/`.tscn`/`.tres` 編集・全機能 `godot_editor`・ネイティブ `scene_shot`・`playtest_start` 自動再生・高速 WebGL2 `godot_export`）。まず `guide(topic: "godot")`（[Web / raw](https://mcp.unrealcloud.ai/guides/godot)）または [Godot 用プロンプト例](./docs/PROMPTS.md#6-godot-47-workflows-offline-prep-lookdev-playtest--fast-web-export) をご覧ください。
 
 初めての方は **[START_HERE.md](./START_HERE.md)** から読むのがおすすめです。上級者の方は不要な Skills や企画テンプレートを削除して最小構成（MCP 設定＋`AGENTS.md` のみ）として使うこともできます。
 
@@ -19,7 +21,7 @@
 | `.cursor/mcp.json` | Cursor 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`） |
 | `AGENTS.md` | 各エージェント共通の基本ルールと、Unreal Cloud MCP 正本ガイドへの参照表 |
 | `CLAUDE.md` / `GEMINI.md` | 各エージェント用の入口（`AGENTS.md` を読み込み） |
-| `.claude/skills/`・`.agents/skills/` | Unreal Cloud MCP の最新 `guide` トピックへ誘導する 6 つの軽量 Skill トリガー（文書の二重持ちなし） |
+| `.claude/skills/`・`.agents/skills/` | Unreal Cloud MCP の最新 `guide` トピックへ誘導する 8 つの軽量 Skill トリガー（文書の二重持ちなし） |
 | `docs/GAME.md`・`docs/TASKS.md` | 任意の自由メモ＆タスクチェックリスト |
 | `docs/PROMPTS.md` | そのまま貼って使えるサンプルプロンプト集 |
 | `docs/ECOSYSTEM.md`・`docs/skills-catalog.json` | 外部 3D アセット系 MCP とオンデマンド導入できるコミュニティ Skills カタログ（`scripts/install-skill.mjs`） |
@@ -116,12 +118,14 @@ mkdir -p ~/.unreal-cloud-starter && curl -fsSL https://mcp.unrealcloud.ai/starte
 
 各 Skill は Unreal Cloud MCP の最新ガイド（`guide(topic)`・`unreal-cloud://guides/*`・`https://mcp.unrealcloud.ai/guides/*`）へ誘導する軽量トリガーのみで、中身をリポジトリに二重持ちしません。
 
-1. **`unreal-cloud-workflow`** → `first-run` / `workflow` / `playtest` / `web-publish` / `headless-auth` / `engines` / `feedback`（今後追加される MCP ガイドも自動反映）
+1. **`unreal-cloud-workflow`** → `first-run` / `workflow` / `playtest`（UE StartPIE・Godot F5 Play 両対応） / `web-publish` / `headless-auth` / `engines` / `feedback`（今後追加される MCP ガイドも自動反映）
 2. **`unreal-engine-mcp`** → `ue-pitfalls` / `ue-scripting`（`scene_shot` ルックデブ含む） / `ue-render` / `ue-parallel` / `metahuman` / `animation` / `web-publish`
-3. **`asset-pipeline`** → `assets`（`web_assets`・`fab`・`import_jobs`・`sculta`・`hullyeah`・`bonedry`・`jolteon`・`gltf_validate`・`asset_prep`） / `blender` / `metahuman` / `animation` / `ue-pitfalls`
-4. **`blender-modeling`** → `blender`（ヘッドレス Blender 5.2.4 `asset_prep` での数値先行 `parts.json`・モジュール分割スクリプト・インライン Cycles 四面図 `preview: true`・数値監査 `audit: true`・PBR ベイク＆エンジン出力） / `animation` / `assets`
-5. **`game-feel`** → `game-feel`（型にはめないゲームフィール＆ポリッシュ：操作応答・イージング/バネ・ヒットストップ/打撃感・カメラ演出・接地 VFX・反応する UI・音響・酔い/点滅配慮トグル・`scene_shot`/`room_record`/`playtest_start` による Before/After 確認） / `ue-scripting` / `playtest` / `assets`
-6. **`godot-and-unity`** → `godot-unity` / `roblox`（自分の Roblox アカウント・管理画面オプトイン暗号化ログイン保持・Studio 組み込み MCP） / `web-publish` / `engines`（Roblox Studio マルチシート A16 含む VM スペック）
+3. **`godot-engine`** → `godot`（オフライン `.gd`/`.tscn`/`.tres`・`godot_editor`・ネイティブ `scene_shot` 2D/3D＆`mode: "play"`・8-vCPU `llvmpipe`＆スマホ WASD 入力のコツ・`res://WebAssets/`・`Skeleton3D`・WebGL2 `godot_export`） / `first-run` / `game-feel` / `playtest` / `web-publish` / `assets` / `blender`
+4. **`unity-byol`** → `godot-unity`（`unity_consent`・`unity_retry`・`unity_mcp`・`unity_build`） / `web-publish` / `engines`
+5. **`roblox-studio`** → `roblox`（自分の Roblox アカウント・管理画面オプトイン暗号化ログイン保持・Studio 組み込み MCP `roblox_studio`・`Documents/Roblox Projects/` 永続保存・オフライン `.rbxlx`/`.luau`） / `game-feel` / `playtest` / `assets` / `blender` / `engines`（Roblox Studio 4シート共有 A16 スペック）
+6. **`asset-pipeline`** → `assets`（`web_assets`・`fab`・`import_jobs`・`sculta`・`hullyeah`・`bonedry`・`jolteon`・`gltf_validate`・`asset_prep`） / `blender` / `metahuman` / `animation` / `ue-pitfalls` / `godot`
+7. **`blender-modeling`** → `blender`（ヘッドレス Blender 5.2.4 `asset_prep` での数値先行 `parts.json`・モジュール分割スクリプト・インライン Cycles 四面図 `preview: true`・数値監査 `audit: true`・PBR ベイク＆エンジン出力） / `animation` / `assets`
+8. **`game-feel`** → `game-feel`（型にはめないゲームフィール＆ポリッシュ：操作応答・イージング/バネ・ヒットストップ/打撃感・カメラ演出・接地 VFX・反応する UI・音響・酔い/点滅配慮トグル・`scene_shot`/`room_record`/`playtest_start` による Before/After 確認） / `ue-scripting` / `godot` / `playtest` / `assets`
 
 ## 外部の 3D アセット MCP・コミュニティ Skills との併用
 

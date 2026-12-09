@@ -2,7 +2,9 @@
 
 [日本語版 README はこちら (README.ja.md)](./README.ja.md)
 
-An open-source starter template for using **[Unreal Cloud](https://unrealcloud.ai/)** (`https://mcp.unrealcloud.ai/mcp`) with **Claude Code**, **Codex CLI**, **Cursor**, and **Gemini CLI**—zero local game-engine installation required.
+An open-source starter template for building **Unreal Engine 5.9**, **Godot 4.7**, **Unity 6 (BYOL)**, and **Roblox Studio (BYO account)** games on **[Unreal Cloud](https://unrealcloud.ai/)** (`https://mcp.unrealcloud.ai/mcp`) with **Claude Code**, **Codex CLI**, **Cursor**, and **Gemini CLI**—zero local game-engine installation required.
+
+> **Building with Godot 4.7?** Godot is a first-class citizen on fast dedicated 8-vCPU rooms (offline `.gd`/`.tscn`/`.tres`, full `godot_editor`, native `scene_shot`, auto-Play `playtest_start`, and instant WebGL2 `godot_export`)—jump straight to `guide(topic: "godot")` ([web / raw](https://mcp.unrealcloud.ai/guides/godot)) or [Godot starter prompts](./docs/PROMPTS.md#6-godot-47-workflows-offline-prep-lookdev-playtest--fast-web-export).
 
 New to AI game dev or Unreal Cloud? Read **[START_HERE.md](./START_HERE.md)** first. Prefer a minimal setup? Delete the skills folder and planning templates at any time—the MCP configs and `AGENTS.md` work on their own.
 
@@ -19,7 +21,7 @@ New to AI game dev or Unreal Cloud? Read **[START_HERE.md](./START_HERE.md)** fi
 | `.cursor/mcp.json` | Cursor project MCP config (`https://mcp.unrealcloud.ai/mcp`) |
 | `AGENTS.md` | Shared baseline rules and routing table to canonical Unreal Cloud MCP guides |
 | `CLAUDE.md` / `GEMINI.md` | Agent entry points importing `AGENTS.md` |
-| `.claude/skills/` & `.agents/skills/` | 6 lightweight skill triggers that route straight to Unreal Cloud's live MCP `guide` topics (zero duplicated docs) |
+| `.claude/skills/` & `.agents/skills/` | 8 lightweight skill triggers that route straight to Unreal Cloud's live MCP `guide` topics (zero duplicated docs) |
 | `docs/GAME.md` & `docs/TASKS.md` | Optional freeform project notes and task checklist |
 | `docs/PROMPTS.md` | Copy-paste starter prompts for common tasks |
 | `docs/ECOSYSTEM.md` & `docs/skills-catalog.json` | Curated opt-in catalog of external 3D MCPs and on-demand community skills (`scripts/install-skill.mjs`) |
@@ -116,12 +118,14 @@ If your agent runs on a remote machine or container where browser OAuth redirect
 
 Each skill is a tiny trigger stub that points your agent directly to the canonical live guides served by Unreal Cloud MCP (`guide(topic)` / `unreal-cloud://guides/*` / `https://mcp.unrealcloud.ai/guides/*`)—nothing is duplicated in this repo:
 
-1. **`unreal-cloud-workflow`** → `first-run`, `workflow`, `playtest`, `web-publish`, `headless-auth`, `engines` (plus any newly added MCP guide topics)
-2. **`unreal-engine-mcp`** → `ue-pitfalls`, `ue-scripting` (including `scene_shot` lookdev), `ue-render`, `ue-parallel`, `web-publish`
-3. **`asset-pipeline`** → `assets` (`web_assets`, `fab`, `import_jobs`, `sculta`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `asset_prep`), `blender`, `metahuman`, `animation`, `ue-pitfalls`
-4. **`blender-modeling`** → `blender` (headless Blender 5.2.4 modeling via `asset_prep` with inline Cycles `preview: true` / `preview_paths`, quantitative `audit: true`, `parts.json`, Cycles PBR baking & single-mesh export), `animation`, `assets`
-5. **`game-feel`** → `game-feel` (mold-free tactile feedback & Before/After polish: input responsiveness, easing/springs, hitstop/impact, camera response, world VFX, reactive UI, audio & comfort controls across UE 5.9, Godot 4.7, Unity 6 & Roblox Studio), `ue-scripting`, `playtest`, `assets`
-6. **`godot-and-unity`** → `godot-unity`, `roblox` (BYO account, optional Console opt-in encrypted login persistence & built-in Studio MCP), `web-publish`, `engines` (incl. Roblox Studio multi-seat A16 specs)
+1. **`unreal-cloud-workflow`** → `first-run`, `workflow`, `playtest` (UE StartPIE & Godot F5 Play), `web-publish`, `headless-auth`, `engines`, `feedback` (plus any newly added MCP guide topics)
+2. **`unreal-engine-mcp`** → `ue-pitfalls`, `ue-scripting` (including `scene_shot` lookdev), `ue-render`, `ue-parallel`, `metahuman`, `animation`, `web-publish`
+3. **`godot-engine`** → `godot` (offline `.gd`/`.tscn`/`.tres`, `godot_editor`, native `scene_shot` 2D/3D lookdev & `mode: "play"`, `llvmpipe` CPU VM & mobile WASD input tips, `res://WebAssets/`, `Skeleton3D`, WebGL2 `godot_export`), `first-run`, `game-feel`, `playtest`, `web-publish`, `assets`, `blender`
+4. **`unity-byol`** → `godot-unity` (`unity_consent`, `unity_retry`, `unity_mcp`, `unity_build`), `web-publish`, `engines`
+5. **`roblox-studio`** → `roblox` (BYO account, optional Console opt-in encrypted login persistence & built-in Studio MCP `roblox_studio`, persistent `Documents/Roblox Projects/`, offline `.rbxlx`/`.luau`), `game-feel`, `playtest`, `assets`, `blender`, `engines` (4-seat shared NVIDIA A16 specs)
+6. **`asset-pipeline`** → `assets` (`web_assets`, `fab`, `import_jobs`, `sculta`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `asset_prep`), `blender`, `metahuman`, `animation`, `ue-pitfalls`, `godot`
+7. **`blender-modeling`** → `blender` (headless Blender 5.2.4 modeling via `asset_prep` with inline Cycles `preview: true` / `preview_paths`, quantitative `audit: true`, `parts.json`, Cycles PBR baking & single-mesh export), `animation`, `assets`
+8. **`game-feel`** → `game-feel` (mold-free tactile feedback & Before/After polish: input responsiveness, easing/springs, hitstop/impact, camera response, world VFX, reactive UI, audio & comfort controls across UE 5.9, Godot 4.7, Unity 6 & Roblox Studio), `ue-scripting`, `godot`, `playtest`, `assets`
 
 ## Extending with External 3D Asset MCPs & Community Skills
 
