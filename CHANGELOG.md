@@ -3,6 +3,14 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-09.9] — Multi-Texture-Set Web Export (`bc` / `astc` / `both`), Portrait Orientation, Extra Cook Dirs & Pre-Publish Mobile/Cook Checks (`v2026-12-09.9`)
+
+### Added & Changed
+- Synced `AGENTS.md` with canonical Unreal Cloud MCP updates (`v2026-12-09.9`):
+  - **Selectable Web texture formats (`unreal_web_export` `texture_formats: "bc" | "astc" | "both"`):** Added native UE 5.9 `-cookflavor=ASTC` and `-WasmAddTextureSet` dual-set support so a single `play.unrealcloud.ai` URL can serve both desktop BC and Android/mobile ASTC builds, picking the GPU-supported texture set via WebGPU `adapter.features` before large downloads.
+  - **Portrait orientation & extra cook dirs (`orientation`, `cook_dirs`):** Added optional `orientation: "any" | "landscape"` (enabling smartphone portrait mode by disabling UE's default `#rotate` overlay) and `cook_dirs` (passing `-cookdir=...` so dynamically loaded animations/assets aren't omitted in packaged Web builds).
+  - **Automatic pre-publish & post-export checks (`web_publish` `action: "check"`, `checks` / `webReport`):** Reports factual BC/ASTC compatibility, portrait vs `#rotate` status, touch input signals, and uncooked `Source/` `/Game/...` asset references without imposing any fixed game or control mold.
+
 ## [2026-12-09.8] — Forma Renamed to Sculta (`sculta` 0.4.6) (`v2026-12-09.8`)
 
 ### Added & Changed
