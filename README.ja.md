@@ -120,11 +120,11 @@ mkdir -p ~/.unreal-cloud-starter && curl -fsSL https://mcp.unrealcloud.ai/starte
 2. **`unreal-engine-mcp`** → `ue-pitfalls` / `ue-scripting`（`scene_shot` ルックデブ含む） / `ue-parallel` / `metahuman` / `animation` / `web-publish`
 3. **`asset-pipeline`** → `assets`（`web_assets`・`fab`・`import_jobs`・`sculta`・`hullyeah`・`bonedry`・`jolteon`・`gltf_validate`・`asset_prep`） / `blender` / `metahuman` / `animation` / `ue-pitfalls`
 4. **`blender-modeling`** → `blender`（ヘッドレス Blender 5.2.4 `asset_prep` での数値先行 `parts.json`・モジュール分割スクリプト・インライン Cycles 四面図 `preview: true`・数値監査 `audit: true`・PBR ベイク＆エンジン出力） / `animation` / `assets`
-5. **`godot-and-unity`** → `godot-unity` / `web-publish` / `engines`
+5. **`godot-and-unity`** → `godot-unity` / `roblox` / `web-publish` / `engines`
 
 ## 外部の 3D アセット MCP・コミュニティ Skills との併用
 
-Unreal Cloud には UE 5.9 公式 MCP・Unity 公式 MCP・Godot 操作・`web_assets`（KayKit・OpenGameArt・Poly Haven・ambientCG・Openverse・公開 HTTPS URL からの無料素材検索＆取り込み）・`fab`（連携時）・Blender 5.2.4・`sculta`（旧 `forma`）・`hullyeah`・`bonedry`・`jolteon`・`gltf_validate`・Git LFS が最初から入っているため、外部 MCP や外部 Skills は**既定では有効にしていません**。
+Unreal Cloud には UE 5.9 公式 MCP・Unity 公式 MCP・Godot 操作・Roblox Studio（自分の Roblox アカウント＋Studio 組み込み MCP）・`web_assets`（KayKit・OpenGameArt・Poly Haven・ambientCG・Openverse・公開 HTTPS URL からの無料素材検索＆取り込み）・`fab`（連携時）・Blender 5.2.4・`sculta`（旧 `forma`）・`hullyeah`・`bonedry`・`jolteon`・`gltf_validate`・Git LFS が最初から入っているため、外部 MCP や外部 Skills は**既定では有効にしていません**。
 
 Tripo・Meshy・Itemsmith・Gobkit・Cozu・3D Texel などの外部 3D アセット系 MCP、コミュニティ製 UE Skills（`unreal-best-practices` / `unreal-gas` / `unreal-pcg-python`）、またはゲーム企画・手応えレビュー用の日本語 Skill **[kociden/sakurai-skill](https://github.com/kociden/sakurai-skill)** を併用したい場合は、**[docs/ECOSYSTEM.md](./docs/ECOSYSTEM.md)** と **[docs/skills-catalog.json](./docs/skills-catalog.json)** を参照してください。中身は同梱せず、必要なときに AI が許可を確認したうえでユーザー領域（`~/.claude/skills/` 等）へ `node scripts/install-skill.mjs <id>` で取り込んで使えます。
 
@@ -140,6 +140,6 @@ Tripo・Meshy・Itemsmith・Gobkit・Cozu・3D Texel などの外部 3D アセ�
 
 ---
 
-Unreal® and Unreal Engine® are trademarks or registered trademarks of Epic Games, Inc. in the United States of America and elsewhere. GODOT is a registered trademark of the Godot Foundation. Unity is a trademark or registered trademark of Unity Technologies or its affiliates. Blender is a registered trademark of the Blender Foundation.
+Unreal® and Unreal Engine® are trademarks or registered trademarks of Epic Games, Inc. in the United States of America and elsewhere. GODOT is a registered trademark of the Godot Foundation. Unity is a trademark or registered trademark of Unity Technologies or its affiliates. Roblox and Roblox Studio are registered trademarks of Roblox Corporation. Blender is a registered trademark of the Blender Foundation.
 
-本サービスおよび本リポジトリは Epic Games, Inc.、Godot Foundation、Unity Technologies、Blender Foundation の公式・提携サービスではありません。
+本サービスおよび本リポジトリは Epic Games, Inc.、Godot Foundation、Unity Technologies、Roblox Corporation、Blender Foundation の公式・提携サービスではありません。

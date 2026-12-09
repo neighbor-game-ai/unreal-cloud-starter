@@ -1,6 +1,6 @@
 # AGENTS.md — Unreal Cloud Workspace Guide
 
-> Starter version: `2026-12-09.9` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
+> Starter version: `2026-12-09.11` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
 
 This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) via MCP (Streamable HTTP + OAuth 2.1).
 
@@ -13,7 +13,7 @@ This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) v
 
 ## Canonical Guides (Single Source of Truth)
 
-All detailed workflows, UE 5.9 pitfalls, scripting/parallel recipes, asset pipeline rules, Godot/Unity flows, Web publishing, engine comparisons, and headless OAuth steps live in **one place** on the Unreal Cloud MCP server—do not duplicate them into this repository.
+All detailed workflows, UE 5.9 pitfalls, scripting/parallel recipes, asset pipeline rules, Godot/Unity/Roblox Studio flows, Web publishing, engine comparisons, and headless OAuth steps live in **one place** on the Unreal Cloud MCP server—do not duplicate them into this repository.
 
 Read only the topic matching your current task (free, instant, works offline without starting a VM):
 - **MCP tool:** `guide(topic: "<id>")` or search with `guide(query: "<keyword>")` (English / Japanese)
@@ -34,9 +34,10 @@ Read only the topic matching your current task (free, instant, works offline wit
 | MetaHuman Creator (`metahuman` opt-in), Fab `.mhpkg` packages, built-in presets & procedural workflows (PCG / Houdini) | `metahuman` | `https://mcp.unrealcloud.ai/guides/metahuman` |
 | Character animation: Pre-staged opt-in Game Animation Sample (`gasp` — 500+ anims, Motion Matching, traversal/parkour, deduplicated saves), Quaternius UAL 1/2 (CC0 via `web_assets`), Paragon 5,300+ (Fab selective ZIP), safe batched/headless retargeting & stall recovery (`editor_status` `active_python`/`recent_assets`), GitHub parkour licenses, MetaHuman retargeting, Mixamo BYO, Blender 5.2.4 keyframe→FBX & Cascadeur BYO | `animation` | `https://mcp.unrealcloud.ai/guides/animation` |
 | Godot 4.7 (`godot_editor`) & Unity 6 BYOL (`unity_consent`, `unity_mcp`) | `godot-unity` | `https://mcp.unrealcloud.ai/guides/godot-unity` |
+| Roblox Studio (BYO Roblox account, built-in Studio MCP `roblox_studio`, persistent `Documents/Roblox Projects/`, offline `.rbxlx`/`.luau` edits, Linux Wine/DXVK compatibility disclosure) | `roblox` | `https://mcp.unrealcloud.ai/guides/roblox` |
 | Web export (`unreal_web_export` with `texture_formats: "bc" \| "astc" \| "both"`, `orientation`, `cook_dirs`, MCP startup/runtime logs / `godot_export` / `unity_build`) & `web_publish` (`action: "check"` + automatic BC/ASTC, portrait, touch & cook checks on `play.unrealcloud.ai`) | `web-publish` | `https://mcp.unrealcloud.ai/guides/web-publish` |
 | Headless / SSH OAuth (RFC 8628 Device Code & `refresh_token`) | `headless-auth` | `https://mcp.unrealcloud.ai/guides/headless-auth` |
-| Choosing an engine (UE 5.9 / Godot 4.7 / Unity 6) | `engines` | `https://mcp.unrealcloud.ai/guides/engines` |
+| Choosing an engine (UE 5.9 / Godot 4.7 / Unity 6 / Roblox Studio) | `engines` | `https://mcp.unrealcloud.ai/guides/engines` |
 | Sending detailed AI agent usage feedback & bug reports (`send_feedback`, consent-first; `user_goal`, `usage_workflow`, `friction_points`, `outcome` + auto-captured code-free/PII-free session usage snapshot) | `feedback` | `https://mcp.unrealcloud.ai/guides/feedback` |
 
 ## Automatic Updates & Optional Workspace Files

@@ -3,6 +3,13 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-09.11] — Roblox Studio Support (BYO Account, Built-In Studio MCP & Canonical `roblox` Guide) (`v2026-12-09.11`)
+
+### Added & Changed
+- Synced `AGENTS.md`, skills (`.agents` & `.claude`), docs, prompts, legal notices, and verifier with canonical Unreal Cloud MCP updates (`v2026-12-09.11`):
+  - **Canonical `roblox` MCP guide pointer (`guide(topic: "roblox")` / `https://mcp.unrealcloud.ai/guides/roblox`):** Documents Roblox Studio cloud rooms (`engine: "roblox"`), BYO Roblox account sign-in inside the live browser stream (auth sessions & cookies cleared automatically on `room_stop`), official unmodified Roblox Studio fetched at VM startup and run via open-source Linux Wine/DXVK compatibility layers (with honest disclosure that Linux/Wine is not officially supported by Roblox Corporation), built-in Studio MCP (`roblox_studio`: `status`, `launch`, `mcp_list`, `mcp_call`) after enabling **"Enable Studio as MCP server"**, persistent saves under `Documents/Roblox Projects/` (`.rbxl`, `.rbxlx`, `.luau`, `default.project.json`), free offline text edits for `.rbxlx`/`.luau`, and `.fbx`/`.glb` 3D Importer workflows with Blender 5.2.4, Sculta, and `web_assets`.
+  - **Synced thin skill triggers & docs:** Updated `godot-and-unity/SKILL.md`, `unreal-cloud-workflow/SKILL.md`, and `blender-modeling/SKILL.md` (byte-for-byte synced across `.agents/skills/`, `.claude/skills/`, and MCP `/starter/manifest.json`), updated `README.md`, `README.ja.md`, `START_HERE.md`, `docs/GAME.md`, `docs/ECOSYSTEM.md`, and `docs/PROMPTS.md`, and added Roblox Corporation trademark & non-affiliation notices (enforced by `scripts/verify.mjs`).
+
 ## [2026-12-09.9] — Multi-Texture-Set Web Export (`bc` / `astc` / `both`), Portrait Orientation, Extra Cook Dirs & Pre-Publish Mobile/Cook Checks (`v2026-12-09.9`)
 
 ### Added & Changed

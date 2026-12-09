@@ -495,7 +495,7 @@ const bundledSkillNames = readdirSync(join(ROOT, ".agents/skills"))
   .sort();
 for (const readme of ["README.md", "README.ja.md"]) {
   const txt = readFileSync(join(ROOT, readme), "utf8");
-  for (const req of ["Epic Games, Inc.", "Godot Foundation", "Unity Technologies", "Blender Foundation", "NEIGHBOR"]) {
+  for (const req of ["Epic Games, Inc.", "Godot Foundation", "Unity Technologies", "Roblox Corporation", "Blender Foundation", "NEIGHBOR"]) {
     check(txt.includes(req), `${readme}: missing required notice term "${req}"`);
   }
   check(

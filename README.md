@@ -120,11 +120,11 @@ Each skill is a tiny trigger stub that points your agent directly to the canonic
 2. **`unreal-engine-mcp`** → `ue-pitfalls`, `ue-scripting` (including `scene_shot` lookdev), `ue-parallel`, `web-publish`
 3. **`asset-pipeline`** → `assets` (`web_assets`, `fab`, `import_jobs`, `sculta`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `asset_prep`), `blender`, `metahuman`, `animation`, `ue-pitfalls`
 4. **`blender-modeling`** → `blender` (headless Blender 5.2.4 modeling via `asset_prep` with inline Cycles `preview: true` / `preview_paths`, quantitative `audit: true`, `parts.json`, Cycles PBR baking & single-mesh export), `animation`, `assets`
-5. **`godot-and-unity`** → `godot-unity`, `web-publish`, `engines`
+5. **`godot-and-unity`** → `godot-unity`, `roblox`, `web-publish`, `engines`
 
 ## Extending with External 3D Asset MCPs & Community Skills
 
-Unreal Cloud already includes UE 5.9 MCP, Unity official MCP, Godot Editor control, `web_assets` (live zero-login search & import from KayKit, OpenGameArt, Poly Haven, ambientCG, Openverse, and public HTTPS URLs), `fab` (when connected), Blender 5.2.4, `sculta` (formerly `forma`), `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, and Git LFS inside every cloud room—so external MCPs are **not** enabled by default.
+Unreal Cloud already includes UE 5.9 MCP, Unity official MCP, Godot Editor control, Roblox Studio (BYO account + built-in Studio MCP), `web_assets` (live zero-login search & import from KayKit, OpenGameArt, Poly Haven, ambientCG, Openverse, and public HTTPS URLs), `fab` (when connected), Blender 5.2.4, `sculta` (formerly `forma`), `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, and Git LFS inside every cloud room—so external MCPs are **not** enabled by default.
 
 If you want to combine Unreal Cloud with external AI 3D generators (Tripo, Meshy, Itemsmith, Gobkit, Cozu, 3D Texel, etc.), community Unreal Engine skills (`unreal-best-practices`, `unreal-gas`, `unreal-pcg-python`), or Japanese game-feel / design review via **[kociden/sakurai-skill](https://github.com/kociden/sakurai-skill)**, see **[docs/ECOSYSTEM.md](./docs/ECOSYSTEM.md)** and **[docs/skills-catalog.json](./docs/skills-catalog.json)**. Your AI can install any cataloged skill on demand into your user-level skills folder (`node scripts/install-skill.mjs <id>`) after asking your permission—nothing is bundled or installed silently.
 
@@ -148,6 +148,6 @@ Validates `.mcp.json`, `.cursor/mcp.json`, `.codex/config.toml`, skill frontmatt
 
 ---
 
-Unreal® and Unreal Engine® are trademarks or registered trademarks of Epic Games, Inc. in the United States of America and elsewhere. GODOT is a registered trademark of the Godot Foundation. Unity is a trademark or registered trademark of Unity Technologies or its affiliates. Blender is a registered trademark of the Blender Foundation.
+Unreal® and Unreal Engine® are trademarks or registered trademarks of Epic Games, Inc. in the United States of America and elsewhere. GODOT is a registered trademark of the Godot Foundation. Unity is a trademark or registered trademark of Unity Technologies or its affiliates. Roblox and Roblox Studio are registered trademarks of Roblox Corporation. Blender is a registered trademark of the Blender Foundation.
 
-This service and repository are not affiliated with or endorsed by Epic Games, Inc., the Godot Foundation, Unity Technologies, or the Blender Foundation.
+This service and repository are not affiliated with or endorsed by Epic Games, Inc., the Godot Foundation, Unity Technologies, Roblox Corporation, or the Blender Foundation.

@@ -2,7 +2,7 @@
 
 If you only read one file before starting, read this one.
 
-**Unreal Cloud** runs Unreal Engine 5.9, Godot 4.7, Unity 6, Blender 5.2.4, `sculta` (formerly `forma`), `hullyeah`, `bonedry`, and `jolteon` on cloud GPUs—and includes `web_assets` to search and import free CC0 3D models, PBR materials, HDRI skies, textures, and audio directly from the web (KayKit, OpenGameArt, Poly Haven, ambientCG, Openverse, and direct HTTPS URLs). You do not need to download a 50 GB engine or own a gaming PC; your AI coding agent talks to the cloud editor over MCP (`https://mcp.unrealcloud.ai/mcp`).
+**Unreal Cloud** runs Unreal Engine 5.9, Godot 4.7, Unity 6, Roblox Studio (BYO account), Blender 5.2.4, `sculta` (formerly `forma`), `hullyeah`, `bonedry`, and `jolteon` on cloud GPUs—and includes `web_assets` to search and import free CC0 3D models, PBR materials, HDRI skies, textures, and audio directly from the web (KayKit, OpenGameArt, Poly Haven, ambientCG, Openverse, and direct HTTPS URLs). You do not need to download a 50 GB engine or own a gaming PC; your AI coding agent talks to the cloud editor over MCP (`https://mcp.unrealcloud.ai/mcp`).
 
 ---
 
@@ -53,7 +53,7 @@ Unreal Cloud（https://mcp.unrealcloud.ai/mcp）に接続して、初回ガイ�
 
 Work however you like—there is no required template or build order. Here are the core cloud tools you can combine in any order:
 
-- **Pick any engine:** Unreal Engine 5.9, Godot 4.7, or Unity 6 (BYOL). See the [Choosing an Engine guide](https://mcp.unrealcloud.ai/guides/engines) (or ask your agent to call `guide(topic: "engines")`) if undecided.
+- **Pick any engine:** Unreal Engine 5.9, Godot 4.7, Unity 6 (BYOL), or Roblox Studio (BYO account). See the [Choosing an Engine guide](https://mcp.unrealcloud.ai/guides/engines) (or ask your agent to call `guide(topic: "engines")` / `guide(topic: "roblox")`) if undecided.
 - **Always-current guides (single source of truth):** All detailed workflows, UE 5.9 pitfalls, parallel headless workers, asset pipeline, and Web publish guides are served live from Unreal Cloud MCP via `guide(topic)` / `unreal-cloud://guides/*` and publicly at [mcp.unrealcloud.ai/guides](https://mcp.unrealcloud.ai/guides)—nothing is duplicated in this starter so guides never go stale.
 - **Prep for free while stopped:** Edit code/text files (`files_list`, `file_read`, `file_write`—works on brand-new projects too by staging files for the first boot), visually search or stage assets (`web_assets` / `fab` with `preview: true` and offline `download_only: true`, `sculta`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`), model/preview/audit/bake custom 3D assets in headless Blender 5.2.4 (`asset_prep` with inline Cycles `preview: true` & `audit: true` — see `guide(topic: "blender")`), or sync Git (`github_sync`) without starting a GPU VM.
 - **Start a room, iterate in-camera & playtest live (PC or smartphone):** Call `room_start` when you need the engine/GPU (UE 5.9 starts on a minimal Blank C++ project with writable `/Game/Maps/Main`), use `scene_shot` (with `save_bookmark` / `compare_previous: true` / `mode: "pie"`) for fast in-game camera lookdev without slow PIE restart loops, and call `playtest_start` (or `view_link`) whenever you want to playtest—your AI boots the VM, launches the Editor + Play mode, and hands you a clickable URL that stays valid and reusable across PC and smartphone for the entire running VM lifetime (with built-in virtual WASD Pad & virtual keyboard), with no need to touch the web console. See the [Cloud Playtesting guide](https://mcp.unrealcloud.ai/guides/playtest).

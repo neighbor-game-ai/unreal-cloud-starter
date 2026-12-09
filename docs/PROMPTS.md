@@ -104,6 +104,16 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 
 ---
 
+## 7b. Roblox Studio Quick Start (BYO Account & Studio MCP)
+
+**English:**
+> Read `guide(topic: "roblox")`, create a Roblox project called `RobloxProto`, and start a Roblox Studio room. Share a `view_link` so I can sign in with my own Roblox account and turn on "Enable Studio as MCP server", then list available tools via `roblox_studio(action: "mcp_list")`.
+
+**日本語:**
+> `guide(topic: "roblox")` を確認してから `RobloxProto` という Roblox プロジェクトを作って Roblox Studio の部屋を起動して。自分の Roblox アカウントでサインインして「Enable Studio as MCP server」を有効にできるよう `view_link` を渡して、準備できたら `roblox_studio(action: "mcp_list")` で使えるツール一覧を確認して。
+
+---
+
 ## 8. Install an Opt-In External Skill (e.g., `sakurai`)
 
 **English:**
