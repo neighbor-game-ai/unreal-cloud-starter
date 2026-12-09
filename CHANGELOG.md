@@ -3,6 +3,14 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-09.2] — MCP-Only Agent Discoverability for Models, Animations & Environments (`v2026-12-09.2`)
+
+### Added & Changed
+- Synced `AGENTS.md` and `unreal-cloud-workflow/SKILL.md` (`.agents` & `.claude`) with canonical Unreal Cloud MCP updates (`v2026-12-09.2`):
+  - **Enriched `guide(topic: "first-run")`:** Now includes a mold-free ready-to-use map of environments/props/PBR/HDRIs/audio (`fab` Megascans + native UE packs, `web_assets` KayKit/Polygonal Mind/Poly Haven/ambientCG v3/OpenGameArt/Openverse), characters/avatars (`metahuman` 29 built-in presets, Fab `.mhpkg`, `opensourceavatars`), and animations (`guide(topic: "animation")` — pre-staged `gasp(action: "enable")`, Quaternius CC0 UAL 1/2, Paragon 5,385 Manny clips), plus direct Next Guides links to `animation` and `metahuman`.
+  - **MCP `prompts/list` & `prompts/get`:** Standard MCP prompts (`first-run`, `source-assets`, `character-animation`, `playtest`) backed by the canonical guides.
+  - **Truncation-proof tool descriptions & smarter live search:** Front-loaded `fab`, `web_assets`, `metahuman`, `gasp`, `guide`, and `project_create` descriptions within the first ~300 chars; added `project_create` next-step breadcrumbs; improved EN/JA search curation and fixed the `asset_ids` snippet in `guide(topic: "animation")`.
+
 ## [2026-12-09.1] — Pre-Staged Opt-In Game Animation Sample (`gasp`) With Zero Download & Deduplicated Cloud Saves
 
 ### Added & Changed

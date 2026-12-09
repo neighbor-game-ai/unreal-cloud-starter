@@ -1,6 +1,6 @@
 # AGENTS.md — Unreal Cloud Workspace Guide
 
-> Starter version: `2026-12-09.1` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
+> Starter version: `2026-12-09.2` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
 
 This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) via MCP (Streamable HTTP + OAuth 2.1).
 
@@ -23,7 +23,7 @@ Read only the topic matching your current task (free, instant, works offline wit
 | Situation | Topic (`guide(topic: ...)`) | Public URL |
 |---|---|---|
 | Guide directory | `index` | `https://mcp.unrealcloud.ai/guides` |
-| First-run new-game flow (gameplay mockup alignment → 1 scene in UE → real engine check, advanced-user bypass, idle auto-stop) | `first-run` | `https://mcp.unrealcloud.ai/guides/first-run` |
+| First-run new-game flow (gameplay mockup alignment → ready-to-use environments/characters/animations map → 1 scene in UE → real engine check, advanced-user bypass, idle auto-stop) | `first-run` | `https://mcp.unrealcloud.ai/guides/first-run` |
 | VM lifecycle, visual-first craft (no molds), offline prep (`files_list`/`file_write`), 2–3 min stall recovery, GitHub LFS | `workflow` | `https://mcp.unrealcloud.ai/guides/workflow` |
 | Cloud playtesting on PC & smartphone (`playtest_start`, `view_link`, built-in mobile Pad/Keyboard, no browser console) | `playtest` | `https://mcp.unrealcloud.ai/guides/playtest` |
 | 1-VM parallel headless UE 5.9 workers (`editor_workers`), OFPA merge, GUI toggle | `ue-parallel` | `https://mcp.unrealcloud.ai/guides/ue-parallel` |
