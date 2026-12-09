@@ -3,6 +3,12 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-09.13] — UE 5.9 Video & Cinematic Rendering Tool (`ue_render`) & Canonical `ue-render` Guide (`v2026-12-09.13`)
+
+### Added & Changed
+- Synced `AGENTS.md` and `unreal-engine-mcp/SKILL.md` (`.agents` & `.claude`) with canonical Unreal Cloud MCP updates (`v2026-12-09.13`):
+  - **New `ue_render` MCP tool & canonical `guide(topic: "ue-render")`:** Adds first-class UE 5.9 Movie Render Queue (MRQ) video and image rendering on NVIDIA A16 Vulkan (`enable_quality` offline/online presets for `lumen`/`pathtracer`/`default`, `start` in `pie` or windowless `-RenderOffScreen -game` `offscreen` mode with optional `stop_gui`, non-blocking `status` polling with GPU/VRAM/RAM telemetry + inline 3×2 contact-sheet previews that also keeps the VM idle timer alive, automatic H.264 MP4 encoding via pre-installed Blender 5.2.4 LTS VSE `media_type='VIDEO'`, `cancel`, and `list`), along with verified NVIDIA A16 benchmarks (Deferred/Lumen, 16spp AA, 4K UHD, 16-bit HDR EXR, Hardware Path Tracer + OIDN).
+
 ## [2026-12-09.12] — Verified Cloud VM Hardware Specs (`vm_specs`), Disconnect/Idle Auto-Stop & Long-Render Limits (`v2026-12-09.12`)
 
 ### Added & Changed
