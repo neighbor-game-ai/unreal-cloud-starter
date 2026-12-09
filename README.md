@@ -19,7 +19,7 @@ New to AI game dev or Unreal Cloud? Read **[START_HERE.md](./START_HERE.md)** fi
 | `.cursor/mcp.json` | Cursor project MCP config (`https://mcp.unrealcloud.ai/mcp`) |
 | `AGENTS.md` | Shared baseline rules and routing table to canonical Unreal Cloud MCP guides |
 | `CLAUDE.md` / `GEMINI.md` | Agent entry points importing `AGENTS.md` |
-| `.claude/skills/` & `.agents/skills/` | 4 lightweight skill triggers that route straight to Unreal Cloud's live MCP `guide` topics (zero duplicated docs) |
+| `.claude/skills/` & `.agents/skills/` | 5 lightweight skill triggers that route straight to Unreal Cloud's live MCP `guide` topics (zero duplicated docs) |
 | `docs/GAME.md` & `docs/TASKS.md` | Optional freeform project notes and task checklist |
 | `docs/PROMPTS.md` | Copy-paste starter prompts for common tasks |
 | `docs/ECOSYSTEM.md` & `docs/skills-catalog.json` | Curated opt-in catalog of external 3D MCPs and on-demand community skills (`scripts/install-skill.mjs`) |

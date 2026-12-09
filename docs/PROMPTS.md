@@ -64,6 +64,16 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 
 ---
 
+## 4b. Model & Bake a Custom 3D Asset in Headless Blender 5.2.4 (`asset_prep` — Free Offline or GPU)
+
+**English:**
+> Follow `guide(topic: "blender")` to model `<describe the prop, structure, or vehicle and its target dimensions>` in headless Blender 5.2.4 via `asset_prep` (offline without starting a VM first). Start by writing `SourceAssets/<Asset>/parts.json` (cm dimensions, parent attachments, materials) for my review before building modular `bmesh` scripts, inspect each step with `preview: true` + `audit: true` (max 3 measured critique/fix rounds), bake any procedural materials to packed PBR textures, validate with `gltf_validate`, and export a clean single-mesh `.glb` ready for my engine.
+
+**日本語:**
+> `guide(topic: "blender")` に沿って、まず VM を起動せずオフラインでヘッドレス Blender 5.2.4（`asset_prep`）を使い `<作りたいプロップ・建物・乗り物と実寸の目安>` を作って。最初に `SourceAssets/<Asset>/parts.json`（cm 寸法・親パーツ・材質）を出して確認させてからモジュール分割した `bmesh` スクリプトで組み、`preview: true`＋`audit: true` で四面図と数値監査を見ながら最大 3 ラウンドまで調整し、プロシージャル材質は PBR ベイク＋単一メッシュ `.glb` 書き出しと `gltf_validate` 検証まで進めて。
+
+---
+
 ## 5. Offline Code Edit (Free — No VM Required)
 
 **English:**

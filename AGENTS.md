@@ -1,6 +1,6 @@
 # AGENTS.md — Unreal Cloud Workspace Guide
 
-> Starter version: `2026-12-09.5` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
+> Starter version: `2026-12-09.7` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
 
 This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) via MCP (Streamable HTTP + OAuth 2.1).
 
@@ -24,13 +24,13 @@ Read only the topic matching your current task (free, instant, works offline wit
 |---|---|---|
 | Guide directory | `index` | `https://mcp.unrealcloud.ai/guides` |
 | First-run new-game flow (gameplay mockup alignment → ready-to-use environments/characters/animations map → 1 scene in UE → real engine check, advanced-user bypass, idle auto-stop) | `first-run` | `https://mcp.unrealcloud.ai/guides/first-run` |
-| VM lifecycle, visual-first craft (no molds), offline prep (`files_list`/`file_write`), 2–3 min stall recovery, GitHub LFS | `workflow` | `https://mcp.unrealcloud.ai/guides/workflow` |
+| VM lifecycle, live working disk vs 5 GB saves, visual-first craft (no molds), offline prep (`files_list`/`file_write`), 2–3 min stall recovery, GitHub LFS | `workflow` | `https://mcp.unrealcloud.ai/guides/workflow` |
 | Cloud playtesting on PC & smartphone (`playtest_start`, `view_link`, built-in mobile Pad/Keyboard, no browser console) | `playtest` | `https://mcp.unrealcloud.ai/guides/playtest` |
 | 1-VM parallel headless UE 5.9 workers (`editor_workers`), OFPA merge, GUI toggle | `ue-parallel` | `https://mcp.unrealcloud.ai/guides/ue-parallel` |
 | UE 5.9 pitfalls (read-only maps, C++ reload after restart, rebuild freeze, heavy packs) | `ue-pitfalls` | `https://mcp.unrealcloud.ai/guides/ue-pitfalls` |
 | UE 5.9 fast toolsets, `scene_shot` in-camera lookdev & bookmarks, Blueprints, `editor_python`, C++ (`-Werror`) | `ue-scripting` | `https://mcp.unrealcloud.ai/guides/ue-scripting` |
 | `web_assets` (KayKit / Polygonal Mind / Open Source Avatars / OpenGameArt / Poly Haven / ambientCG v3 / Openverse) & `fab` (`preview: true` + offline staging + `.mhpkg` + `unreal-engine` manifests + selective ZIP Range extraction), `forma`, `hullyeah`, `bonedry`, `jolteon`, Blender `asset_prep` | `assets` | `https://mcp.unrealcloud.ai/guides/assets` |
-| Blender 5.2.4 headless 3D modeling (`asset_prep` with inline Cycles `preview: true` 4-view quad sheet, `preview_paths`, quantitative `audit: true`), `parts.json` numbers-first workflow, 5.2.4 API traps, Cycles PBR baking & single-mesh engine export | `blender` | `https://mcp.unrealcloud.ai/guides/blender` |
+| Blender 5.2.4 headless 3D modeling (`asset_prep` with chunked inline Cycles `preview: true` 4-view quad sheet, `preview_paths`, quantitative `audit: true` incl. `unpacked_images`), modular `parts.json` + critic loop, 5.2.4 API traps, Cycles PBR baking & single-mesh engine export | `blender` | `https://mcp.unrealcloud.ai/guides/blender` |
 | MetaHuman Creator (`metahuman` opt-in), Fab `.mhpkg` packages, built-in presets & procedural workflows (PCG / Houdini) | `metahuman` | `https://mcp.unrealcloud.ai/guides/metahuman` |
 | Character animation: Pre-staged opt-in Game Animation Sample (`gasp` — 500+ anims, Motion Matching, traversal/parkour, deduplicated saves), Quaternius UAL 1/2 (CC0 via `web_assets`), Paragon 5,300+ (Fab selective ZIP), safe batched/headless retargeting & stall recovery (`editor_status` `active_python`/`recent_assets`), GitHub parkour licenses, MetaHuman retargeting, Mixamo BYO, Blender 5.2.4 keyframe→FBX & Cascadeur BYO | `animation` | `https://mcp.unrealcloud.ai/guides/animation` |
 | Godot 4.7 (`godot_editor`) & Unity 6 BYOL (`unity_consent`, `unity_mcp`) | `godot-unity` | `https://mcp.unrealcloud.ai/guides/godot-unity` |

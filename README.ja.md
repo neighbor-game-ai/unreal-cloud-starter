@@ -19,7 +19,7 @@
 | `.cursor/mcp.json` | Cursor 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`） |
 | `AGENTS.md` | 各エージェント共通の基本ルールと、Unreal Cloud MCP 正本ガイドへの参照表 |
 | `CLAUDE.md` / `GEMINI.md` | 各エージェント用の入口（`AGENTS.md` を読み込み） |
-| `.claude/skills/`・`.agents/skills/` | Unreal Cloud MCP の最新 `guide` トピックへ誘導する 4 つの軽量 Skill トリガー（文書の二重持ちなし） |
+| `.claude/skills/`・`.agents/skills/` | Unreal Cloud MCP の最新 `guide` トピックへ誘導する 5 つの軽量 Skill トリガー（文書の二重持ちなし） |
 | `docs/GAME.md`・`docs/TASKS.md` | 任意の自由メモ＆タスクチェックリスト |
 | `docs/PROMPTS.md` | そのまま貼って使えるサンプルプロンプト集 |
 | `docs/ECOSYSTEM.md`・`docs/skills-catalog.json` | 外部 3D アセット系 MCP とオンデマンド導入できるコミュニティ Skills カタログ（`scripts/install-skill.mjs`） |
@@ -116,10 +116,11 @@ mkdir -p ~/.unreal-cloud-starter && curl -fsSL https://mcp.unrealcloud.ai/starte
 
 各 Skill は Unreal Cloud MCP の最新ガイド（`guide(topic)`・`unreal-cloud://guides/*`・`https://mcp.unrealcloud.ai/guides/*`）へ誘導する軽量トリガーのみで、中身をリポジトリに二重持ちしません。
 
-1. **`unreal-cloud-workflow`** → `first-run` / `workflow` / `playtest` / `web-publish` / `headless-auth` / `engines`（今後追加される MCP ガイドも自動反映）
-2. **`unreal-engine-mcp`** → `ue-pitfalls` / `ue-scripting`（`scene_shot` ルックデブ含む） / `ue-parallel` / `web-publish`
-3. **`asset-pipeline`** → `assets`（`web_assets`・`fab`・`import_jobs`・`forma`・`hullyeah`・`bonedry`・`jolteon`・`gltf_validate`・`asset_prep`） / `ue-pitfalls`
-4. **`godot-and-unity`** → `godot-unity` / `web-publish` / `engines`
+1. **`unreal-cloud-workflow`** → `first-run` / `workflow` / `playtest` / `web-publish` / `headless-auth` / `engines` / `feedback`（今後追加される MCP ガイドも自動反映）
+2. **`unreal-engine-mcp`** → `ue-pitfalls` / `ue-scripting`（`scene_shot` ルックデブ含む） / `ue-parallel` / `metahuman` / `animation` / `web-publish`
+3. **`asset-pipeline`** → `assets`（`web_assets`・`fab`・`import_jobs`・`forma`・`hullyeah`・`bonedry`・`jolteon`・`gltf_validate`・`asset_prep`） / `blender` / `metahuman` / `animation` / `ue-pitfalls`
+4. **`blender-modeling`** → `blender`（ヘッドレス Blender 5.2.4 `asset_prep` での数値先行 `parts.json`・モジュール分割スクリプト・インライン Cycles 四面図 `preview: true`・数値監査 `audit: true`・PBR ベイク＆エンジン出力） / `animation` / `assets`
+5. **`godot-and-unity`** → `godot-unity` / `web-publish` / `engines`
 
 ## 外部の 3D アセット MCP・コミュニティ Skills との併用
 

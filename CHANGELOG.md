@@ -3,6 +3,20 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-09.7] — Evaluated Blender Modeling Skill Refinements, Starter Doc Parity & Chunked `asset_prep` Previews (`v2026-12-09.7`)
+
+### Added & Changed
+- **Refined `blender-modeling` thin skill & canonical `guide(topic: "blender")` (`v2026-12-09.7`):**
+  - Updated `.agents/skills/blender-modeling/SKILL.md` and `.claude/skills/blender-modeling/SKILL.md` (synced byte-for-byte with MCP `/starter/manifest.json`) with modular `parts.json` / critic-loop cues and Japanese/English discovery keywords while keeping the skill a lightweight single-source pointer (`<= 35` lines).
+  - Expanded canonical `guide(topic: "blender")` with modular per-part/sub-assembly script chaining (avoiding 64 KB monolithic scripts), independent numeric critique checks (proportion ratios, `numpy` silhouette density, max 3 fix rounds), per-asset creator conventions in `parts.json` without fixed global poly/style molds, engine-specific rigging conventions (Unity Humanoid Mixamo vs. UE 5.9 Mannequin / IK Retargeter), and `unpacked_images` audit guidance.
+- **Starter documentation parity & verifier hardening:**
+  - Added the missing `blender-modeling` skill entry and updated skill count (`5`) in `README.ja.md` (and fixed the `4` -> `5` count in `README.md`).
+  - Added copy-paste EN/JA headless Blender 5.2.4 modeling prompts (`4b`) in `docs/PROMPTS.md`, surfaced `asset_prep(preview: true, audit: true)` in `START_HERE.md`, and synced `AGENTS.md` (including `v2026-12-09.6` working VM disk space guidance).
+  - Updated `scripts/verify.mjs` to enforce that every bundled skill is listed in both `README.md` and `README.ja.md` and installed by `install-global.mjs`.
+- **MCP `asset_prep` reliability fixes (`v2026-12-09.7`):**
+  - Added automatic chunked image reassembly for `preview: true` and `preview_paths` inside running GPU rooms (preventing standalone 128 KiB stdout truncation on detailed 4-view quad sheets or custom renders) and aligned offline preview byte caps with the 4 MiB worker output ceiling.
+  - Replaced untouched `--factory-startup` default `Light` during auto-preview studio lighting so scripts that only delete `Cube` still receive clean 3-point lighting, and added `unpacked_images` detection to `scene_audit`.
+
 ## [2026-12-09.5] — Detailed Usage Context & Auto-Captured Session Snapshot for `send_feedback` (`v2026-12-09.5`)
 
 ### Added & Changed

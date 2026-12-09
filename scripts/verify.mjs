@@ -219,14 +219,16 @@ for (const rel of agentSkillFiles) {
       "install-global.mjs did not upgrade and mark a legacy unreal-cloud-starter skill"
     );
     for (const t of [".claude", ".agents", ".codex", ".gemini", ".cursor"]) {
-      check(
-        existsSync(join(tmpHome, t, "skills", "unreal-cloud-workflow", "SKILL.md")),
-        `install-global.mjs did not install skills into ${t}/skills`
-      );
-      check(
-        existsSync(join(tmpHome, t, "skills", "unreal-cloud-workflow", ".unreal-cloud-managed")),
-        `install-global.mjs did not write .unreal-cloud-managed marker in ${t}/skills`
-      );
+      for (const reqSkill of ["unreal-cloud-workflow", "blender-modeling"]) {
+        check(
+          existsSync(join(tmpHome, t, "skills", reqSkill, "SKILL.md")),
+          `install-global.mjs did not install ${reqSkill} skill into ${t}/skills`
+        );
+        check(
+          existsSync(join(tmpHome, t, "skills", reqSkill, ".unreal-cloud-managed")),
+          `install-global.mjs did not write .unreal-cloud-managed marker for ${reqSkill} in ${t}/skills`
+        );
+      }
     }
 
     // Verify SessionStart hooks were registered non-destructively in Claude, Gemini, and Cursor configs
@@ -487,7 +489,10 @@ for (const rel of agentSkillFiles) {
   }
 }
 
-// 4. Verify trademark & non-affiliation notices in README.md and README.ja.md
+// 4. Verify trademark & non-affiliation notices and bundled skill listing in README.md and README.ja.md
+const bundledSkillNames = readdirSync(join(ROOT, ".agents/skills"))
+  .filter((entry) => statSync(join(ROOT, ".agents/skills", entry)).isDirectory())
+  .sort();
 for (const readme of ["README.md", "README.ja.md"]) {
   const txt = readFileSync(join(ROOT, readme), "utf8");
   for (const req of ["Epic Games, Inc.", "Godot Foundation", "Unity Technologies", "Blender Foundation", "NEIGHBOR"]) {
@@ -497,6 +502,9 @@ for (const readme of ["README.md", "README.ja.md"]) {
     txt.includes("not affiliated with or endorsed by") || txt.includes("公式・提携サービスではありません"),
     `${readme}: missing non-affiliation statement`
   );
+  for (const skillName of bundledSkillNames) {
+    check(txt.includes(`\`${skillName}\``), `${readme}: missing bundled skill "${skillName}"`);
+  }
 }
 
 // 5. Scan all tracked text files for accidental secrets, removed template refs, and hardcoded pricing
