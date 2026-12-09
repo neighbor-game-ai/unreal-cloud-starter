@@ -9,6 +9,6 @@ All verified Blender 5.2.4 modeling rules, `parts.json` numbers-first modular wo
 
 - **Blender 5.2.4 modeling, preview/audit & PBR baking guide:** call `guide(topic: "blender")` or read `unreal-cloud://guides/blender` ([web / raw](https://mcp.unrealcloud.ai/guides/blender))
 - **Blender 5.2.4 Slotted Actions animation -> FBX & rigging guide:** call `guide(topic: "animation")` or read `unreal-cloud://guides/animation` ([web / raw](https://mcp.unrealcloud.ai/guides/animation))
-- **Cloud asset sourcing, `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate` & `import_jobs`:** call `guide(topic: "assets")` or read `unreal-cloud://guides/assets` ([web / raw](https://mcp.unrealcloud.ai/guides/assets))
+- **Cloud asset sourcing, `sculta`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate` & `import_jobs`:** call `guide(topic: "assets")` or read `unreal-cloud://guides/assets` ([web / raw](https://mcp.unrealcloud.ai/guides/assets))
 
 You can also search across all topics with `guide(query: "<keyword>")` (English or Japanese).

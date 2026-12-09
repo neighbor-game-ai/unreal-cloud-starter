@@ -54,13 +54,13 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 
 ---
 
-## 4. Generate a 3D Mesh with `forma` and Import to UE
+## 4. Generate a 3D Mesh with `sculta` and Import to UE
 
 **English:**
-> In my running room, use `forma` to generate `<describe the object>` with `preview: true` so we can inspect the 4-view render first. Once it looks good, export it to `SourceAssets/<name>.glb`, import it into `/Game/Models`, place it in my map (e.g., `/Game/Maps/Main`), and save the asset and level.
+> Using `sculta` (works offline without starting a VM, or inside my running room), generate `<describe the object>` with `preview: true` so we can inspect the 4-view render first. Once it looks good, export it to `SourceAssets/<name>.glb`, import it into `/Game/Models`, place it in my map (e.g., `/Game/Maps/Main`), and save the asset and level.
 
 **日本語:**
-> 起動中の部屋で、`forma` を使って `<作りたい形状>` を作り、`preview: true` で 4 面プレビューを見せて。問題なければ `SourceAssets/<name>.glb` に書き出して `/Game/Models` にインポートし、レベル（例: `/Game/Maps/Main`）に配置して保存して。
+> `sculta` を使って（VM なしのオフラインでも起動中の部屋でも可）、`<作りたい形状>` を作り、`preview: true` で 4 面プレビューを見せて。問題なければ `SourceAssets/<name>.glb` に書き出して `/Game/Models` にインポートし、レベル（例: `/Game/Maps/Main`）に配置して保存して。
 
 ---
 

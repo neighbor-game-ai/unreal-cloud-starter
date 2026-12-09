@@ -3,6 +3,12 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-09.8] — Forma Renamed to Sculta (`sculta` 0.4.6) (`v2026-12-09.8`)
+
+### Added & Changed
+- Synced `AGENTS.md`, skills (`.agents` & `.claude`), docs, and prompts with canonical Unreal Cloud MCP updates (`v2026-12-09.8`):
+  - **Forma → Sculta (`sculta` 0.4.6):** Following upstream's rename (`wrong-nebula/forma` → `wrong-nebula/sculta`), upgraded the bundled static Linux engine to **Sculta 0.4.6** (`Sculta-Pipe`, new `action: "inspect"` for `.glb`/`.obj`/`.stl` geometry & wall-thickness analysis, plus `--pivot`, `--smooth`, and `--profile` options) and renamed the primary MCP tool from `forma` to **`sculta`** (while keeping `forma` as a deprecated backward-compatible alias and `/usr/local/bin/forma` symlink inside rooms and the offline CPU worker).
+
 ## [2026-12-09.7] — Evaluated Blender Modeling Skill Refinements, Starter Doc Parity & Chunked `asset_prep` Previews (`v2026-12-09.7`)
 
 ### Added & Changed

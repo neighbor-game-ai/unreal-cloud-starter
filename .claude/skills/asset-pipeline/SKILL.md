@@ -1,11 +1,11 @@
 ---
 name: asset-pipeline
-description: Search and visually vet free CC0 web assets (web_assets: KayKit, Polygonal Mind, Open Source Avatars, OpenGameArt, Poly Haven, ambientCG v3, Openverse, or direct HTTPS URLs) and Fab/Megascans (fab with preview: true and offline staging), track background import_jobs, generate procedural 3D props (forma), rig/animate (bonedry), optimize/preview (hullyeah, jolteon, gltf_validate), and convert/merge meshes in headless Blender 5.2.4 (asset_prep). Use when sourcing 3D models, 2D textures/sprites, PBR materials, HDRIs, or audio, creating or rigging meshes, pre-processing large packs, or converting GLB/FBX/OBJ.
+description: Search and visually vet free CC0 web assets (web_assets: KayKit, Polygonal Mind, Open Source Avatars, OpenGameArt, Poly Haven, ambientCG v3, Openverse, or direct HTTPS URLs) and Fab/Megascans (fab with preview: true and offline staging), track background import_jobs, generate procedural 3D props (sculta), rig/animate (bonedry), optimize/preview (hullyeah, jolteon, gltf_validate), and convert/merge meshes in headless Blender 5.2.4 (asset_prep). Use when sourcing 3D models, 2D textures/sprites, PBR materials, HDRIs, or audio, creating or rigging meshes, pre-processing large packs, or converting GLB/FBX/OBJ.
 ---
 
 # Cloud Asset Pipeline
 
-All asset sourcing, `SourceAssets/` rules, `web_assets`, `fab`, `import_jobs`, `forma`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, and Blender `asset_prep` recipes are maintained in one place on the Unreal Cloud MCP server so they never drift or go stale. Before acting, load the canonical guide (free, instant, offline — no VM required):
+All asset sourcing, `SourceAssets/` rules, `web_assets`, `fab`, `import_jobs`, `sculta`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, and Blender `asset_prep` recipes are maintained in one place on the Unreal Cloud MCP server so they never drift or go stale. Before acting, load the canonical guide (free, instant, offline — no VM required):
 
 - **Asset pipeline guide:** call `guide(topic: "assets")` or read `unreal-cloud://guides/assets` ([web / raw](https://mcp.unrealcloud.ai/guides/assets))
 - **Blender 5.2.4 headless 3D modeling, visual preview/audit & Cycles PBR baking (`asset_prep`):** call `guide(topic: "blender")` or read `unreal-cloud://guides/blender` ([web / raw](https://mcp.unrealcloud.ai/guides/blender))
