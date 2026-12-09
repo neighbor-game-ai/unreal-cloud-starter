@@ -3,6 +3,14 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-09.18] — Hardened Roblox Studio Encrypted Login Persistence & Agent-Password Guardrails (`v2026-12-09.18`)
+
+### Added & Changed
+- **Canonical `roblox` guide (`v2026-12-09.18`) & synced `roblox-studio` skill (`.agents` & `.claude`, byte-for-byte matched to MCP `/starter/manifest.json`):**
+  - Clarified why user-side AI agents must never store or type Roblox passwords into cloud VMs (fresh cloud datacenter IPs trigger Arkose FunCaptcha and 2-Step Verification that agents cannot bypass, and passing passwords through MCP/chat leaks credentials into AI transcripts).
+  - Documented hardened Console opt-in encrypted login persistence (auto-save right after sign-in + refresh on stop, same-region VM affinity, stable Windows `MachineGuid` & `ComputerName` across seats) and the **Login via Browser** → **Quick Sign-in** / **Email One-Time Code** sign-in flow.
+- Synced `AGENTS.md` (`2026-12-09.18`) and verified clean scan with `scripts/verify.mjs`.
+
 ## [2026-12-09.17] — Roblox Studio Auth Policy, Quick Sign-in & Built-In Studio MCP `open_cloud_invoke` (`v2026-12-09.17`)
 
 ### Added & Changed
