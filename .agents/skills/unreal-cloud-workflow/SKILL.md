@@ -13,6 +13,6 @@ All Unreal Cloud guides are maintained in one place on the Unreal Cloud MCP serv
 - **Web export & public playable URLs (`web_publish`):** call `guide(topic: "web-publish")` or read `unreal-cloud://guides/web-publish` ([web / raw](https://mcp.unrealcloud.ai/guides/web-publish))
 - **Headless / SSH OAuth (Device Code & `refresh_token`):** call `guide(topic: "headless-auth")` or read `unreal-cloud://guides/headless-auth` ([web / raw](https://mcp.unrealcloud.ai/guides/headless-auth))
 - **Choosing an engine:** call `guide(topic: "engines")` or read `unreal-cloud://guides/engines` ([web / raw](https://mcp.unrealcloud.ai/guides/engines))
-- **Sending feedback & bug reports (`send_feedback`):** call `guide(topic: "feedback")` or read `unreal-cloud://guides/feedback` ([web / raw](https://mcp.unrealcloud.ai/guides/feedback))
+- **Sending detailed usage feedback & bug reports (`send_feedback`):** call `guide(topic: "feedback")` or read `unreal-cloud://guides/feedback` ([web / raw](https://mcp.unrealcloud.ai/guides/feedback))
 
 You can also search across all topics with `guide(query: "<keyword>")` (English or Japanese).

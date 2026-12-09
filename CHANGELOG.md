@@ -3,6 +3,13 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-09.5] — Detailed Usage Context & Auto-Captured Session Snapshot for `send_feedback` (`v2026-12-09.5`)
+
+### Added & Changed
+- Synced `AGENTS.md` and `unreal-cloud-workflow/SKILL.md` (`.agents` & `.claude`) with canonical Unreal Cloud MCP updates (`v2026-12-09.5`):
+  - **Richer usage-focused `send_feedback` schema & `share-feedback` MCP prompt:** Added optional structured fields (`user_goal`, `usage_workflow`, `friction_points`, `outcome`, `outcome_notes`, `session_duration_min`, `used_starter`, `include_usage_trace`), expanded `details` capacity, and updated `guide(topic: "feedback")` so AI agents can share concrete end-to-end accounts of how Unreal Cloud was used (with zero fixed game molds and consent-first rules).
+  - **Automatic code-free / PII-free session usage snapshot:** Unless opted out (`include_usage_trace: false`), `send_feedback` automatically attaches a lightweight server summary of the session's MCP tool calls, guides/prompts read, timings, offline/online split, and safe error codes—never raw code, prompts, project display names, paths, or PII.
+
 ## [2026-12-09.4] — Blender 5.2.4 Headless Modeling Skill, Inline Cycles Previews & Quantitative Audit (`v2026-12-09.4`)
 
 ### Added & Changed

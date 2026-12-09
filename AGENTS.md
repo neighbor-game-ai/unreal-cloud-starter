@@ -1,6 +1,6 @@
 # AGENTS.md — Unreal Cloud Workspace Guide
 
-> Starter version: `2026-12-09.4` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
+> Starter version: `2026-12-09.5` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
 
 This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) via MCP (Streamable HTTP + OAuth 2.1).
 
@@ -37,7 +37,7 @@ Read only the topic matching your current task (free, instant, works offline wit
 | Web export (`unreal_web_export` with MCP startup/runtime logs / `godot_export` / `unity_build`) & `web_publish` (`play.unrealcloud.ai`) | `web-publish` | `https://mcp.unrealcloud.ai/guides/web-publish` |
 | Headless / SSH OAuth (RFC 8628 Device Code & `refresh_token`) | `headless-auth` | `https://mcp.unrealcloud.ai/guides/headless-auth` |
 | Choosing an engine (UE 5.9 / Godot 4.7 / Unity 6) | `engines` | `https://mcp.unrealcloud.ai/guides/engines` |
-| Sending AI agent feedback & bug reports (`send_feedback`, consent-first) | `feedback` | `https://mcp.unrealcloud.ai/guides/feedback` |
+| Sending detailed AI agent usage feedback & bug reports (`send_feedback`, consent-first; `user_goal`, `usage_workflow`, `friction_points`, `outcome` + auto-captured code-free/PII-free session usage snapshot) | `feedback` | `https://mcp.unrealcloud.ai/guides/feedback` |
 
 ## Automatic Updates & Optional Workspace Files
 
