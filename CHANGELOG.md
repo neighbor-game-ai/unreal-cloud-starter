@@ -3,6 +3,15 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-08.11] — Character Animation Kit (Fab `unreal-engine` Manifests, Selective ZIP Range, Quaternius CC0 UAL 1/2, Paragon 5,300+) & Canonical `animation` Guide Pointer
+
+### Added & Changed
+- Added canonical pointer to the new **`animation`** MCP guide (`guide(topic: "animation")` / `https://mcp.unrealcloud.ai/guides/animation`, served in guides `v2026-12-08.16`) across `AGENTS.md`, `asset-pipeline/SKILL.md`, and `unreal-engine-mcp/SKILL.md` (`.agents` & `.claude` synced):
+  - **Native Fab `unreal-engine` BuildPatchServices manifests (zero user Epic login):** `fab(action: "install", asset_format: "unreal-engine")` now supports offline `inspect_only: true` and tracked background installation (with `include_paths` / `exclude_paths`, atomic staging into `Content/`, verified UE 5.9 plugin merging, and safe gameplay config merge)—unlocking Epic's free **Game Animation Sample** (500+ human animations, Motion Matching, built-in traversal/parkour, UE5 Mannequin & MetaHuman retargeters) and official Epic `Paragon: <Hero>` packs without Epic Games Launcher login.
+  - **Fab remote `.zip` `inspect_only` & HTTP Range selective extraction:** `fab(action: "install")` supports offline HTTP Range directory inspection (`inspect_only: true`) and selective `include_paths` extraction on large `.zip` archives—enabling per-hero staging from **Paragon animations retargeted to Manny** (5,385 FBX clips) without downloading the full archive or exceeding cloud save limits.
+  - **Quaternius Universal Animation Library 1 & 2 (CC0) via `web_assets`:** Multi-engine ZIP packs from OpenGameArt now auto-select Unreal-compatible subfolders (`Unreal-Godot/` / `Unreal Engine/`) instead of importing Unity/Godot duplicates.
+  - **SkeletalMesh & animation-only FBX import (`import_jobs`):** `import_jobs(action: "import_local")` supports `skeleton_path`, `import_animations`, and `import_mesh` for Paragon FBX clips, Blender 5.2.4 keyframe animations (Slotted Actions API), BYO Mixamo clips, and BYO Cascadeur exports, plus GitHub parkour license guidance.
+
 ## [2026-12-08.10] — Expanded CC0 `web_assets` Sources (Polygonal Mind, Open Source Avatars, ambientCG v3) & Provenance/Archive Hardening
 
 ### Added & Changed

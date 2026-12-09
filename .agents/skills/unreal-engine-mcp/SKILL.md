@@ -11,6 +11,7 @@ All Unreal Engine 5.9 pitfalls, scripting rules, and parallel worker recipes are
 - **Fast toolsets, `scene_shot` in-camera lookdev & bookmarks, Blueprints, Editor Python, C++ (`-Werror`):** call `guide(topic: "ue-scripting")` or read `unreal-cloud://guides/ue-scripting` ([web / raw](https://mcp.unrealcloud.ai/guides/ue-scripting))
 - **1-VM parallel headless workers (`editor_workers`), OFPA merge & GUI toggle:** call `guide(topic: "ue-parallel")` or read `unreal-cloud://guides/ue-parallel` ([web / raw](https://mcp.unrealcloud.ai/guides/ue-parallel))
 - **MetaHuman Creator, Fab `.mhpkg` packages & procedural workflows (PCG / Houdini):** call `guide(topic: "metahuman")` or read `unreal-cloud://guides/metahuman` ([web / raw](https://mcp.unrealcloud.ai/guides/metahuman))
+- **Character animation: Game Animation Sample (Motion Matching), Quaternius UAL 1/2 (CC0), Paragon 5,300+ (Fab), GitHub parkour licenses, Mixamo BYO, Blender 5.2.4 keyframe->FBX & Cascadeur:** call `guide(topic: "animation")` or read `unreal-cloud://guides/animation` ([web / raw](https://mcp.unrealcloud.ai/guides/animation))
 - **WebAssembly/WebGPU export & `web_publish`:** call `guide(topic: "web-publish")` or read `unreal-cloud://guides/web-publish` ([web / raw](https://mcp.unrealcloud.ai/guides/web-publish))
 
 You can also search across all topics with `guide(query: "<keyword>")` (English or Japanese).
