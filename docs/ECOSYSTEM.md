@@ -78,11 +78,15 @@ codex mcp add itemsmith --url https://game-assets.realisticragdollengine.com/mcp
 
 ---
 
-## 4. Game Design & Game-Feel Skills (Opt-In)
+## 4. Game Design & Game-Feel Skills (Built-In First-Party vs. Opt-In External)
+
+> **Built-In First-Party `game-feel` Skill (No External Install Needed):** Unreal Cloud already includes its own original MIT-licensed **`game-feel`** skill (`.agents/skills/game-feel/SKILL.md` / `.claude/skills/game-feel/SKILL.md`) and canonical **`guide(topic: "game-feel")`** (`https://mcp.unrealcloud.ai/guides/game-feel`) covering mold-free input responsiveness, easing/springs, hitstop/impact contrast, camera choreography, world-grounded VFX, reactive UI, synchronized CC0 audio, comfort/reduced-motion controls, and Before/After verification (`scene_shot`, `room_record`, `playtest_start`) across UE 5.9, Godot 4.7, Unity 6, and Roblox Studio. For general game-feel / polish / 手応え requests, use the built-in `game-feel` skill directly.
+
+If you additionally want an unofficial Japanese game-design summary of Masahiro Sakurai's YouTube series:
 
 | Repository | License | What It Does | Notes for Unreal Cloud Users |
 |---|---|---|---|
-| [kociden/sakurai-skill](https://github.com/kociden/sakurai-skill) | None specified (All Rights Reserved) | Unofficial fan-made **Japanese** Agent Skill (`SKILL.md` + 14 reference files) summarizing game design and game-feel principles (hitstop, controls, rewards, difficulty, UI, sound, planning) from 257 episodes of YouTube *"桜井政博のゲーム作るには"* | **Not bundled** in this starter because upstream specifies no open-source license (and to keep default skills minimal for advanced users). Install directly from upstream into your user-level skills directory if you want Japanese game-feel or design review. |
+| [kociden/sakurai-skill](https://github.com/kociden/sakurai-skill) | None specified (All Rights Reserved) | Unofficial fan-made **Japanese** Agent Skill (`SKILL.md` + 14 reference files) summarizing game design and game-feel principles (hitstop, controls, rewards, difficulty, UI, sound, planning) from 257 episodes of YouTube *"桜井政博のゲーム作るには"* | **Not bundled** in this starter because upstream specifies no open-source license (and Unreal Cloud already includes its own original built-in `game-feel` skill). Install directly from upstream into your user-level skills directory only if you specifically want this Japanese YouTube series summary. |
 
 Opt-in install directly from upstream (keeps your project repo clean and avoids redistributing upstream files):
 
@@ -90,7 +94,7 @@ Opt-in install directly from upstream (keeps your project repo clean and avoids 
 node scripts/install-skill.mjs sakurai
 ```
 
-Or ask your AI agent directly (e.g., 「このゲームの手応えを良くして」「桜井さんならどうする？」)—it will check `docs/skills-catalog.json`, ask your permission before installing `sakurai` into your user-level skills folder, read the installed `SKILL.md` right away, and apply the improvements to your Unreal Cloud room via MCP.
+Or ask your AI agent specifically (e.g., 「桜井さんならどうする？」「桜井政博のゲーム作るには観点で企画レビューして」)—it will check `docs/skills-catalog.json`, ask your permission before installing `sakurai` into your user-level skills folder, read the installed `SKILL.md` right away, and apply the advice to your Unreal Cloud room via MCP. (For general game-feel / 手応え / ポリッシュ requests, your AI uses the built-in `game-feel` skill and `guide(topic: "game-feel")` without needing any external install.)
 
 > **License & Disclaimer:** `kociden/sakurai-skill` is an unofficial fan-made project not affiliated with Masahiro Sakurai or Sora Ltd. Because the upstream repository does not specify an open-source license, do **not** commit or redistribute its files into your own repositories.
 

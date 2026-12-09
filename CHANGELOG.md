@@ -3,6 +3,17 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-09.14] — First-Party `game-feel` Skill, Canonical `game-feel` Guide & Before/After Polish Workflow (`v2026-12-09.14`)
+
+### Added & Changed
+- **New first-party `game-feel` thin skill (`.agents/skills/game-feel/SKILL.md` & `.claude/skills/game-feel/SKILL.md`, synced byte-for-byte with MCP `/starter/manifest.json`):**
+  - Routes AI agents directly to Unreal Cloud's new original canonical **`guide(topic: "game-feel")`** (`unreal-cloud://guides/game-feel`, `https://mcp.unrealcloud.ai/guides/game-feel`) and MCP prompt **`game-feel`** without imposing fixed game molds.
+  - Covers selective feedback layers (input responsiveness & forgiveness, frame-rate-independent weight/easing/springs, hitstop/impact contrast, trauma-damped camera choreography, world-grounded VFX, reactive UI, synchronized CC0 audio, and restraint/comfort toggles), engine-specific primitives across **Unreal Engine 5.9, Godot 4.7, Unity 6, and Roblox Studio**, and a concrete **Before/After verification loop** (`scene_shot`, `room_record`, `playtest_start`).
+- **Starter docs, prompts, ecosystem notes & verifier parity:**
+  - Synced `AGENTS.md`, `README.md`, `README.ja.md`, `START_HERE.md`, and `docs/PROMPTS.md` (`3c` EN/JA Before/After game-feel prompt).
+  - Updated `docs/ECOSYSTEM.md` and `docs/skills-catalog.json` to make clear that general game-feel / 手応え / ポリッシュ requests are handled natively by Unreal Cloud's built-in MIT-licensed `game-feel` skill (keeping `sakurai` strictly as an optional external reference when explicitly requested).
+  - Updated `scripts/verify.mjs` to assert `game-feel` is installed and managed by `scripts/install-global.mjs`.
+
 ## [2026-12-09.13] — UE 5.9 Video & Cinematic Rendering Tool (`ue_render`) & Canonical `ue-render` Guide (`v2026-12-09.13`)
 
 ### Added & Changed

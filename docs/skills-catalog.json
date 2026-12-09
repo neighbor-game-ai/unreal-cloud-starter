@@ -12,11 +12,10 @@
       "redistributable": false,
       "summary": "Unofficial fan-made Japanese skill summarizing 257 episodes of Masahiro Sakurai's game dev series (hitstop, controls, game feel, difficulty, rewards, UI, sound, planning).",
       "triggers": [
-        "game feel / 手応え / ヒットストップ / 演出",
-        "game design review / 企画レビュー / 難易度調整",
-        "桜井さん / 桜井政博のゲーム作るには"
+        "桜井さん / 桜井政博のゲーム作るには",
+        "game design review / 企画レビュー / 難易度調整 (optional JA reference)"
       ],
-      "notes": "Unofficial fan-made project not affiliated with Masahiro Sakurai or Sora Ltd."
+      "notes": "Unofficial fan-made project not affiliated with Masahiro Sakurai or Sora Ltd. For general game feel / 手応え / ポリッシュ polish, use Unreal Cloud's built-in first-party game-feel skill and guide(topic: 'game-feel') first (no external install required)."
     },
     {
       "id": "unreal-best-practices",

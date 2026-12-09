@@ -19,7 +19,7 @@ New to AI game dev or Unreal Cloud? Read **[START_HERE.md](./START_HERE.md)** fi
 | `.cursor/mcp.json` | Cursor project MCP config (`https://mcp.unrealcloud.ai/mcp`) |
 | `AGENTS.md` | Shared baseline rules and routing table to canonical Unreal Cloud MCP guides |
 | `CLAUDE.md` / `GEMINI.md` | Agent entry points importing `AGENTS.md` |
-| `.claude/skills/` & `.agents/skills/` | 5 lightweight skill triggers that route straight to Unreal Cloud's live MCP `guide` topics (zero duplicated docs) |
+| `.claude/skills/` & `.agents/skills/` | 6 lightweight skill triggers that route straight to Unreal Cloud's live MCP `guide` topics (zero duplicated docs) |
 | `docs/GAME.md` & `docs/TASKS.md` | Optional freeform project notes and task checklist |
 | `docs/PROMPTS.md` | Copy-paste starter prompts for common tasks |
 | `docs/ECOSYSTEM.md` & `docs/skills-catalog.json` | Curated opt-in catalog of external 3D MCPs and on-demand community skills (`scripts/install-skill.mjs`) |
@@ -117,16 +117,17 @@ If your agent runs on a remote machine or container where browser OAuth redirect
 Each skill is a tiny trigger stub that points your agent directly to the canonical live guides served by Unreal Cloud MCP (`guide(topic)` / `unreal-cloud://guides/*` / `https://mcp.unrealcloud.ai/guides/*`)—nothing is duplicated in this repo:
 
 1. **`unreal-cloud-workflow`** → `first-run`, `workflow`, `playtest`, `web-publish`, `headless-auth`, `engines` (plus any newly added MCP guide topics)
-2. **`unreal-engine-mcp`** → `ue-pitfalls`, `ue-scripting` (including `scene_shot` lookdev), `ue-parallel`, `web-publish`
+2. **`unreal-engine-mcp`** → `ue-pitfalls`, `ue-scripting` (including `scene_shot` lookdev), `ue-render`, `ue-parallel`, `web-publish`
 3. **`asset-pipeline`** → `assets` (`web_assets`, `fab`, `import_jobs`, `sculta`, `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, `asset_prep`), `blender`, `metahuman`, `animation`, `ue-pitfalls`
 4. **`blender-modeling`** → `blender` (headless Blender 5.2.4 modeling via `asset_prep` with inline Cycles `preview: true` / `preview_paths`, quantitative `audit: true`, `parts.json`, Cycles PBR baking & single-mesh export), `animation`, `assets`
-5. **`godot-and-unity`** → `godot-unity`, `roblox`, `web-publish`, `engines`
+5. **`game-feel`** → `game-feel` (mold-free tactile feedback & Before/After polish: input responsiveness, easing/springs, hitstop/impact, camera response, world VFX, reactive UI, audio & comfort controls across UE 5.9, Godot 4.7, Unity 6 & Roblox Studio), `ue-scripting`, `playtest`, `assets`
+6. **`godot-and-unity`** → `godot-unity`, `roblox`, `web-publish`, `engines`
 
 ## Extending with External 3D Asset MCPs & Community Skills
 
 Unreal Cloud already includes UE 5.9 MCP, Unity official MCP, Godot Editor control, Roblox Studio (BYO account + built-in Studio MCP), `web_assets` (live zero-login search & import from KayKit, OpenGameArt, Poly Haven, ambientCG, Openverse, and public HTTPS URLs), `fab` (when connected), Blender 5.2.4, `sculta` (formerly `forma`), `hullyeah`, `bonedry`, `jolteon`, `gltf_validate`, and Git LFS inside every cloud room—so external MCPs are **not** enabled by default.
 
-If you want to combine Unreal Cloud with external AI 3D generators (Tripo, Meshy, Itemsmith, Gobkit, Cozu, 3D Texel, etc.), community Unreal Engine skills (`unreal-best-practices`, `unreal-gas`, `unreal-pcg-python`), or Japanese game-feel / design review via **[kociden/sakurai-skill](https://github.com/kociden/sakurai-skill)**, see **[docs/ECOSYSTEM.md](./docs/ECOSYSTEM.md)** and **[docs/skills-catalog.json](./docs/skills-catalog.json)**. Your AI can install any cataloged skill on demand into your user-level skills folder (`node scripts/install-skill.mjs <id>`) after asking your permission—nothing is bundled or installed silently.
+Unreal Cloud already ships its own original first-party **`game-feel`** skill (`guide(topic: "game-feel")`) out of the box. If you also want to combine Unreal Cloud with external AI 3D generators (Tripo, Meshy, Itemsmith, Gobkit, Cozu, 3D Texel, etc.), community Unreal Engine skills (`unreal-best-practices`, `unreal-gas`, `unreal-pcg-python`), or the optional unofficial Japanese game-design summary **[kociden/sakurai-skill](https://github.com/kociden/sakurai-skill)**, see **[docs/ECOSYSTEM.md](./docs/ECOSYSTEM.md)** and **[docs/skills-catalog.json](./docs/skills-catalog.json)**. Your AI can install any cataloged skill on demand into your user-level skills folder (`node scripts/install-skill.mjs <id>`) after asking your permission—nothing is bundled or installed silently.
 
 ## Starter Prompts
 

@@ -54,6 +54,16 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 
 ---
 
+## 3c. Polish Game Feel & Compare Before/After (`game-feel`)
+
+**English:**
+> Follow `guide(topic: "game-feel")` to improve the tactile feel of `<describe the core action or feel to sharpen>`. First capture a raw "Before" baseline clip using `scene_shot(mode: "pie", record_sec: 2.0, fps: 6, ...)` or `room_record(..., duration_sec: 2.0, fps: 6, format: "filmstrip")`, add only the feedback layers that fit this game's tone behind a clean toggle/comfort config (responsiveness, easing/springs, hitstop/impact contrast, camera response, world-grounded VFX, reactive UI, or CC0 SFX), record an identical "After" clip to compare side-by-side, and then run `playtest_start` so I can feel the difference live.
+
+**日本語:**
+> `guide(topic: "game-feel")` に沿って、`<手応えや操作感を良くしたいコアアクション>` のゲームフィールを磨き込んで。まず `scene_shot(mode: "pie", record_sec: 2.0, fps: 6, ...)` か `room_record(..., duration_sec: 2.0, fps: 6, format: "filmstrip")` で現状の Before を記録してから、このゲームの雰囲気に合う演出レイヤーだけをオン/オフ＆軽減設定つきで加え、同じ入力で After を録って並べて比較し、最後に `playtest_start` で実際に触って確かめられるようにして。
+
+---
+
 ## 4. Generate a 3D Mesh with `sculta` and Import to UE
 
 **English:**

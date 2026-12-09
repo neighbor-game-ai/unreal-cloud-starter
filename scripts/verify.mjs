@@ -219,7 +219,7 @@ for (const rel of agentSkillFiles) {
       "install-global.mjs did not upgrade and mark a legacy unreal-cloud-starter skill"
     );
     for (const t of [".claude", ".agents", ".codex", ".gemini", ".cursor"]) {
-      for (const reqSkill of ["unreal-cloud-workflow", "blender-modeling"]) {
+      for (const reqSkill of ["unreal-cloud-workflow", "blender-modeling", "game-feel"]) {
         check(
           existsSync(join(tmpHome, t, "skills", reqSkill, "SKILL.md")),
           `install-global.mjs did not install ${reqSkill} skill into ${t}/skills`
