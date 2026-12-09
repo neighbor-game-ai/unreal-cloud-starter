@@ -3,6 +3,15 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-09.17] — Roblox Studio Auth Policy, Quick Sign-in & Built-In Studio MCP `open_cloud_invoke` (`v2026-12-09.17`)
+
+### Added & Changed
+- **Canonical `roblox` guide (`v2026-12-09.17`) & synced `roblox-studio` skill (`.agents` & `.claude`, byte-for-byte matched to MCP `/starter/manifest.json`):**
+  - Clarified Roblox Studio's first-party OAuth 2.0 PKCE browser sign-in (`apis.roblox.com/oauth/v1/authorize` → `roblox-studio-auth://`) with **Quick Sign-in** (approve from the Roblox mobile app—no password entry in the remote VM) and **Email One-Time Code**.
+  - Explicitly documented why legacy `auth.roblox.com` cookie/password APIs are deprecated/not used and prohibited requesting user passwords, 2FA codes, `.ROBLOSECURITY` cookies, or personal Open Cloud API keys.
+  - Documented Roblox Studio's built-in Studio MCP **`open_cloud_invoke`** tool (per-game **MCP Permissions** controlled inside Studio—zero API keys or cookies leaving Studio) alongside core Studio MCP tools (`list_roblox_studios`, `script_read`, `multi_edit`, `execute_luau`, `screen_capture`, `start_stop_play`, `save_place`).
+- Synced `AGENTS.md` (`2026-12-09.17`) and verified clean scan with `scripts/verify.mjs`.
+
 ## [2026-12-09.16] — First-Class Godot 4.7 Parity, Dedicated `godot` Guide & Clean 3-Way Engine Skill Split (`v2026-12-09.16`)
 
 ### Added & Changed
