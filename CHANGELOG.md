@@ -3,6 +3,14 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-09.1] — Pre-Staged Opt-In Game Animation Sample (`gasp`) With Zero Download & Deduplicated Cloud Saves
+
+### Added & Changed
+- Updated `AGENTS.md`, `unreal-engine-mcp/SKILL.md`, and `asset-pipeline/SKILL.md` (`.agents` & `.claude` synced) for the new **`gasp`** MCP tool and canonical `animation` / `assets` / `first-run` guides (`v2026-12-09.1`):
+  - **Pre-staged locally on UE 5.9 rooms (+0s VM boot for blank projects):** Epic's Game Animation Sample Lean Core (3,469 files / 3.51 GB: 500+ human animations, Motion Matching / `PoseSearch`, `Chooser`, built-in Blueprint traversal/parkour, `Mover`, Physics Control, UE5 Mannequins & MetaHuman retargeters) is now pre-staged locally in Unreal Cloud's UE 5.9 environment—keeping default blank projects clean and genre-agnostic until opted in.
+  - **1-call offline or online activation (`gasp(action: "enable")`):** Enable offline before `room_start` (free, zero download, zero Editor restart—hydrated locally from NVMe before Editor opens) or online inside a running room (fast local NVMe hydration + optional `restart_editor: true`). Also merges all 21 verified UE 5.9 plugins, 27 `DataDrivenConsoleVariableSettings`, `Traversable`/`Obstacle` collision channels, `PoseSearchSettings`, `DefaultGameplayTags.ini`, `DefaultInput.ini`, and `DefaultNetworkPrediction.ini`.
+  - **Deduplicated cloud saves:** Unmodified stock GASP files are excluded from project cloud saves automatically so they do not consume the 5 GB save cap, while user edits, new assets, and deletions are preserved seamlessly.
+
 ## [2026-12-08.11] — Character Animation Kit (Fab `unreal-engine` Manifests, Selective ZIP Range, Quaternius CC0 UAL 1/2, Paragon 5,300+) & Canonical `animation` Guide Pointer
 
 ### Added & Changed
