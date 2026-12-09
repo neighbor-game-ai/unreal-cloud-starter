@@ -3,6 +3,14 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-09.3] — Reliable Web Export & Play Serving, Live Retargeting/Editor Progress & Resume Checkpoints (`v2026-12-09.3`)
+
+### Added & Changed
+- Synced `AGENTS.md` with canonical Unreal Cloud MCP updates (`v2026-12-09.3`):
+  - **Web export (`unreal_web_export`) & `play.unrealcloud.ai` fixes:** Fixed `runner.py` script escaping & bundled Emscripten SDK (`EMSDK`) path resolution, added immediate startup-failure capture (`runnerLogTail`, `logTail`, `errors`, `exitCode`, `log_lines`) so failed exports always expose diagnostic logs via MCP, and fixed pre-compressed `.wasm.br` serving (`encodeBody: "manual"`).
+  - **Live editor/retargeting observability & resume checkpoints (`editor_status` & `editor_python`):** Live-flushed `editor_python` stdout (`active_python`), post-timeout result recovery (`last_python`), expanded UE task classification (`active_task_kind`: `retargeting`, `animation_compression`, `motion_matching`, `ddc_build`, etc.), `recent_assets` resume list, and automatic non-blocking `runtime` diagnostics on `editor_python` timeouts/refusals, plus safe batched/headless retargeting guidance in `guide(topic: "animation")`.
+  - **First-run discovery hardening:** Surfaced `first_run_guide` and the concise 4-step visual alignment flow upfront in `project_create` and stopped `room_status` hints (with advanced-user bypass and zero fixed molds).
+
 ## [2026-12-09.2] — MCP-Only Agent Discoverability for Models, Animations & Environments (`v2026-12-09.2`)
 
 ### Added & Changed
