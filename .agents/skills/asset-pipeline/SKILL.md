@@ -1,6 +1,6 @@
 ---
 name: asset-pipeline
-description: Search and visually vet free CC0 web assets (web_assets: KayKit, OpenGameArt, Poly Haven, ambientCG, Openverse, or direct HTTPS URLs) and Fab/Megascans (fab with preview: true and offline staging), track background import_jobs, generate procedural 3D props (forma), rig/animate (bonedry), optimize/preview (hullyeah, jolteon, gltf_validate), and convert/merge meshes in headless Blender 5.2.4 (asset_prep). Use when sourcing 3D models, 2D textures/sprites, PBR materials, HDRIs, or audio, creating or rigging meshes, pre-processing large packs, or converting GLB/FBX/OBJ.
+description: Search and visually vet free CC0 web assets (web_assets: KayKit, Polygonal Mind, Open Source Avatars, OpenGameArt, Poly Haven, ambientCG v3, Openverse, or direct HTTPS URLs) and Fab/Megascans (fab with preview: true and offline staging), track background import_jobs, generate procedural 3D props (forma), rig/animate (bonedry), optimize/preview (hullyeah, jolteon, gltf_validate), and convert/merge meshes in headless Blender 5.2.4 (asset_prep). Use when sourcing 3D models, 2D textures/sprites, PBR materials, HDRIs, or audio, creating or rigging meshes, pre-processing large packs, or converting GLB/FBX/OBJ.
 ---
 
 # Cloud Asset Pipeline

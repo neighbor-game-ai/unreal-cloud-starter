@@ -3,6 +3,14 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-08.10] — Expanded CC0 `web_assets` Sources (Polygonal Mind, Open Source Avatars, ambientCG v3) & Provenance/Archive Hardening
+
+### Added & Changed
+- Updated `AGENTS.md` and `asset-pipeline/SKILL.md` (`.agents` & `.claude` synced) to reflect expanded `web_assets` repositories and canonical `assets` guide updates:
+  - **Polygonal Mind (`polygonalmind`):** ~991 CC0 `.glb` 3D props, themed environments, and 60 rigged creatures with live PNG previews.
+  - **Open Source Avatars (`opensourceavatars`):** ~309 CC0 rigged humanoid VRM/GLB avatars (Arweave/GitHub-hosted CC0 collections only; saved as engine-ready `.glb`).
+  - **ambientCG API v3 & Poly Haven metadata:** Added decals, atlases, and 3D models on ambientCG v3, real-world `dimensions_m` / `polycount` + *Powered by Poly Haven* API credit, automatic `SourceAssets/WebAssets/CREDITS.md` & `ASSET_MANIFEST.json`, and archive symlink/script hardening.
+
 ## [2026-12-08.9] — AI Agent Feedback Tool (`send_feedback`) & Canonical `feedback` Guide Pointer
 
 ### Added & Changed
