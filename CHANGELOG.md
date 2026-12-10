@@ -3,6 +3,14 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-09.19] — Seamless Non-Interactive / T3 Code / Claude Code MCP Auth (`connect.mjs`, User Scope & Entry Prompt) (`v2026-12-09.19`)
+
+### Added & Changed
+- **Non-interactive / T3 Code / headless OAuth (`v2026-12-09.19`):**
+  - Updated the 1-line entry prompt across `START_HERE.md`, `README.md`, `README.ja.md`, and `docs/PROMPTS.md` to match the Unreal Cloud Console: if unauthenticated in a non-interactive session, agents follow `https://mcp.unrealcloud.ai/guides/headless-auth` to show a 1-click Device Code approval link directly in chat instead of asking users to open a separate terminal and run `/mcp`.
+  - Updated Claude Code CLI setup examples to use user scope (`claude mcp add -s user --transport http unreal-cloud https://mcp.unrealcloud.ai/mcp`) so `unreal-cloud` stays registered across fresh folders and scratch workspaces.
+  - Synced `AGENTS.md` (`2026-12-09.19`) and `unreal-cloud-workflow` skill (`.agents` & `.claude`, byte-for-byte matched to MCP `/starter/manifest.json`) to reference the official zero-dependency `connect.mjs` helper (`https://mcp.unrealcloud.ai/starter/connect.mjs`) and its auto-refreshing user-scope stdio MCP bridge.
+
 ## [2026-12-09.18] — Hardened Roblox Studio Encrypted Login Persistence & Agent-Password Guardrails (`v2026-12-09.18`)
 
 ### Added & Changed

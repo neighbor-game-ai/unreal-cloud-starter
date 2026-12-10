@@ -48,7 +48,7 @@ Clone this repository (or click **Use this template** on GitHub) and **open the 
 Paste this single line into your agent (detailed guidance lives on the MCP server in `guide(topic: "first-run")`):
 
 ```text
-Connect to Unreal Cloud (https://mcp.unrealcloud.ai/mcp) and follow the first-run guide to build a game.
+Connect to Unreal Cloud (https://mcp.unrealcloud.ai/mcp) and follow the first-run guide to build a game (if not authenticated yet, do not ask for manual terminal setup—use https://mcp.unrealcloud.ai/guides/headless-auth to show an approval link in chat and connect).
 ```
 
 ### Claude Code
@@ -63,11 +63,13 @@ claude
 2. Complete the one-time browser OAuth approval (tokens refresh automatically for 30 days).
 3. Ask Claude to check your projects (`projects_list` and `room_status`—no GPU billing).
 
-Alternatively, register the MCP server globally without cloning:
+Alternatively, register the MCP server globally in **user scope** without cloning (works across all folders):
 
 ```bash
-claude mcp add --transport http unreal-cloud https://mcp.unrealcloud.ai/mcp
+claude mcp add -s user --transport http unreal-cloud https://mcp.unrealcloud.ai/mcp
 ```
+
+*(Using a non-interactive Claude Code session such as T3 Code, IDE chat, or SSH where `/mcp` cannot run? Follow [mcp.unrealcloud.ai/guides/headless-auth](https://mcp.unrealcloud.ai/guides/headless-auth) so your agent issues a 1-click Device Code approval link in chat via `connect.mjs` and wires user-scope MCP automatically.)*
 
 ### Codex CLI
 

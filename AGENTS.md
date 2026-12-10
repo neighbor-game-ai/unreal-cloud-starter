@@ -1,6 +1,6 @@
 # AGENTS.md — Unreal Cloud Workspace Guide
 
-> Starter version: `2026-12-09.18` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
+> Starter version: `2026-12-09.19` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
 
 This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) via MCP (Streamable HTTP + OAuth 2.1).
 
@@ -39,7 +39,7 @@ Read only the topic matching your current task (free, instant, works offline wit
 | Unity 6 BYOL (`unity_consent`, `unity_retry`, `unity_mcp`, `unity_build`) & legacy Godot quick pointer → `godot` | `godot-unity` | `https://mcp.unrealcloud.ai/guides/godot-unity` |
 | Roblox Studio (BYO Roblox account via Studio first-party OAuth / Quick Sign-in, why AI agents never store/type Roblox passwords & no legacy `auth.roblox.com` cookie auth, optional Console opt-in encrypted login persistence with auto-save + same-region affinity — default cleared on stop, 30-day TTL, 1-click forget, strictly outside project saves/Git/MCP; built-in Studio MCP `roblox_studio` incl. `open_cloud_invoke`, persistent `Documents/Roblox Projects/`, offline `.rbxlx`/`.luau` edits, Linux Wine/DXVK compatibility disclosure) | `roblox` | `https://mcp.unrealcloud.ai/guides/roblox` |
 | Web export (`unreal_web_export` with `texture_formats: "bc" \| "astc" \| "both"`, `orientation`, `cook_dirs`, MCP startup/runtime logs / `godot_export` with `gl_compatibility`, `enable_mobile_vram`, `save_first`, COOP/COEP / `unity_build`) & `web_publish` (`action: "check"` + automatic UE & Godot mobile/cook checks on `play.unrealcloud.ai`) | `web-publish` | `https://mcp.unrealcloud.ai/guides/web-publish` |
-| Headless / SSH OAuth (RFC 8628 Device Code & `refresh_token`) | `headless-auth` | `https://mcp.unrealcloud.ai/guides/headless-auth` |
+| Non-interactive / T3 Code / Headless / SSH OAuth (`connect.mjs` Device Code, auto-refreshing user-scope MCP bridge & `refresh_token`) | `headless-auth` | `https://mcp.unrealcloud.ai/guides/headless-auth` |
 | Choosing an engine & cloud VM hardware specs (UE 5.9 / Godot 4.7 / Unity 6 / Roblox Studio: GPU/VRAM, vCPU, RAM, multi-seat A16 specs incl. up to 4 isolated Roblox seats / 14 GiB per-seat RAM cap, concurrency & 3h session limits) | `engines` | `https://mcp.unrealcloud.ai/guides/engines` |
 | Sending detailed AI agent usage feedback & bug reports (`send_feedback`, consent-first; `user_goal`, `usage_workflow`, `friction_points`, `outcome` + auto-captured code-free/PII-free session usage snapshot) | `feedback` | `https://mcp.unrealcloud.ai/guides/feedback` |
 

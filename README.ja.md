@@ -48,7 +48,7 @@
 お使いの AI エージェントにこの 1 行を貼り付けるだけで始められます（進め方は接続後に MCP の `guide(topic: "first-run")` から自動で案内されます）：
 
 ```text
-Unreal Cloud（https://mcp.unrealcloud.ai/mcp）に接続して、初回ガイドに沿ってゲームを作って。
+Unreal Cloud（https://mcp.unrealcloud.ai/mcp）に接続して、初回ガイドに沿ってゲームを作って（未認証なら手動操作を求めず https://mcp.unrealcloud.ai/guides/headless-auth でチャット上に認証リンクを出して接続）。
 ```
 
 ### Claude Code
@@ -63,11 +63,13 @@ claude
 2. ブラウザが開いたら一度だけ OAuth 承認を行います（以降 30 日間は自動更新されます）。
 3. 「プロジェクト一覧と VM の状態を確認して」と伝えると、課金されない `projects_list` / `room_status` で接続確認ができます。
 
-リポジトリをクローンせず CLI だけで追加する場合：
+リポジトリをクローンせず CLI だけで **user スコープ**（どのフォルダでも有効）に追加する場合：
 
 ```bash
-claude mcp add --transport http unreal-cloud https://mcp.unrealcloud.ai/mcp
+claude mcp add -s user --transport http unreal-cloud https://mcp.unrealcloud.ai/mcp
 ```
+
+*（T3 Code などの非対話セッションや SSH 環境で `/mcp` 認証が開けない場合は、[mcp.unrealcloud.ai/guides/headless-auth](https://mcp.unrealcloud.ai/guides/headless-auth) の `connect.mjs` 手順を使うと、チャット上の 1 クリック承認リンクだけで接続でき、次回以降も user スコープで自動接続されます。）*
 
 ### Codex CLI
 

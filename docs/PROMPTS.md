@@ -7,10 +7,10 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 ## 0. One-Line Entry (New Game via First-Run MCP Guide)
 
 **English:**
-> Connect to Unreal Cloud (https://mcp.unrealcloud.ai/mcp) and follow the first-run guide to build a game.
+> Connect to Unreal Cloud (https://mcp.unrealcloud.ai/mcp) and follow the first-run guide to build a game (if not authenticated yet, do not ask for manual terminal setup—use https://mcp.unrealcloud.ai/guides/headless-auth to show an approval link in chat and connect).
 
 **日本語:**
-> Unreal Cloud（https://mcp.unrealcloud.ai/mcp）に接続して、初回ガイドに沿ってゲームを作って。
+> Unreal Cloud（https://mcp.unrealcloud.ai/mcp）に接続して、初回ガイドに沿ってゲームを作って（未認証なら手動操作を求めず https://mcp.unrealcloud.ai/guides/headless-auth でチャット上に認証リンクを出して接続）。
 
 ---
 

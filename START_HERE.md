@@ -27,7 +27,7 @@ If you only read one file before starting, read this one.
    - **Claude Code:** `claude` → approve the `unreal-cloud` MCP server → sign in once in your browser.
    - **Codex CLI:** `codex mcp login unreal-cloud && codex`
    - **Cursor:** Open the folder → enable `unreal-cloud` in MCP settings → sign in once in your browser.
-   - **Headless / SSH / no local browser?** Use the Device Code OAuth flow in the [Headless OAuth guide](https://mcp.unrealcloud.ai/guides/headless-auth) (or `curl -s https://mcp.unrealcloud.ai/guides/headless-auth`).
+   - **Non-interactive / T3 Code / SSH / no local browser?** Use the zero-dependency `connect.mjs` Device Code OAuth helper and auto-refreshing user-scope MCP bridge in the [Non-Interactive / Headless OAuth guide](https://mcp.unrealcloud.ai/guides/headless-auth) (or `curl -s https://mcp.unrealcloud.ai/guides/headless-auth.md`).
 
 ---
 
@@ -36,12 +36,12 @@ If you only read one file before starting, read this one.
 Copy and paste this single line into your AI agent (your AI reads the live [First-Run Guide](https://mcp.unrealcloud.ai/guides/first-run) from MCP after connecting):
 
 ```text
-Connect to Unreal Cloud (https://mcp.unrealcloud.ai/mcp) and follow the first-run guide to build a game.
+Connect to Unreal Cloud (https://mcp.unrealcloud.ai/mcp) and follow the first-run guide to build a game (if not authenticated yet, do not ask for manual terminal setup—use https://mcp.unrealcloud.ai/guides/headless-auth to show an approval link in chat and connect).
 ```
 
 **日本語:**
 ```text
-Unreal Cloud（https://mcp.unrealcloud.ai/mcp）に接続して、初回ガイドに沿ってゲームを作って。
+Unreal Cloud（https://mcp.unrealcloud.ai/mcp）に接続して、初回ガイドに沿ってゲームを作って（未認証なら手動操作を求めず https://mcp.unrealcloud.ai/guides/headless-auth でチャット上に認証リンクを出して接続）。
 ```
 
 *(Prefer just checking projects first? Ask your agent to run `projects_list` and `room_status` without starting a VM. Already know the exact technical task? Skip the first-run flow and tell your agent directly.)*
