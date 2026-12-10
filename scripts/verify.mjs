@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 import { execFile, execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
-import { join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
+import { checkConflicts, copyFilteredDir, SKILL_MARKER } from "./install-skill.mjs";
 import { getEnvPaths, isManagedSkillDir, resolveTargets } from "./sync-global.mjs";
 
 const execFileAsync = promisify(execFile);
@@ -138,6 +140,12 @@ const bundledSkillNames = readdirSync(join(ROOT, ".agents/skills"))
           Array.isArray(s.includePaths) && s.includePaths.length > 0 && s.includePaths.every((p) => typeof p === "string" && p.length > 0 && !p.includes("..") && !p.startsWith("/")),
           `docs/skills-catalog.json: invalid includePaths for "${s.id}"`
         );
+        if (!s.skillPack) {
+          check(
+            s.includePaths.includes("SKILL.md"),
+            `docs/skills-catalog.json: non-pack includePaths for "${s.id}" must include "SKILL.md"`
+          );
+        }
       }
       if (s.skillPack !== undefined) {
         check(typeof s.skillPack === "boolean", `docs/skills-catalog.json: invalid skillPack boolean for "${s.id}"`);
@@ -153,6 +161,18 @@ const bundledSkillNames = readdirSync(join(ROOT, ".agents/skills"))
       check(typeof s.summary === "string" && s.summary.length > 0, `docs/skills-catalog.json: missing summary for "${s.id}"`);
       check(Array.isArray(s.triggers) && s.triggers.length > 0, `docs/skills-catalog.json: missing triggers for "${s.id}"`);
       check(!bundledSkillDirs.has(s.id), `External skill "${s.id}" must not be bundled inside .agents/skills/ or .claude/skills/`);
+    }
+    const byId = new Map((catalog.skills || []).map((s) => [s.id, s]));
+    for (const s of catalog.skills || []) {
+      for (const c of s.conflictsWith || []) {
+        check(c !== s.id, `docs/skills-catalog.json: "${s.id}" conflictsWith itself`);
+        const other = byId.get(c);
+        check(Boolean(other), `docs/skills-catalog.json: "${s.id}" conflictsWith unknown id "${c}"`);
+        check(
+          Array.isArray(other?.conflictsWith) && other.conflictsWith.includes(s.id),
+          `docs/skills-catalog.json: conflictsWith asymmetry between "${s.id}" and "${c}"`
+        );
+      }
     }
     for (const id of ["roblox-dev-skill", "roblox-brain", "roblox-skills"]) {
       check(seenIds.has(id), `docs/skills-catalog.json: missing curated Roblox skill "${id}"`);
@@ -300,6 +320,7 @@ const bundledSkillNames = readdirSync(join(ROOT, ".agents/skills"))
       for (const d of [customClaudeSkill, customCodexSkill, cursorSkill]) {
         mkdirSync(d, { recursive: true });
         writeFileSync(join(d, "SKILL.md"), "# Seeded external skill\n", "utf8");
+        writeFileSync(join(d, SKILL_MARKER), JSON.stringify({ skillId: "sakurai", repo: "kociden/sakurai-skill" }) + "\n", "utf8");
       }
       const extEnv = {
         ...env,
@@ -405,6 +426,195 @@ const bundledSkillNames = readdirSync(join(ROOT, ".agents/skills"))
       check(
         existsSync(join(legacyProtected, "SKILL.md")),
         "install-skill.mjs --remove deleted a legacy managed skill (no marker file)"
+      );
+
+      // Offline local-git-fixture integration test for install-skill.mjs (includePaths, --subset, --skill, symlink rejection, unmanaged protection, conflicts)
+      const reposRoot = join(tmpHome, "git-fixtures");
+      const gitEnv = {
+        ...process.env,
+        GIT_AUTHOR_NAME: "verify",
+        GIT_AUTHOR_EMAIL: "none",
+        GIT_COMMITTER_NAME: "verify",
+        GIT_COMMITTER_EMAIL: "none",
+      };
+      const initFixtureRepo = (relRepo, files, symlinks = []) => {
+        const repoDir = join(reposRoot, `${relRepo}.git`);
+        mkdirSync(repoDir, { recursive: true });
+        for (const [relFile, content] of Object.entries(files)) {
+          const full = join(repoDir, relFile);
+          mkdirSync(dirname(full), { recursive: true });
+          writeFileSync(full, content, "utf8");
+        }
+        for (const [relLink, linkTarget] of symlinks) {
+          const full = join(repoDir, relLink);
+          mkdirSync(dirname(full), { recursive: true });
+          symlinkSync(linkTarget, full);
+        }
+        execFileSync("git", ["init", "-q"], { cwd: repoDir, env: gitEnv, stdio: "pipe" });
+        execFileSync("git", ["add", "."], { cwd: repoDir, env: gitEnv, stdio: "pipe" });
+        execFileSync("git", ["commit", "-q", "-m", "fixture"], { cwd: repoDir, env: gitEnv, stdio: "pipe" });
+      };
+
+      initFixtureRepo("MSayib/roblox-dev-skill", {
+        "SKILL.md": "---\nname: roblox-dev-skill\ndescription: fixture\n---\n# Roblox Dev\n",
+        "references/api.md": "# API Ref\n",
+        "LICENSE": "MIT\n",
+        "UNINCLUDED.md": "should not be copied\n",
+      });
+      initFixtureRepo("TabooHarmony/roblox-brain", {
+        "skills/core/roblox-luau/SKILL.md": "# Luau\n",
+        "skills/gameplay/roblox-combat/SKILL.md": "# Combat\n",
+        "skills/design/roblox-ui/SKILL.md": "# UI\n",
+      });
+      initFixtureRepo("EL4CTEO/roblox-skills", {
+        "skills/roblox-luau/SKILL.md": "# Alt Luau\n",
+      });
+      initFixtureRepo(
+        "kociden/sakurai-skill",
+        { "skills/sakurai/SKILL.md": "# Sakurai\n" },
+        [["skills/sakurai/escape.txt", "../../../outside-secret.txt"]]
+      );
+
+      const offlineGitEnv = {
+        ...extEnv,
+        GIT_CONFIG_COUNT: "1",
+        GIT_CONFIG_KEY_0: `url.${pathToFileURL(reposRoot).href}/.insteadOf`,
+        GIT_CONFIG_VALUE_0: "https://github.com/",
+      };
+
+      // 1) Non-pack --subset / --skill must be rejected
+      for (const badFlag of [["--subset", "core"], ["--skill", "foo"]]) {
+        let rejected = false;
+        try {
+          execFileSync(process.execPath, [join(ROOT, "scripts/install-skill.mjs"), "roblox-dev-skill", "--target", "codex", ...badFlag], {
+            env: offlineGitEnv,
+            stdio: ["ignore", "pipe", "pipe"],
+          });
+        } catch (err) {
+          rejected = String(err.stderr || err.message).includes("only supported for multi-skill packs");
+        }
+        check(rejected, `install-skill.mjs accepted ${badFlag[0]} on non-pack skill`);
+      }
+
+      // 2) Single skill with includePaths installs only allowlisted paths + SKILL_MARKER
+      execFileSync(process.execPath, [join(ROOT, "scripts/install-skill.mjs"), "roblox-dev-skill", "--target", "codex"], {
+        env: offlineGitEnv,
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+      const installedSingle = join(tmpHome, ".codex-ext", "skills", "roblox-dev-skill");
+      check(existsSync(join(installedSingle, "SKILL.md")), "offline install missing SKILL.md for roblox-dev-skill");
+      check(existsSync(join(installedSingle, "references", "api.md")), "offline install missing includePaths references/api.md");
+      check(existsSync(join(installedSingle, "LICENSE")), "offline install missing includePaths LICENSE");
+      check(existsSync(join(installedSingle, SKILL_MARKER)), "offline install missing .unreal-cloud-skill.json marker");
+      check(!existsSync(join(installedSingle, "UNINCLUDED.md")), "offline install copied file outside includePaths");
+
+      // 3) Unmanaged directory without SKILL.md is protected on install & --remove without --force
+      const unmanagedDir = join(tmpHome, ".codex-ext", "skills", "unreal-best-practices");
+      mkdirSync(unmanagedDir, { recursive: true });
+      writeFileSync(join(unmanagedDir, "notes.txt"), "keep me\n", "utf8");
+      let unmanagedInstallBlocked = false;
+      try {
+        execFileSync(process.execPath, [join(ROOT, "scripts/install-skill.mjs"), "unreal-best-practices", "--target", "codex"], {
+          env: offlineGitEnv,
+          stdio: ["ignore", "pipe", "pipe"],
+        });
+      } catch (err) {
+        unmanagedInstallBlocked = String(err.stderr || err.message).includes("--force");
+      }
+      check(unmanagedInstallBlocked && existsSync(join(unmanagedDir, "notes.txt")), "installSingleSkill did not protect unmanaged directory without --force");
+      let unmanagedRemoveBlocked = false;
+      try {
+        execFileSync(process.execPath, [join(ROOT, "scripts/install-skill.mjs"), "--remove", "unreal-best-practices", "--target", "codex"], {
+          env: offlineGitEnv,
+          stdio: ["ignore", "pipe", "pipe"],
+        });
+      } catch {
+        unmanagedRemoveBlocked = true;
+      }
+      check(unmanagedRemoveBlocked && existsSync(join(unmanagedDir, "notes.txt")), "removeSkill deleted unmanaged directory without --force");
+      execFileSync(process.execPath, [join(ROOT, "scripts/install-skill.mjs"), "--remove", "unreal-best-practices", "--target", "codex", "--force"], {
+        env: offlineGitEnv,
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+      check(!existsSync(unmanagedDir), "removeSkill --force did not remove unmanaged directory when requested");
+
+      // 4) Escaping symlink in upstream repo is rejected cleanly without mutating target
+      let symlinkRejected = false;
+      try {
+        execFileSync(process.execPath, [join(ROOT, "scripts/install-skill.mjs"), "sakurai", "--target", "codex"], {
+          env: offlineGitEnv,
+          stdio: ["ignore", "pipe", "pipe"],
+        });
+      } catch (err) {
+        symlinkRejected = String(err.stderr || err.message).includes("symlink");
+      }
+      check(symlinkRejected && !existsSync(join(tmpHome, ".codex-ext", "skills", "sakurai")), "install-skill.mjs failed to reject escaping symlink");
+
+      // Direct unit check: copyFilteredDir rejects includePaths missing SKILL.md
+      const noMdSrc = join(tmpHome, "no-md-src");
+      mkdirSync(noMdSrc, { recursive: true });
+      writeFileSync(join(noMdSrc, "SKILL.md"), "# md\n", "utf8");
+      writeFileSync(join(noMdSrc, "README.md"), "# readme\n", "utf8");
+      let missingSkillMdRejected = false;
+      try {
+        copyFilteredDir(noMdSrc, join(tmpHome, "no-md-dst"), ["README.md"]);
+      } catch (err) {
+        missingSkillMdRejected = err.message.includes("missing SKILL.md");
+      }
+      check(missingSkillMdRejected, "copyFilteredDir did not verify SKILL.md exists after includePaths copy");
+
+      // 5) Multi-skill pack offline install with --subset and --skill + conflict ID accuracy + non-pack conflict check
+      execFileSync(process.execPath, [join(ROOT, "scripts/install-skill.mjs"), "roblox-brain", "--target", "codex", "--subset", "core"], {
+        env: offlineGitEnv,
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+      check(existsSync(join(tmpHome, ".codex-ext", "skills", "roblox-luau", "SKILL.md")), "pack --subset core did not install roblox-luau");
+      check(!existsSync(join(tmpHome, ".codex-ext", "skills", "roblox-combat")), "pack --subset core installed out-of-subset skill");
+      execFileSync(process.execPath, [join(ROOT, "scripts/install-skill.mjs"), "roblox-brain", "--target", "codex", "--skill", "roblox-combat"], {
+        env: offlineGitEnv,
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+      check(existsSync(join(tmpHome, ".codex-ext", "skills", "roblox-combat", "SKILL.md")), "pack --skill did not install roblox-combat");
+      let packConflictMsg = "";
+      try {
+        checkConflicts(
+          { id: "roblox-skills", skillPack: true, conflictsWith: ["nonexistent-first", "roblox-brain"] },
+          [{ id: "nonexistent-first", skillPack: true }, { id: "roblox-brain", skillPack: true }],
+          ["codex"],
+          false,
+          extPaths
+        );
+      } catch (err) {
+        packConflictMsg = err.message;
+      }
+      check(
+        packConflictMsg.includes("--remove roblox-brain") && !packConflictMsg.includes("--remove nonexistent-first"),
+        `checkConflicts did not report actual conflicting pack ID: ${packConflictMsg}`
+      );
+      let singleConflictMsg = "";
+      try {
+        checkConflicts(
+          { id: "test-pack", skillPack: true, conflictsWith: ["roblox-dev-skill"] },
+          [{ id: "roblox-dev-skill", skillPack: false }],
+          ["codex"],
+          false,
+          extPaths
+        );
+      } catch (err) {
+        singleConflictMsg = err.message;
+      }
+      check(
+        singleConflictMsg.includes("--remove roblox-dev-skill"),
+        `checkConflicts did not detect non-pack conflict: ${singleConflictMsg}`
+      );
+      execFileSync(process.execPath, [join(ROOT, "scripts/install-skill.mjs"), "--remove", "roblox-brain", "--target", "codex"], {
+        env: offlineGitEnv,
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+      check(
+        !existsSync(join(tmpHome, ".codex-ext", "skills", "roblox-luau")) &&
+          !existsSync(join(tmpHome, ".codex-ext", "skills", "roblox-combat")),
+        "offline pack --remove did not clean up roblox-brain skills"
       );
     }
 
