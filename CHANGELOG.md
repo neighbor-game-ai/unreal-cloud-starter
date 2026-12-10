@@ -3,6 +3,13 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-10.4] — Neutral VM Desktop Computer Use (`computer_use`) (`v2026-12-10.4`)
+
+### Changed
+- **Keep `computer_use` neutral and delegate policy decisions to each user's AI (`computer_use` MCP tool + `guide(topic: "computer-use")`):**
+  - Removed product-side window-title policy blocks (`captcha_guard`, `two_factor_guard`, `auth_consent_guard`, `payment_guard`, `auth_typing_guard`), credential input blocking / clipboard redaction, and `human_viewer_active` action blocking from `computer_use` (retaining read-only `viewer` metadata alongside full X11 observation, coordinate grid/zoom, atomic actions, pixel/window diff, and clipboard helpers).
+- Synced `AGENTS.md` (`2026-12-10.4`), `README.md`, `README.ja.md`, and `unreal-cloud-workflow/SKILL.md` (`.agents` & `.claude`, byte-for-byte matched to MCP `/starter/manifest.json`) and verified with `scripts/verify.mjs`.
+
 ## [2026-12-10.3] — AI-Driven Roblox Studio Quick Sign-in QR Code Display (`roblox_studio(action: "quick_signin")`) (`v2026-12-10.3`)
 
 ### Added & Changed

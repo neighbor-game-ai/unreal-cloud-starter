@@ -120,7 +120,7 @@ mkdir -p ~/.unreal-cloud-starter && curl -fsSL https://mcp.unrealcloud.ai/starte
 
 各 Skill は Unreal Cloud MCP の最新ガイド（`guide(topic)`・`unreal-cloud://guides/*`・`https://mcp.unrealcloud.ai/guides/*`）へ誘導する軽量トリガーのみで、中身をリポジトリに二重持ちしません。
 
-1. **`unreal-cloud-workflow`** → `first-run` / `workflow` / `computer-use`（VM 内の画面操作・グリッド/ズーム・ウィンドウ操作・差分検知・CAPTCHA/2FA/認証安全ガード） / `playtest`（UE StartPIE・Godot F5 Play 両対応） / `web-publish` / `headless-auth` / `engines` / `feedback`（今後追加される MCP ガイドも自動反映）
+1. **`unreal-cloud-workflow`** → `first-run` / `workflow` / `computer-use`（VM 内の画面操作・グリッド/ズーム・ウィンドウ操作・差分検知・クリップボード） / `playtest`（UE StartPIE・Godot F5 Play 両対応） / `web-publish` / `headless-auth` / `engines` / `feedback`（今後追加される MCP ガイドも自動反映）
 2. **`unreal-engine-mcp`** → `ue-pitfalls` / `ue-scripting`（`scene_shot` ルックデブ含む） / `ue-render` / `ue-parallel` / `metahuman` / `animation` / `web-publish`
 3. **`godot-engine`** → `godot`（オフライン `.gd`/`.tscn`/`.tres`・`godot_editor`・ネイティブ `scene_shot` 2D/3D＆`mode: "play"`・8-vCPU `llvmpipe`＆スマホ WASD 入力のコツ・`res://WebAssets/`・`Skeleton3D`・WebGL2 `godot_export`） / `first-run` / `game-feel` / `playtest` / `web-publish` / `assets` / `blender`
 4. **`unity-byol`** → `godot-unity`（`unity_consent`・`unity_retry`・`unity_mcp`・`unity_build`） / `web-publish` / `engines`
