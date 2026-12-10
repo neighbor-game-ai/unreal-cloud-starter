@@ -25,34 +25,21 @@ import {
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { homedir, tmpdir } from "node:os";
+import { tmpdir } from "node:os";
 import { basename, dirname, join, normalize, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  MARKER_FILENAME,
+  SKILL_NAME_RE,
+  getEnvPaths,
+  isManagedSkillDir,
+  resolveTargets,
+} from "./sync-global.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, "..");
 const CATALOG_PATH = join(ROOT, "docs", "skills-catalog.json");
 const PACK_MARKER = ".unreal-cloud-pack.json";
-const MANAGED_MARKER = ".unreal-cloud-managed";
-
-const HOME = process.env.UNREAL_CLOUD_SKILL_HOME
-  ? resolve(process.env.UNREAL_CLOUD_SKILL_HOME)
-  : homedir();
-
-const CLAUDE_DIR = process.env.CLAUDE_CONFIG_DIR
-  ? resolve(process.env.CLAUDE_CONFIG_DIR)
-  : join(HOME, ".claude");
-const CODEX_DIR = process.env.CODEX_HOME
-  ? resolve(process.env.CODEX_HOME)
-  : join(HOME, ".codex");
-
-const TARGET_ROOTS = {
-  claude: { detectDir: CLAUDE_DIR, skillsDir: join(CLAUDE_DIR, "skills") },
-  agents: { detectDir: join(HOME, ".agents"), skillsDir: join(HOME, ".agents", "skills") },
-  codex: { detectDir: CODEX_DIR, skillsDir: join(CODEX_DIR, "skills") },
-  gemini: { detectDir: join(HOME, ".gemini"), skillsDir: join(HOME, ".gemini", "skills") },
-  cursor: { detectDir: join(HOME, ".cursor"), skillsDir: join(HOME, ".cursor", "skills") },
-};
 
 function usage() {
   console.log(`Usage:
@@ -75,23 +62,6 @@ function loadCatalog() {
   return data.skills;
 }
 
-function resolveTargets(targetArg) {
-  if (targetArg === "all") return Object.keys(TARGET_ROOTS);
-  if (targetArg === "auto") {
-    const detected = Object.entries(TARGET_ROOTS)
-      .filter(([, cfg]) => existsSync(cfg.detectDir))
-      .map(([name]) => name);
-    return detected.length > 0 ? detected : ["claude", "agents"];
-  }
-  const parts = targetArg.split(",").map((s) => s.trim()).filter(Boolean);
-  for (const p of parts) {
-    if (!TARGET_ROOTS[p]) {
-      throw new Error(`Unknown --target "${p}". Expected auto, all, claude, agents, codex, gemini, or cursor.`);
-    }
-  }
-  return parts;
-}
-
 function readPackMarker(dir) {
   const markerPath = join(dir, PACK_MARKER);
   if (!existsSync(markerPath)) return null;
@@ -103,8 +73,8 @@ function readPackMarker(dir) {
   }
 }
 
-function findPackInstalledDirs(packId, targetName) {
-  const skillsDir = TARGET_ROOTS[targetName].skillsDir;
+function findPackInstalledDirs(packId, targetName, paths = getEnvPaths()) {
+  const skillsDir = paths.targets[targetName].skillsDir;
   if (!existsSync(skillsDir)) return [];
   const found = [];
   for (const name of readdirSync(skillsDir).sort()) {
@@ -122,11 +92,11 @@ function findPackInstalledDirs(packId, targetName) {
   return found;
 }
 
-function installedLocations(entry) {
+function installedLocations(entry, paths = getEnvPaths()) {
   const found = [];
-  for (const [name, cfg] of Object.entries(TARGET_ROOTS)) {
+  for (const [name, cfg] of Object.entries(paths.targets)) {
     if (entry.skillPack) {
-      const subskills = findPackInstalledDirs(entry.id, name);
+      const subskills = findPackInstalledDirs(entry.id, name, paths);
       if (subskills.length > 0) {
         found.push({
           target: name,
@@ -146,10 +116,10 @@ function installedLocations(entry) {
   return found;
 }
 
-function listSkills(skills) {
+function listSkills(skills, paths = getEnvPaths()) {
   console.log("Curated opt-in external skills (docs/skills-catalog.json):\n");
   for (const s of skills) {
-    const locs = installedLocations(s);
+    const locs = installedLocations(s, paths);
     const status = locs.length > 0
       ? s.skillPack
         ? `installed (${locs.map((l) => `${l.target}: ${l.count} skills`).join(", ")})`
@@ -181,7 +151,7 @@ function isSafeRelPath(p) {
 }
 
 function validateEntry(entry) {
-  if (!/^[a-z0-9][a-z0-9-]*$/.test(entry.id)) {
+  if (!SKILL_NAME_RE.test(entry.id)) {
     throw new Error(`Invalid skill id in catalog: ${entry.id}`);
   }
   if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(entry.repo)) {
@@ -195,7 +165,7 @@ function validateEntry(entry) {
       throw new Error(`Invalid includePaths in catalog for ${entry.id}`);
     }
     for (const rel of entry.includePaths) {
-      if (!isSafeRelPath(rel) || rel === "." || rel === ".git") {
+      if (!isSafeRelPath(rel) || rel === "." || rel === ".git" || rel === MARKER_FILENAME) {
         throw new Error(`Unsafe includePaths item "${rel}" in catalog for ${entry.id}`);
       }
     }
@@ -261,7 +231,7 @@ function copyFilteredDir(srcDir, dstDir, includePaths) {
     cpSync(srcDir, dstDir, {
       recursive: true,
       dereference: false,
-      filter: (p) => basename(p) !== ".git",
+      filter: (p) => basename(p) !== ".git" && basename(p) !== MARKER_FILENAME,
     });
   }
 }
@@ -276,7 +246,7 @@ function discoverPackSkills(rootDir, subsetFilter) {
     if (hasSkillMd && dir !== rootDir) {
       const name = basename(dir);
       const rel = relative(rootDir, dir).replaceAll("\\", "/");
-      if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) {
+      if (!SKILL_NAME_RE.test(name)) {
         throw new Error(`Invalid subskill directory name in pack: "${rel}"`);
       }
       if (seenNames.has(name)) {
@@ -301,12 +271,12 @@ function discoverPackSkills(rootDir, subsetFilter) {
   return found;
 }
 
-function checkPackConflicts(entry, targets, force) {
+function checkPackConflicts(entry, targets, force, paths = getEnvPaths()) {
   if (!Array.isArray(entry.conflictsWith) || entry.conflictsWith.length === 0) return;
   const activeConflicts = [];
   for (const otherId of entry.conflictsWith) {
     for (const t of targets) {
-      const dirs = findPackInstalledDirs(otherId, t);
+      const dirs = findPackInstalledDirs(otherId, t, paths);
       if (dirs.length > 0) {
         activeConflicts.push(`${otherId} in ${t} (${dirs.length} skills)`);
       }
@@ -322,14 +292,14 @@ function checkPackConflicts(entry, targets, force) {
   }
 }
 
-function installSingleSkill(entry, targets, force) {
+function installSingleSkill(entry, targets, force, paths = getEnvPaths()) {
   const missingTargets = targets.filter((t) => {
-    const dst = join(TARGET_ROOTS[t].skillsDir, entry.id, "SKILL.md");
+    const dst = join(paths.targets[t].skillsDir, entry.id, "SKILL.md");
     return force || !existsSync(dst);
   });
 
   if (missingTargets.length === 0) {
-    const existing = targets.map((t) => join(TARGET_ROOTS[t].skillsDir, entry.id, "SKILL.md"));
+    const existing = targets.map((t) => join(paths.targets[t].skillsDir, entry.id, "SKILL.md"));
     console.log(`Already installed: ${entry.id}`);
     for (const p of existing) console.log(`  SKILL.md: ${p}`);
     console.log("Pass --force to re-fetch from upstream.");
@@ -346,9 +316,9 @@ function installSingleSkill(entry, targets, force) {
 
     const installedPaths = [];
     for (const t of missingTargets) {
-      const skillsDir = TARGET_ROOTS[t].skillsDir;
+      const skillsDir = paths.targets[t].skillsDir;
       const dstDir = join(skillsDir, entry.id);
-      if (existsSync(join(dstDir, MANAGED_MARKER))) {
+      if (isManagedSkillDir(dstDir)) {
         throw new Error(`Refusing to overwrite Unreal Cloud managed skill at ${dstDir}`);
       }
       mkdirSync(skillsDir, { recursive: true });
@@ -367,8 +337,8 @@ function installSingleSkill(entry, targets, force) {
   }
 }
 
-function installSkillPack(entry, targets, force, { subset, skillFilter }) {
-  checkPackConflicts(entry, targets, force);
+function installSkillPack(entry, targets, force, { subset, skillFilter }, paths = getEnvPaths()) {
+  checkPackConflicts(entry, targets, force, paths);
 
   const tempDir = mkdtempSync(join(tmpdir(), "uc-skill-"));
   try {
@@ -396,10 +366,10 @@ function installSkillPack(entry, targets, force, { subset, skillFilter }) {
 
     // Pre-flight check: never overwrite managed Unreal Cloud skills or unmanaged directories without --force
     for (const t of targets) {
-      const skillsDir = TARGET_ROOTS[t].skillsDir;
+      const skillsDir = paths.targets[t].skillsDir;
       for (const sk of subskills) {
         const dstDir = join(skillsDir, sk.name);
-        if (existsSync(join(dstDir, MANAGED_MARKER))) {
+        if (isManagedSkillDir(dstDir)) {
           throw new Error(`Refusing to overwrite Unreal Cloud managed skill "${sk.name}" at ${dstDir}`);
         }
         if (existsSync(dstDir) && !force) {
@@ -417,7 +387,7 @@ function installSkillPack(entry, targets, force, { subset, skillFilter }) {
 
     const installedByTarget = [];
     for (const t of targets) {
-      const skillsDir = TARGET_ROOTS[t].skillsDir;
+      const skillsDir = paths.targets[t].skillsDir;
       mkdirSync(skillsDir, { recursive: true });
       let written = 0;
       let skipped = 0;
@@ -482,20 +452,20 @@ function printPostInstallFooter(entry, sampleSkillMd) {
   }
 }
 
-function removeSkill(entry, targets) {
+function removeSkill(entry, targets, paths = getEnvPaths()) {
   let removed = 0;
   for (const t of targets) {
     if (entry.skillPack) {
-      const installed = findPackInstalledDirs(entry.id, t);
+      const installed = findPackInstalledDirs(entry.id, t, paths);
       for (const item of installed) {
         rmSync(item.dir, { recursive: true, force: true });
         console.log(`Removed ${item.dir}`);
         removed++;
       }
     } else {
-      const dstDir = join(TARGET_ROOTS[t].skillsDir, entry.id);
+      const dstDir = join(paths.targets[t].skillsDir, entry.id);
       if (existsSync(dstDir)) {
-        if (existsSync(join(dstDir, MANAGED_MARKER))) {
+        if (isManagedSkillDir(dstDir)) {
           console.log(`Skipped managed skill ${dstDir}`);
           continue;
         }
@@ -517,9 +487,10 @@ function main() {
     process.exit(0);
   }
 
+  const paths = getEnvPaths();
   const skills = loadCatalog();
   if (args.includes("--list")) {
-    listSkills(skills);
+    listSkills(skills, paths);
     process.exit(0);
   }
 
@@ -569,14 +540,14 @@ function main() {
   validateEntry(entry);
 
   if (removeMode) {
-    const targets = resolveTargets(targetArg || "all");
-    removeSkill(entry, targets);
+    const targets = resolveTargets(targetArg || "all", paths);
+    removeSkill(entry, targets, paths);
   } else {
-    const targets = resolveTargets(targetArg || "auto");
+    const targets = resolveTargets(targetArg || "auto", paths);
     if (entry.skillPack) {
-      installSkillPack(entry, targets, force, { subset, skillFilter });
+      installSkillPack(entry, targets, force, { subset, skillFilter }, paths);
     } else {
-      installSingleSkill(entry, targets, force);
+      installSingleSkill(entry, targets, force, paths);
     }
   }
 }

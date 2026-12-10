@@ -148,6 +148,9 @@ export function resolveTargets(targetArg, paths = getEnvPaths(), savedTargets = 
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
+  if (parts.length === 0) {
+    throw new Error(`Invalid --target "${targetArg}". Expected auto, all, ${allKeys.join(", ")}.`);
+  }
   for (const p of parts) {
     if (!paths.targets[p]) {
       throw new Error(`Unknown --target "${p}". Expected auto, all, ${allKeys.join(", ")}.`);

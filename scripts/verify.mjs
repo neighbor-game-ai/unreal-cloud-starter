@@ -6,6 +6,7 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { promisify } from "node:util";
+import { getEnvPaths, isManagedSkillDir, resolveTargets } from "./sync-global.mjs";
 
 const execFileAsync = promisify(execFile);
 
@@ -366,6 +367,45 @@ const bundledSkillNames = readdirSync(join(ROOT, ".agents/skills"))
       });
       check(!existsSync(seededPackSkillA) && !existsSync(seededPackSkillB), "install-skill.mjs --remove did not clean up roblox-brain pack skills");
       check(existsSync(unmanagedOtherSkill), "install-skill.mjs --remove deleted an unrelated unmanaged skill");
+
+      // Regression checks: single-source resolveTargets dedup/empty rejection & legacy managed skill protection
+      const extPaths = getEnvPaths(extEnv);
+      check(
+        JSON.stringify(resolveTargets("claude,claude", extPaths)) === JSON.stringify(["claude"]),
+        "resolveTargets did not deduplicate repeated targets (claude,claude)"
+      );
+      for (const badTarget of [",", " , "]) {
+        let rejected = false;
+        try {
+          resolveTargets(badTarget, extPaths);
+        } catch {
+          rejected = true;
+        }
+        check(rejected, `resolveTargets accepted empty target "${badTarget}"`);
+      }
+      let cliEmptyTargetFailed = false;
+      try {
+        execFileSync(process.execPath, [join(ROOT, "scripts/install-skill.mjs"), "--remove", "sakurai", "--target", ","], {
+          env: extEnv,
+          stdio: ["ignore", "pipe", "pipe"],
+        });
+      } catch {
+        cliEmptyTargetFailed = true;
+      }
+      check(cliEmptyTargetFailed, "install-skill.mjs accepted empty --target \",\"");
+
+      const legacyProtected = join(tmpHome, ".claude-ext", "skills", "unreal-gas");
+      mkdirSync(legacyProtected, { recursive: true });
+      writeFileSync(join(legacyProtected, "SKILL.md"), "# Legacy\nSee https://mcp.unrealcloud.ai/guides/workflow\n", "utf8");
+      check(isManagedSkillDir(legacyProtected), "isManagedSkillDir failed to detect legacy managed skill");
+      execFileSync(process.execPath, [join(ROOT, "scripts/install-skill.mjs"), "--remove", "unreal-gas", "--target", "claude"], {
+        env: extEnv,
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+      check(
+        existsSync(join(legacyProtected, "SKILL.md")),
+        "install-skill.mjs --remove deleted a legacy managed skill (no marker file)"
+      );
     }
 
     // Verify SessionStart hooks were registered non-destructively in Claude, Gemini, and Cursor configs
