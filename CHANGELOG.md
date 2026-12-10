@@ -3,6 +3,15 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-10.2] — VM Desktop Computer Use (`computer_use`) & Canonical Guide (`v2026-12-10.2`)
+
+### Added & Changed
+- **First-class VM Desktop Computer Use (`computer_use` MCP tool + `guide(topic: "computer-use")`):**
+  - Works across all 4 engines (Unreal Engine 5.9, Godot 4.7, Unity 6, Roblox Studio) plus Blender GUI, Firefox, and OS/modal dialogs in a single atomic Observe -> Ground -> Act -> Verify round-trip.
+  - Adds X11 window/dialog discovery & Z-order (`windows`), `focus_window` / `window_action`, coordinate grid overlay (`grid: true`), window/region zoom (`zoom_window` / `crop`), `screen` / `norm1000` / `window` / `viewport` coordinate spaces, human-friendly key-name normalization (`Enter`, `Esc`, `Backspace`, `Ctrl+S`, `Alt+F4`), smooth stepped drag, consistent scroll direction, UTF-8 typing, before/after pixel & window diff (`diff.screen_changed`, `changed_bbox`, `windows_added`/`removed`), click-landing markers, and secret-redacted clipboard helpers.
+  - Enforces non-bypassable runtime safety guardrails: hard-blocks mutating actions on CAPTCHA/anti-bot (`captcha_guard`), 2FA/Passkey/OTP (`two_factor_guard`), OAuth/account consent (`auth_consent_guard`), and payment/checkout (`payment_guard`) screens; blocks typing/pasting credentials into login windows (`auth_typing_guard` / `credential_input_guard`); and respects connected human viewers (`human_viewer_active`).
+- Synced `AGENTS.md`, `README.md`, `README.ja.md`, and `unreal-cloud-workflow/SKILL.md` (`.agents` & `.claude`, byte-for-byte matched to MCP `/starter/manifest.json`) and verified with `scripts/verify.mjs`.
+
 ## [2026-12-10.1] — Roblox Studio Encrypted Login Persistence Enabled by Default (`v2026-12-10.1`)
 
 ### Added & Changed

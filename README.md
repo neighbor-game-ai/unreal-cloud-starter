@@ -120,7 +120,7 @@ If your agent runs on a remote machine or container where browser OAuth redirect
 
 Each skill is a tiny trigger stub that points your agent directly to the canonical live guides served by Unreal Cloud MCP (`guide(topic)` / `unreal-cloud://guides/*` / `https://mcp.unrealcloud.ai/guides/*`)—nothing is duplicated in this repo:
 
-1. **`unreal-cloud-workflow`** → `first-run`, `workflow`, `playtest` (UE StartPIE & Godot F5 Play), `web-publish`, `headless-auth`, `engines`, `feedback` (plus any newly added MCP guide topics)
+1. **`unreal-cloud-workflow`** → `first-run`, `workflow`, `computer-use` (VM desktop GUI observation, grid/zoom grounding, actions, diff & CAPTCHA/2FA/auth safety guardrails), `playtest` (UE StartPIE & Godot F5 Play), `web-publish`, `headless-auth`, `engines`, `feedback` (plus any newly added MCP guide topics)
 2. **`unreal-engine-mcp`** → `ue-pitfalls`, `ue-scripting` (including `scene_shot` lookdev), `ue-render`, `ue-parallel`, `metahuman`, `animation`, `web-publish`
 3. **`godot-engine`** → `godot` (offline `.gd`/`.tscn`/`.tres`, `godot_editor`, native `scene_shot` 2D/3D lookdev & `mode: "play"`, `llvmpipe` CPU VM & mobile WASD input tips, `res://WebAssets/`, `Skeleton3D`, WebGL2 `godot_export`), `first-run`, `game-feel`, `playtest`, `web-publish`, `assets`, `blender`
 4. **`unity-byol`** → `godot-unity` (`unity_consent`, `unity_retry`, `unity_mcp`, `unity_build`), `web-publish`, `engines`

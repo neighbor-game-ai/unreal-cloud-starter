@@ -1,6 +1,6 @@
 # AGENTS.md — Unreal Cloud Workspace Guide
 
-> Starter version: `2026-12-10.1` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
+> Starter version: `2026-12-10.2` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
 
 This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) via MCP (Streamable HTTP + OAuth 2.1).
 
@@ -26,6 +26,7 @@ Read only the topic matching your current task (free, instant, works offline wit
 | Guide directory | `index` | `https://mcp.unrealcloud.ai/guides` |
 | First-run new-game flow (gameplay mockup alignment → ready-to-use environments/characters/animations map → 1 focused scene in UE 5.9 / Godot 4.7 → real engine check, advanced-user bypass, idle auto-stop) | `first-run` | `https://mcp.unrealcloud.ai/guides/first-run` |
 | VM lifecycle, disconnect/idle auto-stop, 3h cap, long renders, live working disk vs 5 GB saves, visual-first craft (no molds), offline prep (`files_list`/`file_write`), 2–3 min stall recovery, GitHub LFS (`init_ue`/`init_godot`) | `workflow` | `https://mcp.unrealcloud.ai/guides/workflow` |
+| VM desktop Computer Use across UE 5.9 / Godot 4.7 / Unity 6 / Roblox Studio / Blender GUI / OS dialogs (`computer_use`, coordinate grid, window zoom, focus, pixel diff & non-bypassable CAPTCHA/2FA/auth safety guardrails) | `computer-use` | `https://mcp.unrealcloud.ai/guides/computer-use` |
 | Cloud playtesting on PC & smartphone (`playtest_start`, `view_link`, UE StartPIE & Godot F5 Play, built-in mobile Pad/Keyboard, no browser console) | `playtest` | `https://mcp.unrealcloud.ai/guides/playtest` |
 | Game feel, tactile feedback & Before/After polish (responsiveness, easing/springs, hitstop/impact, camera, world VFX, reactive UI, audio, comfort toggles; UE/Godot/Unity/Roblox + `scene_shot`/`room_record`/`playtest_start`) | `game-feel` | `https://mcp.unrealcloud.ai/guides/game-feel` |
 | 1-VM parallel headless UE 5.9 workers (`editor_workers`), OFPA merge, GUI toggle | `ue-parallel` | `https://mcp.unrealcloud.ai/guides/ue-parallel` |
