@@ -3,6 +3,14 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-10.3] — AI-Driven Roblox Studio Quick Sign-in QR Code Display (`roblox_studio(action: "quick_signin")`) (`v2026-12-10.3`)
+
+### Added & Changed
+- **AI brings up & displays the Roblox Studio Quick Sign-in QR code (`guide(topic: "roblox")`, `roblox_studio(action: "quick_signin")`):**
+  - Added `roblox_studio(session_id, action: "quick_signin", wait_sec?)` so AI agents wait for Roblox Studio, capture and mathematically verify Studio's official Quick Sign-in QR code + 6-character code, and present the scannable QR code directly to the user across every client: crisp Markdown image URL (`![...](https://view.unrealcloud.ai/.uc/qr/...png)`), dedicated auto-refreshing QR page (`qr_page_url`), compact terminal UTF-8 half-block QR (`qr_ascii`), 6-character code, mobile deep link, inline PNG image, and `view_url` fallback.
+  - Added private, short-lived, `no-store` QR page and live PNG routes on `view.unrealcloud.ai` (`/.uc/qr/...`) that auto-refresh as Roblox rotates codes and immediately return `410 Gone` / "Signed in!" once sign-in completes (zero credentials stored in D1/R2 or logs).
+- Synced `AGENTS.md` (`2026-12-10.3`) and `roblox-studio/SKILL.md` (`.agents` & `.claude`, byte-for-byte matched to MCP `/starter/manifest.json`) and verified with `scripts/verify.mjs`.
+
 ## [2026-12-10.2] — VM Desktop Computer Use (`computer_use`) & Canonical Guide (`v2026-12-10.2`)
 
 ### Added & Changed
