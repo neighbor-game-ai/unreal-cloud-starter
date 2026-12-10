@@ -3,6 +3,14 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-10.6] — Roblox Studio Zero-Popup OAuth, Auto-Enabled Studio MCP & Parallel Headless Workers (`v2026-12-10.6`)
+
+### Added & Changed
+- **Zero-popup Firefox OAuth in Roblox rooms:** Preconfigured Firefox enterprise policy (`AutoLaunchProtocolsFromOrigins` for `roblox-studio-auth` / `roblox-studio` on official Roblox origins) and AutoConfig prefs so Quick Sign-in / OAuth hands back straight to Roblox Studio with no protocol confirmation dialog, no Firefox Privacy Notice first-run tab, and no speech synthesis warning bar.
+- **Built-in Roblox Studio MCP pre-enabled automatically by default:** Roblox rooms now pre-enable Studio MCP (`AssistantSettings` + plugin setting + `StudioMCP/auth.token` sync across Wine AppData roots) at boot and immediately upon sign-in—zero manual Assistant UI clicks required (while respecting explicit user disable).
+- **1-VM Parallel Headless Roblox Studio Workers (`editor_workers` + `roblox_studio(action: "mcp_call", worker_id: "...")`):** Extended `editor_workers` to support `engine: "roblox"` rooms (up to 4 headless workers alongside GUI or up to 6 with `stop_gui: true` on isolated offscreen `Xvfb` displays sharing the signed-in Wine prefix, deterministic `__uc_<worker_id>__<place>` naming for automatic `worker_id` → `studio_id` routing, exact 3-way SHA-256 merge with atomic conflict abort, GUI toggle, and one-shot headless Luau `run_script`).
+- Synced `AGENTS.md` (`2026-12-10.6`) and `roblox-studio/SKILL.md` (`.agents` & `.claude`, byte-for-byte matched to MCP `/starter/manifest.json`) and verified with `scripts/verify.mjs`.
+
 ## [2026-12-10.5] — OpenCode Support & Local/Remote Computer Use Interop (`?hud=0`, Browser Paste) (`v2026-12-10.5`)
 
 ### Added & Changed
