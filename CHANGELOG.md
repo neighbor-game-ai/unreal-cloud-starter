@@ -3,6 +3,17 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-10.5] — OpenCode Support & Local/Remote Computer Use Interop (`?hud=0`, Browser Paste) (`v2026-12-10.5`)
+
+### Added & Changed
+- **First-class OpenCode support (`opencode.json`, Console, READMEs, `START_HERE.md`):**
+  - Added schema-verified `opencode.json` (`https://opencode.ai/config.json` v2 `mcp.servers["unreal-cloud"]`), validated in `scripts/verify.mjs`, and added OpenCode setup snippets to the Console (`app.unrealcloud.ai`) and starter docs.
+- **Seamless local & remote Computer Use interop (`view.unrealcloud.ai` + `computer_use` + `guide(topic: "computer-use")`):**
+  - Preserved `?hud=0` (and `?profile=...`) across `view_link` redirects so agents driving the VM through a local browser (e.g. Claude Code / OpenCode built-in Computer Use or Browser Use) can open a clean HUD-free canvas immediately (`Alt+H` and edge tab still toggle HUD anytime).
+  - Added browser `paste` event forwarding (including macOS `Cmd+V`) on `view.unrealcloud.ai` while preserving `Ctrl+V` for internal VM clipboard paste.
+  - Clarified remote MCP `computer_use` (direct X11, zero local browser, works headless/SSH/background) vs local agent Computer Use via `view_link` in `guide(topic: "computer-use")` and MCP tool descriptions.
+- Synced `AGENTS.md` (`2026-12-10.5`) and verified all configs and skills with `scripts/verify.mjs`.
+
 ## [2026-12-10.4] — Neutral VM Desktop Computer Use (`computer_use`) (`v2026-12-10.4`)
 
 ### Changed

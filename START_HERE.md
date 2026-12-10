@@ -10,7 +10,7 @@ If you only read one file before starting, read this one.
 
 ## Two Ways to Use This Starter
 
-1. **Open this repository's root folder** in Claude Code, Codex CLI, Cursor, or Gemini CLI (project MCP configs, `AGENTS.md`, and skills load automatically).
+1. **Open this repository's root folder** in Claude Code, OpenCode, Codex CLI, Cursor, or Gemini CLI (project MCP configs, `AGENTS.md`, and skills load automatically).
 2. **Or install globally with automatic updates so it works from ANY folder:**
    ```bash
    node scripts/install-global.mjs
@@ -25,6 +25,7 @@ If you only read one file before starting, read this one.
 1. Make sure you have an [Unreal Cloud](https://app.unrealcloud.ai/) account.
 2. Clone this repo (or click **Use this template** on GitHub) and open the folder in your AI agent:
    - **Claude Code:** `claude` → approve the `unreal-cloud` MCP server → sign in once in your browser.
+   - **OpenCode:** `opencode mcp auth unreal-cloud && opencode` (`opencode.json` pre-configures MCP and loads `AGENTS.md` + `.agents/skills/`)
    - **Codex CLI:** `codex mcp login unreal-cloud && codex`
    - **Cursor:** Open the folder → enable `unreal-cloud` in MCP settings → sign in once in your browser.
    - **Non-interactive / T3 Code / SSH / no local browser?** Use the zero-dependency `connect.mjs` Device Code OAuth helper and auto-refreshing user-scope MCP bridge in the [Non-Interactive / Headless OAuth guide](https://mcp.unrealcloud.ai/guides/headless-auth) (or `curl -s https://mcp.unrealcloud.ai/guides/headless-auth.md`).

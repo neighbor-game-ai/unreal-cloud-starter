@@ -31,11 +31,22 @@ for (const rel of [".mcp.json", ".cursor/mcp.json"]) {
   }
 }
 
-// 2. Validate Codex config.toml
+// 2. Validate Codex config.toml and OpenCode opencode.json
 {
   const raw = readFileSync(join(ROOT, ".codex/config.toml"), "utf8");
   check(raw.includes("[mcp_servers.unreal-cloud]"), `.codex/config.toml: missing [mcp_servers.unreal-cloud]`);
   check(raw.includes('url = "https://mcp.unrealcloud.ai/mcp"'), `.codex/config.toml: missing MCP URL`);
+}
+{
+  try {
+    const oc = JSON.parse(readFileSync(join(ROOT, "opencode.json"), "utf8"));
+    const srv = oc?.mcp?.servers?.["unreal-cloud"];
+    check(oc?.$schema === "https://opencode.ai/config.json", `opencode.json: expected official $schema`);
+    check(srv?.type === "remote", `opencode.json: expected mcp.servers["unreal-cloud"].type === "remote"`);
+    check(srv?.url === "https://mcp.unrealcloud.ai/mcp", `opencode.json: missing unreal-cloud MCP URL`);
+  } catch (err) {
+    errors.push(`opencode.json: invalid JSON (${err.message})`);
+  }
 }
 
 // 2b. Validate AGENTS.md compactness, pointer files, and core starter docs

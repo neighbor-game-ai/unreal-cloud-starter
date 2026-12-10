@@ -94,6 +94,17 @@ codex mcp login unreal-cloud
 
 Open this folder in Cursor. `.cursor/mcp.json` pre-configures `https://mcp.unrealcloud.ai/mcp`. Enable the `unreal-cloud` server in MCP settings and complete the one-time OAuth sign-in.
 
+### OpenCode
+
+```bash
+git clone https://github.com/neighbor-game-ai/unreal-cloud-starter.git
+cd unreal-cloud-starter
+opencode mcp auth unreal-cloud
+opencode
+```
+
+`opencode.json` pre-configures `https://mcp.unrealcloud.ai/mcp` (and OpenCode automatically reads `AGENTS.md` and `.agents/skills/`). To configure globally without cloning, add `mcp.servers["unreal-cloud"] = { "type": "remote", "url": "https://mcp.unrealcloud.ai/mcp" }` to `~/.config/opencode/opencode.json` and run `opencode mcp auth unreal-cloud`.
+
 ### Use From Any Folder & Auto-Update (Global Install)
 
 Project files (`.claude/skills/`, `.agents/skills/`, `AGENTS.md`) only auto-load when you open this repository's root folder. To use Unreal Cloud skills and rules from **any** working directory—and keep them automatically updated whenever Unreal Cloud MCP changes:
