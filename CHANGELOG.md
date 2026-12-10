@@ -3,6 +3,14 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-10.1] — Roblox Studio Encrypted Login Persistence Enabled by Default (`v2026-12-10.1`)
+
+### Added & Changed
+- **Default-ON Roblox Studio encrypted login persistence (`guide(topic: "roblox")`, `guide(topic: "engines")`, `guide(topic: "workflow")`):**
+  - Roblox Studio encrypted login persistence is now **ON by default** (auto-saves right after sign-in + refreshes on `room_stop`, 30-day TTL, same-region VM affinity, stable Windows `MachineGuid` & `ComputerName`, strictly isolated from project saves/Git/MCP—passwords and Firefox cookies never stored).
+  - Users can turn persistence **OFF** or click **1-click forget** anytime in the Unreal Cloud Console (`https://app.unrealcloud.ai/`), which immediately erases any stored ciphertext, wipes the live VM, and records a ciphertext-free opt-out preference so it stays OFF unless re-enabled.
+- Synced `AGENTS.md`, `README.md`, `README.ja.md`, and `roblox-studio/SKILL.md` (`.agents` & `.claude`, byte-for-byte matched to MCP `/starter/manifest.json`) and verified with `scripts/verify.mjs`.
+
 ## [2026-12-09.20] — Non-Interactive Auth Deadlock Guard & `AGENTS.md` / Skill Fallback (`v2026-12-09.20`)
 
 ### Added & Changed
