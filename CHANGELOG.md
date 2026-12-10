@@ -3,6 +3,14 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-09.20] — Non-Interactive Auth Deadlock Guard & `AGENTS.md` / Skill Fallback (`v2026-12-09.20`)
+
+### Added & Changed
+- **Zero-deadlock Device Code UX (`v2026-12-09.20`):**
+  - Added an explicit `next_step` guard to `connect.mjs auth start` and `guide(topic: "headless-auth")` so AI agents never block synchronously on `auth wait` before showing the 1-click approval link in chat (and cleaned raw `---` lines from rendered guide HTML).
+  - Added Baseline Rule 5 to `AGENTS.md` and updated the `unreal-cloud-workflow` skill (`.agents` & `.claude`, byte-for-byte matched to MCP `/starter/manifest.json`) so agents automatically self-heal non-interactive/T3 Code auth even when a user does not paste the Console entry prompt.
+  - Surfaced `connect_script_url` in `/version` and increased `connect.mjs` CLI verification timeout for slower cold-start connections.
+
 ## [2026-12-09.19] — Seamless Non-Interactive / T3 Code / Claude Code MCP Auth (`connect.mjs`, User Scope & Entry Prompt) (`v2026-12-09.19`)
 
 ### Added & Changed

@@ -1,6 +1,6 @@
 ---
 name: unreal-cloud-workflow
-description: Manage Unreal Cloud rooms, projects, cloud playtesting (playtest_start / view_link on PC & smartphone without touching a browser console), offline text edits, stall recovery, public Web publishing (web_publish), headless auth, optional GitHub LFS sync, and sending AI feedback (send_feedback) safely without wasting GPU billing. Use when connecting to Unreal Cloud, checking projects or room status, starting/stopping a VM, preparing a playtest, recovering from stalls, editing files while stopped, publishing a playable Web build, syncing GitHub, or sending feedback/bug reports.
+description: Manage Unreal Cloud rooms, projects, cloud playtesting (playtest_start / view_link on PC & smartphone without touching a browser console), offline text edits, stall recovery, public Web publishing (web_publish), non-interactive/T3 Code/headless OAuth (connect.mjs Device Code & user-scope MCP bridge), optional GitHub LFS sync, and sending AI feedback (send_feedback) safely without wasting GPU billing. Use when connecting to Unreal Cloud, authenticating in non-interactive sessions, checking projects or room status, starting/stopping a VM, preparing a playtest, recovering from stalls, editing files while stopped, publishing a playable Web build, syncing GitHub, or sending feedback/bug reports.
 ---
 
 # Unreal Cloud Workflow

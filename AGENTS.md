@@ -1,6 +1,6 @@
 # AGENTS.md — Unreal Cloud Workspace Guide
 
-> Starter version: `2026-12-09.19` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
+> Starter version: `2026-12-09.20` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
 
 This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) via MCP (Streamable HTTP + OAuth 2.1).
 
@@ -10,6 +10,7 @@ This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) v
 2. **Instant cloud playtesting (PC & smartphone):** When the user wants to play or playtest, call `playtest_start` (or `room_start` → `room_status(wait_until: "editor_ready")` → UE `StartPIE` / Godot `godot_editor(op: "play")` → `view_link`) and hand them the direct `view_link` URL—session links stay valid and reusable across PC & smartphone (up to 8 viewers) for the entire running VM lifetime, with built-in mobile virtual WASD Pad, virtual QWERTY keyboard, and PC 360° mouse lock (no extra mobile UI or Web export needed just to playtest).
 3. **First-run flow without fixed molds (with advanced-user bypass):** Never impose a genre, camera, art style, option menu, or numbered task list. For brand-new games whose look/direction isn't locked yet, follow the free offline `guide(topic: "first-run")`: (a) align visually first (if you have image generation, show 1 single "in-action gameplay screen mockup" with camera, player/subject, interactive target, and only needed HUD—NOT a poster or movie still; otherwise vet real assets offline via `fab`/`web_assets` `preview: true`), (b) build **one focused scene** (UE 5.9 or Godot 4.7) with real assets, lighting, and materials, lock `scene_shot(save_bookmark: "main_cam")` (works natively on both UE & Godot), and confirm a real engine screenshot (`compare_previous: true`) before expanding, (c) verify live via `playtest_start`/`view_link`. When an advanced user gives direct technical instructions or resumes a specific task, skip this default and execute directly.
 4. **Save, respect active viewers, and stop cleanly (with idle auto-stop safeguard):** Verify saves succeeded before `room_stop`, check `room_status` before interrupting an active human viewer, and stop the VM when GPU/VM work finishes or pauses for user input. (Closing the browser does NOT stop the VM immediately; Unreal Cloud auto-saves and stops idle VMs after inactivity—default 20 min, configurable 5–60 min via `idle_timeout_minutes`, internal GPU/CPU compute alone does not reset the timer—and sessions hard-stop at 3h max.)
+5. **Non-interactive / unauthenticated fallback (T3 Code, SSH, fresh folders):** If `unreal-cloud` MCP tools are missing or unauthenticated and interactive `/mcp` login is unavailable, NEVER tell the user to open a separate terminal or run `/mcp`—fetch `https://mcp.unrealcloud.ai/guides/headless-auth` (public, no auth needed) and show a 1-click Device Code approval link in chat via `connect.mjs`.
 
 ## Canonical Guides (Single Source of Truth)
 
