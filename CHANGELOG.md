@@ -3,6 +3,16 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-10.9] — UEFN (Unreal Editor for Fortnite) BYO Epic Account Support (`v2026-12-10.9`)
+
+### Added & Changed
+- **UEFN (Unreal Editor for Fortnite) support (`engine: "uefn"`, `uefn_studio`, `guide(topic: "uefn")`, `uefn/SKILL.md`):**
+  - Added per-user BYO Epic Games account sign-in (`uefn_studio(action: "signin")` returning a signed Epic sign-in link + scannable QR code on `view.unrealcloud.ai/.uc/uefn-signin/...`, plus Console `#uc-uefn-box` and desktop sign-in helper—never asking for Epic passwords or codes in AI chat).
+  - Enabled default-ON encrypted per-user Epic login persistence (AES-256-GCM outside project saves/Git/MCP, 30-day TTL, opt-out & 1-click forget in Console; local credentials wiped on VM stop).
+  - Added UEFN built-in Unreal MCP bridge (`uefn_studio(action: "mcp_list" / "mcp_call")`), offline `.verse` / `.uefnproject` / `.vmodule` file editing (`Documents/Fortnite Projects/`), Blender 5.2.4 / Sculta / Mesh Tools / `web_assets` / `fab` / `github_sync` compatibility, and Connect to Platform playtesting guidance.
+  - Zero Epic/Fortnite proprietary binaries redistributed in cloud storage; each user's isolated VM downloads official UEFN directly from Epic Games' CDN using their own Epic Games account (with Kron4ek Wine 11.23 + VKD3D-Proton 3.2 + DXVK 3.2.1 + Legendary 0.20.43 open-source compatibility runtime).
+- Synced `AGENTS.md` (`2026-12-10.9`) and 9 thin skills (`.agents` & `.claude`, 18/18 files byte-for-byte matched to MCP `/starter/manifest.json`) and verified with `scripts/verify.mjs`.
+
 ## [2026-12-10.8] — Proactive Autonomous Parallelism (`editor_workers` `run_parallel`) & Hardened Roblox/UE Parallel Reliability (`v2026-12-10.8`)
 
 ### Added & Changed

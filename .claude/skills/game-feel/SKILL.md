@@ -1,6 +1,6 @@
 ---
 name: game-feel
-description: Polish game feel and tactile feedback across Unreal Engine 5.9, Godot 4.7, Unity 6, and Roblox Studio without fixed genre molds—input responsiveness, easing/springs, hitstop/impact contrast, camera response, world-grounded VFX, reactive UI, synchronized audio, comfort/reduced-motion controls, and Before/After verification via scene_shot, room_record, and playtest_start (ゲームフィール / 手応え / ポリッシュ / 演出 / ヒットストップ / 操作感 / ビフォーアフター).
+description: Polish game feel and tactile feedback across Unreal Engine 5.9, Godot 4.7, Unity 6, Roblox Studio, and UEFN without fixed genre molds—input responsiveness, easing/springs, hitstop/impact contrast, camera response, world-grounded VFX, reactive UI, synchronized audio, comfort/reduced-motion controls, and Before/After verification via scene_shot, room_record, and playtest_start (ゲームフィール / 手応え / ポリッシュ / 演出 / ヒットストップ / 操作感 / ビフォーアフター).
 ---
 
 # Game Feel & Tactile Polish

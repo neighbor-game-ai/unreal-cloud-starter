@@ -1,6 +1,6 @@
 ---
 name: blender-modeling
-description: Create, visually preview, quantitatively audit, Cycles-bake, and export custom 3D props, architecture, vehicles, or cleaned/rigged meshes in headless Blender 5.2.4 via asset_prep (free offline without a GPU VM, or CUDA-accelerated in a running room). Use when modeling custom 3D assets in Blender/Python (bmesh, parts.json, modular scripts), inspecting inline 4-view quad renders (preview: true / preview_paths), checking cm bounds, floating part gaps in mm, and unpacked images (audit: true), baking procedural shaders to PBR textures for UE/Godot/Unity/Roblox Studio, or cleaning/rigging external 3D generator meshes (ブレンダー / モデリング / ベイク / 3Dモデル作成).
+description: Create, visually preview, quantitatively audit, Cycles-bake, and export custom 3D props, architecture, vehicles, or cleaned/rigged meshes in headless Blender 5.2.4 via asset_prep (free offline without a GPU VM, or CUDA-accelerated in a running room). Use when modeling custom 3D assets in Blender/Python (bmesh, parts.json, modular scripts), inspecting inline 4-view quad renders (preview: true / preview_paths), checking cm bounds, floating part gaps in mm, and unpacked images (audit: true), baking procedural shaders to PBR textures for UE/Godot/Unity/Roblox Studio/UEFN, or cleaning/rigging external 3D generator meshes (ブレンダー / モデリング / ベイク / 3Dモデル作成).
 ---
 
 # Blender 5.2.4 Headless 3D Modeling (`asset_prep`)

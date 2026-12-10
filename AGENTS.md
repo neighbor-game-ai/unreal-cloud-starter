@@ -1,6 +1,6 @@
 # AGENTS.md — Unreal Cloud Workspace Guide
 
-> Starter version: `2026-12-10.8` — see [CHANGELOG.md](./CHANGELOG.md) for what changed.
+> Live MCP version: `2026-12-10.9+8032f086` (guides `v2026-12-10.9`) — synced from `https://mcp.unrealcloud.ai/starter/manifest.json`.
 
 This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) via MCP (Streamable HTTP + OAuth 2.1).
 
@@ -15,45 +15,40 @@ This workspace connects to **Unreal Cloud** (`https://mcp.unrealcloud.ai/mcp`) v
 
 ## Canonical Guides (Single Source of Truth)
 
-All detailed workflows, UE 5.9 & Godot 4.7 guides/pitfalls, scripting/parallel recipes, asset pipeline rules, Unity BYOL & Roblox Studio flows, Web publishing, engine comparisons, and headless OAuth steps live in **one place** on the Unreal Cloud MCP server—do not duplicate them into this repository.
+All detailed workflows, UE 5.9 & Godot 4.7 guides/pitfalls, scripting/parallel recipes, asset pipeline rules, Unity BYOL, Roblox Studio & UEFN flows, Web publishing, engine comparisons, and headless OAuth steps live in **one place** on the Unreal Cloud MCP server—never duplicate them locally.
 
 Read only the topic matching your current task (free, instant, works offline without starting a VM):
 - **MCP tool:** `guide(topic: "<id>")` or search with `guide(query: "<keyword>")` (English / Japanese)
 - **MCP resource:** `unreal-cloud://guides/<id>`
 - **Public HTTP (no auth needed — browser or `curl`):** `https://mcp.unrealcloud.ai/guides/<id>` (append `.md` for raw Markdown)
 
-| Situation | Topic (`guide(topic: ...)`) | Public URL |
+| Topic | MCP Call (`guide(topic: ...)`) | Public URL |
 |---|---|---|
 | Guide directory | `index` | `https://mcp.unrealcloud.ai/guides` |
-| First-run new-game flow (gameplay mockup alignment → ready-to-use environments/characters/animations map → 1 focused scene in UE 5.9 / Godot 4.7 → real engine check, advanced-user bypass, idle auto-stop) | `first-run` | `https://mcp.unrealcloud.ai/guides/first-run` |
-| VM lifecycle, disconnect/idle auto-stop, 3h cap, long renders, live working disk vs 5 GB saves, visual-first craft (no molds), offline prep (`files_list`/`file_write`), 2–3 min stall recovery, GitHub LFS (`init_ue`/`init_godot`) | `workflow` | `https://mcp.unrealcloud.ai/guides/workflow` |
-| VM desktop Computer Use across UE 5.9 / Godot 4.7 / Unity 6 / Roblox Studio / Blender GUI / OS dialogs (`computer_use`, coordinate grid, window zoom, focus, pixel diff & clipboard) | `computer-use` | `https://mcp.unrealcloud.ai/guides/computer-use` |
-| Cloud playtesting on PC & smartphone (`playtest_start`, `view_link`, UE StartPIE & Godot F5 Play, built-in mobile Pad/Keyboard, no browser console) | `playtest` | `https://mcp.unrealcloud.ai/guides/playtest` |
-| Game feel, tactile feedback & Before/After polish (responsiveness, easing/springs, hitstop/impact, camera, world VFX, reactive UI, audio, comfort toggles; UE/Godot/Unity/Roblox + `scene_shot`/`room_record`/`playtest_start`) | `game-feel` | `https://mcp.unrealcloud.ai/guides/game-feel` |
-| Autonomous 1-VM parallel workers (`editor_workers` `run_parallel` / `start` + `worker_id` — UE 5.9 & Roblox Studio), decision matrix, OFPA/3-way merge & GUI toggle | `ue-parallel` | `https://mcp.unrealcloud.ai/guides/ue-parallel` |
-| UE 5.9 pitfalls (read-only maps, C++ reload after restart, rebuild freeze, heavy packs) | `ue-pitfalls` | `https://mcp.unrealcloud.ai/guides/ue-pitfalls` |
-| UE 5.9 fast toolsets, `scene_shot` in-camera lookdev & bookmarks, Blueprints, `editor_python`, C++ (`-Werror`) | `ue-scripting` | `https://mcp.unrealcloud.ai/guides/ue-scripting` |
-| UE 5.9 video & cinematic rendering (`ue_render`, Movie Render Queue, Lumen/HWRT, Path Tracer, 4K, EXR, `-RenderOffScreen` CLI, Blender 5.2.4 VSE H.264 MP4) | `ue-render` | `https://mcp.unrealcloud.ai/guides/ue-render` |
-| `web_assets` (KayKit / Polygonal Mind / Open Source Avatars / OpenGameArt / Poly Haven / ambientCG v3 / Openverse) & `fab` (`preview: true` + offline staging + `.mhpkg` + `unreal-engine` manifests + selective ZIP Range extraction), `sculta` (formerly `forma`), `hullyeah`, `bonedry`, `jolteon`, Blender `asset_prep` | `assets` | `https://mcp.unrealcloud.ai/guides/assets` |
-| Blender 5.2.4 headless 3D modeling (`asset_prep` with chunked inline Cycles `preview: true` 4-view quad sheet, `preview_paths`, quantitative `audit: true` incl. `unpacked_images`), modular `parts.json` + critic loop, 5.2.4 API traps, Cycles PBR baking & single-mesh engine export | `blender` | `https://mcp.unrealcloud.ai/guides/blender` |
-| MetaHuman Creator (`metahuman` opt-in), Fab `.mhpkg` packages, built-in presets & procedural workflows (PCG / Houdini) | `metahuman` | `https://mcp.unrealcloud.ai/guides/metahuman` |
-| Character animation: Pre-staged opt-in Game Animation Sample (`gasp` — 500+ anims, Motion Matching, traversal/parkour, deduplicated saves), Quaternius UAL 1/2 (CC0 via `web_assets`), Paragon 5,300+ (Fab selective ZIP), safe batched/headless retargeting & stall recovery (`editor_status` `active_python`/`recent_assets`), GitHub parkour licenses, MetaHuman retargeting, Mixamo BYO, Blender 5.2.4 keyframe→FBX & Cascadeur BYO | `animation` | `https://mcp.unrealcloud.ai/guides/animation` |
-| Godot 4.7 complete guide (offline `.gd`/`.tscn`/`.tres`, preserve `[editor_plugins]` `uc_editor_bridge`, `godot_editor` + `owner = root`, native `scene_shot` 2D/3D lookdev & `mode: "play"`, dedicated 8-vCPU `llvmpipe` & mobile WASD input tips, `res://WebAssets/`, `Skeleton3D`, WebGL2 `gl_compatibility` & `godot_export`) | `godot` | `https://mcp.unrealcloud.ai/guides/godot` |
-| Unity 6 BYOL (`unity_consent`, `unity_retry`, `unity_mcp`, `unity_build`) & legacy Godot quick pointer → `godot` | `godot-unity` | `https://mcp.unrealcloud.ai/guides/godot-unity` |
-| Roblox Studio (AI-displayed Quick Sign-in QR via `roblox_studio(action: "quick_signin")`, zero-popup Firefox OAuth, automatic default-ON Studio MCP `roblox_studio` incl. built-in `rbx-*` skills, `http_get` & `open_cloud_invoke`, autonomous 1-VM parallel headless workers via `editor_workers` `run_parallel`/`start`, why Quick connect / `roblox-studio-agent-plugin` / Script Sync are skipped by default, curated opt-in Roblox skills, BYO account & default-ON encrypted login persistence, persistent `Documents/Roblox Projects/`, offline `.rbxlx`/`.luau` edits, Linux Wine/DXVK compatibility disclosure) | `roblox` | `https://mcp.unrealcloud.ai/guides/roblox` |
-| Web export (`unreal_web_export` with `texture_formats: "bc" \| "astc" \| "both"`, `orientation`, `cook_dirs`, MCP startup/runtime logs / `godot_export` with `gl_compatibility`, `enable_mobile_vram`, `save_first`, COOP/COEP / `unity_build`) & `web_publish` (`action: "check"` + automatic UE & Godot mobile/cook checks on `play.unrealcloud.ai`) | `web-publish` | `https://mcp.unrealcloud.ai/guides/web-publish` |
-| Non-interactive / T3 Code / Headless / SSH OAuth (`connect.mjs` Device Code, auto-refreshing user-scope MCP bridge & `refresh_token`) | `headless-auth` | `https://mcp.unrealcloud.ai/guides/headless-auth` |
-| Choosing an engine & cloud VM hardware specs (UE 5.9 / Godot 4.7 / Unity 6 / Roblox Studio: GPU/VRAM, vCPU, RAM, multi-seat A16 specs incl. up to 4 isolated Roblox seats / 14 GiB per-seat RAM cap, concurrency & 3h session limits) | `engines` | `https://mcp.unrealcloud.ai/guides/engines` |
-| Sending detailed AI agent usage feedback & bug reports (`send_feedback`, consent-first; `user_goal`, `usage_workflow`, `friction_points`, `outcome` + auto-captured code-free/PII-free session usage snapshot) | `feedback` | `https://mcp.unrealcloud.ai/guides/feedback` |
+| First-Run Game Creation Flow (Gameplay Mockup -> One Focused Scene -> Real Engine Check) | `first-run` | `https://mcp.unrealcloud.ai/guides/first-run` |
+| Room Lifecycle, Disconnect/Idle Auto-Stop, Long Renders, Storage, Visual-First Craft & Stall Recovery | `workflow` | `https://mcp.unrealcloud.ai/guides/workflow` |
+| Cloud Playtesting (PC & Smartphone) & MCP-First Control | `playtest` | `https://mcp.unrealcloud.ai/guides/playtest` |
+| Game Feel, Tactile Feedback & Before/After Polish | `game-feel` | `https://mcp.unrealcloud.ai/guides/game-feel` |
+| Autonomous 1-VM Parallel Workers (editor_workers: UE 5.9 & Roblox Studio) & GUI Toggle | `ue-parallel` | `https://mcp.unrealcloud.ai/guides/ue-parallel` |
+| Unreal Engine 5.9 Known Pitfalls & Fixes | `ue-pitfalls` | `https://mcp.unrealcloud.ai/guides/ue-pitfalls` |
+| UE 5.9 Blueprints, Editor Python, Fast Toolsets, C++ & Visual Verification | `ue-scripting` | `https://mcp.unrealcloud.ai/guides/ue-scripting` |
+| UE 5.9 Video & Cinematic Rendering (Movie Render Queue, Lumen, Path Tracer, 4K, EXR & MP4) | `ue-render` | `https://mcp.unrealcloud.ai/guides/ue-render` |
+| 3D Assets, Textures, Audio & Pre-Processing (web_assets, fab, sculta, Blender) | `assets` | `https://mcp.unrealcloud.ai/guides/assets` |
+| Blender 5.2.4 Headless 3D Modeling, Visual Preview, Audit & PBR Baking (asset_prep) | `blender` | `https://mcp.unrealcloud.ai/guides/blender` |
+| MetaHuman Creator, Fab .mhpkg Packages & Procedural Workflows (PCG / Houdini) | `metahuman` | `https://mcp.unrealcloud.ai/guides/metahuman` |
+| Character Animation: Game Animation Sample, Quaternius UAL 1/2 (CC0), Paragon 5,300+ (Fab), MetaHuman, Mixamo, Blender, Cascadeur & GitHub Parkour | `animation` | `https://mcp.unrealcloud.ai/guides/animation` |
+| Godot 4.7 Complete Guide (Offline Text Edits, godot_editor, scene_shot, Assets, Pitfalls & Web Export) | `godot` | `https://mcp.unrealcloud.ai/guides/godot` |
+| Unity 6 (BYOL) & Godot 4.7 Quick Reference | `godot-unity` | `https://mcp.unrealcloud.ai/guides/godot-unity` |
+| Roblox Studio (BYO Account, Auto-Enabled Studio MCP, Parallel Headless Workers & Compatibility) | `roblox` | `https://mcp.unrealcloud.ai/guides/roblox` |
+| UEFN / Unreal Editor for Fortnite (BYO Epic Account, Built-In UEFN MCP, Verse & Compatibility) | `uefn` | `https://mcp.unrealcloud.ai/guides/uefn` |
+| Web Export & Public Playable Links (web_publish) | `web-publish` | `https://mcp.unrealcloud.ai/guides/web-publish` |
+| Non-Interactive / T3 Code / Headless / SSH OAuth (Device Code, connect.mjs & refresh_token) | `headless-auth` | `https://mcp.unrealcloud.ai/guides/headless-auth` |
+| Choosing an Engine, Cloud VM Hardware Specs & Optional Starter Repository | `engines` | `https://mcp.unrealcloud.ai/guides/engines` |
+| Sending Detailed AI Agent Feedback & Usage Reports (send_feedback) | `feedback` | `https://mcp.unrealcloud.ai/guides/feedback` |
+| VM Desktop Computer Use (Observe -> Ground -> Act -> Verify) | `computer-use` | `https://mcp.unrealcloud.ai/guides/computer-use` |
 
-## Automatic Updates & Optional Workspace Files
+## Automatic Updates
 
-- **Live MCP updates (always current):** Unreal Cloud updates its MCP tools, server instructions, and canonical guides continuously on the server (with live `list_changed` notifications for open sessions and live `ETag` revalidation). Always trust live `guide(...)` output over any older local file.
-- **Auto-updating local skills & AGENTS.md:** `node scripts/install-global.mjs` (or standalone `curl -fsSL https://mcp.unrealcloud.ai/starter/sync.mjs -o ~/.unreal-cloud-starter/sync.mjs && node ~/.unreal-cloud-starter/sync.mjs --install-hooks`) installs the thin skill triggers and registers a fast, non-blocking `SessionStart` sync hook (Claude Code, Cursor, Gemini CLI) that automatically checks `https://mcp.unrealcloud.ai/starter/manifest.json` via `ETag` and refreshes managed skills & `AGENTS.md`. Run `node ~/.unreal-cloud-starter/sync.mjs` (or `--status`) anytime in any client (including Codex CLI) to refresh immediately.
-- **Optional local scratchpads:** `docs/GAME.md`, `docs/TASKS.md`, `docs/PROMPTS.md` (use or delete freely). Delete any skill or doc you do not want; the MCP connection and `AGENTS.md` work independently.
-
-### On-Demand External Skills (Curated & Consent-First)
-
-Third-party skills (e.g., `sakurai`, `unreal-best-practices`, `unreal-gas`, `unreal-pcg-python`, `roblox-dev-skill`, `roblox-brain`, `roblox-skills`, `meshy-3d-generation`, `tripo-studio-mcp`) are **referenced, not bundled**, in `docs/skills-catalog.json` (see `docs/ECOSYSTEM.md`).
-- **Never auto-install silently**, and never pull arbitrary skills outside `docs/skills-catalog.json`.
-- When a cataloged skill matches the user's request, check `node scripts/install-skill.mjs --list` (offline), propose it with repo/license/install path, wait for explicit approval, then run `node scripts/install-skill.mjs <id>` and read the printed `SKILL.md`. (For Roblox community packs, pick **one** pack—`roblox-brain` and `roblox-skills` share 13 skill folder names—and map Studio MCP calls to `roblox_studio(action: "mcp_call")`.)
+- **Live MCP updates:** Unreal Cloud updates its tools, instructions, and guides continuously on the server (including live `list_changed` notifications for open sessions). Always trust the live MCP `guide(...)` output over any older local copy.
+- **Local skills & AGENTS.md auto-sync:** Global installs (`node scripts/install-global.mjs` or `~/.unreal-cloud-starter/sync.mjs --install-hooks`) register a fast, non-blocking `SessionStart` sync hook (Claude Code, Cursor, Gemini CLI) that checks `https://mcp.unrealcloud.ai/starter/manifest.json` via `ETag` and refreshes managed skills & `AGENTS.md` automatically. Run `node ~/.unreal-cloud-starter/sync.mjs` (or `--status`) anytime in any client (including Codex CLI) to refresh immediately.
+- **Optional starter repository:** https://github.com/neighbor-game-ai/unreal-cloud-starter (use or delete local scratchpads/skills freely; the MCP connection works independently).

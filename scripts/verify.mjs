@@ -275,7 +275,7 @@ const bundledSkillNames = readdirSync(join(ROOT, ".agents/skills"))
       existsSync(join(legacyDir, ".unreal-cloud-managed")),
       "install-global.mjs did not upgrade and mark a legacy unreal-cloud-starter skill"
     );
-    check(bundledSkillNames.length === 8, `Expected 8 bundled skills, got ${bundledSkillNames.length}`);
+    check(bundledSkillNames.length === 9, `Expected 9 bundled skills, got ${bundledSkillNames.length}`);
     for (const t of [".claude", ".agents", ".codex", ".gemini", ".cursor"]) {
       for (const reqSkill of bundledSkillNames) {
         // .claude/skills/asset-pipeline was seeded as an unmanaged third-party skill above

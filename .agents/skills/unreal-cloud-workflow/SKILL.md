@@ -13,7 +13,7 @@ All Unreal Cloud guides are maintained in one place on the Unreal Cloud MCP serv
 - **Cloud playtesting on PC & smartphone (`playtest_start`, `view_link`, UE StartPIE & Godot F5 Play, MCP-first):** call `guide(topic: "playtest")` or read `unreal-cloud://guides/playtest` ([web / raw](https://mcp.unrealcloud.ai/guides/playtest))
 - **Web export & public playable URLs (`web_publish`):** call `guide(topic: "web-publish")` or read `unreal-cloud://guides/web-publish` ([web / raw](https://mcp.unrealcloud.ai/guides/web-publish))
 - **Non-interactive / T3 Code / Headless / SSH OAuth (`connect.mjs` Device Code, auto-refreshing user-scope MCP bridge & `refresh_token`):** call `guide(topic: "headless-auth")` or read `unreal-cloud://guides/headless-auth` ([web / raw](https://mcp.unrealcloud.ai/guides/headless-auth))
-- **Choosing an engine & cloud VM hardware specs (UE 5.9 / Godot 4.7 / Unity 6 / Roblox Studio):** call `guide(topic: "engines")` or read `unreal-cloud://guides/engines` ([web / raw](https://mcp.unrealcloud.ai/guides/engines))
+- **Choosing an engine & cloud VM hardware specs (UE 5.9 / Godot 4.7 / Unity 6 / Roblox Studio / UEFN):** call `guide(topic: "engines")` or read `unreal-cloud://guides/engines` ([web / raw](https://mcp.unrealcloud.ai/guides/engines))
 - **Sending detailed usage feedback & bug reports (`send_feedback`):** call `guide(topic: "feedback")` or read `unreal-cloud://guides/feedback` ([web / raw](https://mcp.unrealcloud.ai/guides/feedback))
 
 You can also search across all topics with `guide(query: "<keyword>")` (English or Japanese).
