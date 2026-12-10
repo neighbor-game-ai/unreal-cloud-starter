@@ -2,7 +2,7 @@
 
 [English README](./README.md)
 
-**[Unreal Cloud](https://unrealcloud.ai/)**（`https://mcp.unrealcloud.ai/mcp`）を使って **Unreal Engine 5.9**・**Godot 4.7**・**Unity 6（BYOL）**・**Roblox Studio（自分のアカウント）** のゲームを **Claude Code**・**Codex CLI**・**Cursor**・**Gemini CLI** からすぐ作り始めるためのオープンソース雛形リポジトリです。ローカルにゲームエンジンをインストールする必要はありません。
+**[Unreal Cloud](https://unrealcloud.ai/)**（`https://mcp.unrealcloud.ai/mcp`）を使って **Unreal Engine 5.9**・**Godot 4.7**・**Unity 6（BYOL）**・**Roblox Studio（自分のアカウント）** のゲームを **Claude Code**・**OpenCode**・**Codex CLI**・**Cursor**・**Gemini CLI** からすぐ作り始めるためのオープンソース雛形リポジトリです。ローカルにゲームエンジンをインストールする必要はありません。
 
 > **Godot 4.7 で作りたい方へ：** Godot は専用の高速 8-vCPU ルームでファーストクラス対応しています（オフライン `.gd`/`.tscn`/`.tres` 編集・全機能 `godot_editor`・ネイティブ `scene_shot`・`playtest_start` 自動再生・高速 WebGL2 `godot_export`）。まず `guide(topic: "godot")`（[Web / raw](https://mcp.unrealcloud.ai/guides/godot)）または [Godot 用プロンプト例](./docs/PROMPTS.md#6-godot-47-workflows-offline-prep-lookdev-playtest--fast-web-export) をご覧ください。
 
@@ -19,9 +19,10 @@
 | `.mcp.json` | Claude Code 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`・Streamable HTTP + OAuth 2.1） |
 | `.codex/config.toml` | Codex CLI 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`） |
 | `.cursor/mcp.json` | Cursor 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`） |
+| `opencode.json` | OpenCode 用 MCP 設定（`https://mcp.unrealcloud.ai/mcp`） |
 | `AGENTS.md` | 各エージェント共通の基本ルールと、Unreal Cloud MCP 正本ガイドへの参照表 |
 | `CLAUDE.md` / `GEMINI.md` | 各エージェント用の入口（`AGENTS.md` を読み込み） |
-| `.claude/skills/`・`.agents/skills/` | Unreal Cloud MCP の最新 `guide` トピックへ誘導する 8 つの軽量 Skill トリガー（文書の二重持ちなし） |
+| `.claude/skills/`・`.agents/skills/` | Unreal Cloud MCP の最新 `guide` トピックへ誘導する 9 つの軽量 Skill トリガー（文書の二重持ちなし） |
 | `docs/GAME.md`・`docs/TASKS.md` | 任意の自由メモ＆タスクチェックリスト |
 | `docs/PROMPTS.md` | そのまま貼って使えるサンプルプロンプト集 |
 | `docs/ECOSYSTEM.md`・`docs/skills-catalog.json` | 外部 3D アセット系 MCP とオンデマンド導入できるコミュニティ Skills カタログ（`scripts/install-skill.mjs`） |
@@ -36,6 +37,7 @@
 1. **[app.unrealcloud.ai](https://app.unrealcloud.ai/)** にログインできる Unreal Cloud アカウント（招待コードをお持ちでない方は [unrealcloud.ai](https://unrealcloud.ai/) の待ちリストからご登録ください）。
 2. 以下のいずれかの AI ツール：
    - [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
+   - [OpenCode](https://opencode.ai/)
    - [OpenAI Codex CLI](https://github.com/openai/codex)
    - [Cursor](https://cursor.com/)（または Streamable HTTP + OAuth 2.1 対応の MCP クライアント）
 
@@ -121,7 +123,7 @@ node scripts/install-global.mjs
 mkdir -p ~/.unreal-cloud-starter && curl -fsSL https://mcp.unrealcloud.ai/starter/sync.mjs -o ~/.unreal-cloud-starter/sync.mjs && node ~/.unreal-cloud-starter/sync.mjs --install-hooks
 ```
 
-`https://mcp.unrealcloud.ai/starter/manifest.json` から最新の Skills と `AGENTS.md` を SHA-256 検証付きで取得し（オフライン時はローカルへ自動フォールバック）、検出されたユーザー領域（`~/.claude/skills/`・`~/.agents/skills/`・`~/.codex/skills/`・`~/.gemini/skills/`・`~/.cursor/skills/`）と `~/.unreal-cloud-starter/` に配置します。あわせて Claude Code・Cursor・Gemini CLI の `SessionStart` 自動同期フック（非ブロッキング・ETag 差分確認・`--no-auto-update` で無効化可）も登録されるため、MCP のアップデート後も手元が古いまま残りません。Codex CLI など他クライアントでも `node ~/.unreal-cloud-starter/sync.mjs`（または `--status`）でいつでも即時更新できます。`claude mcp add --transport http unreal-cloud https://mcp.unrealcloud.ai/mcp` や `codex mcp add unreal-cloud --url https://mcp.unrealcloud.ai/mcp` と組み合わせると、どのフォルダからでもすぐ使えます。
+`https://mcp.unrealcloud.ai/starter/manifest.json` から最新の Skills と `AGENTS.md` を SHA-256 検証付きで取得し（オフライン時はローカルへ自動フォールバック）、検出されたユーザー領域（`~/.claude/skills/`・`~/.agents/skills/`・`~/.codex/skills/`・`~/.gemini/skills/`・`~/.cursor/skills/`）と `~/.unreal-cloud-starter/` に配置します。あわせて Claude Code・Cursor・Gemini CLI の `SessionStart` 自動同期フック（非ブロッキング・ETag 差分確認・`--no-auto-update` で無効化可）も登録されるため、MCP のアップデート後も手元が古いまま残りません。Codex CLI など他クライアントでも `node ~/.unreal-cloud-starter/sync.mjs`（または `--status`）でいつでも即時更新できます。`claude mcp add -s user --transport http unreal-cloud https://mcp.unrealcloud.ai/mcp` や `codex mcp add unreal-cloud --url https://mcp.unrealcloud.ai/mcp` と組み合わせると、どのフォルダからでもすぐ使えます。
 
 ### ブラウザ認可が使えない環境（SSH / リモート / コンテナ）
 

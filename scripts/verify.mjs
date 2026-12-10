@@ -5,14 +5,14 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 import { checkConflicts, copyFilteredDir, SKILL_MARKER } from "./install-skill.mjs";
 import { getEnvPaths, isManagedSkillDir, resolveTargets } from "./sync-global.mjs";
 
 const execFileAsync = promisify(execFile);
 
-const ROOT = resolve(new URL("..", import.meta.url).pathname);
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const errors = [];
 
 function check(cond, msg) {
@@ -816,10 +816,15 @@ const bundledSkillNames = readdirSync(join(ROOT, ".agents/skills"))
     check(removeDryOut.includes("No files were removed"), "install-global.mjs --remove --dry-run did not confirm no files removed");
     check(existsSync(join(tmpHome, ".unreal-cloud-starter")), "install-global.mjs --remove --dry-run deleted files");
 
+    // Seed a broken symlink inside skills dir to prove install-global.mjs --remove handles dangling links gracefully
+    const brokenSymlink = join(tmpHome, ".claude", "skills", "broken-symlink-skill");
+    symlinkSync(join(tmpHome, "nonexistent-symlink-target"), brokenSymlink);
+
     execFileSync(process.execPath, [join(ROOT, "scripts/install-global.mjs"), "--remove", "--target", "all"], {
       env,
       stdio: ["ignore", "pipe", "pipe"],
     });
+    rmSync(brokenSymlink, { force: true });
     check(
       !existsSync(join(tmpHome, ".unreal-cloud-starter")),
       "install-global.mjs --remove did not clean up .unreal-cloud-starter"
@@ -876,19 +881,35 @@ const bundledSkillNames = readdirSync(join(ROOT, ".agents/skills"))
   }
 }
 
-// 4. Verify trademark & non-affiliation notices and bundled skill listing in README.md and README.ja.md
+// 4. Verify trademark & non-affiliation notices, MCP config table, and bundled skill listing in README.md and README.ja.md
+const PROJECT_MCP_CONFIGS = [".mcp.json", ".codex/config.toml", ".cursor/mcp.json", "opencode.json"];
 for (const readme of ["README.md", "README.ja.md"]) {
   const txt = readFileSync(join(ROOT, readme), "utf8");
-  for (const req of ["Epic Games, Inc.", "Godot Foundation", "Unity Technologies", "Roblox Corporation", "Blender Foundation", "NEIGHBOR"]) {
-    check(txt.includes(req), `${readme}: missing required notice term "${req}"`);
+  for (const req of ["Epic Games, Inc.", "Godot Foundation", "Unity Technologies", "Roblox Corporation", "Blender Foundation", "NEIGHBOR", "OpenCode"]) {
+    check(txt.includes(req), `${readme}: missing required notice/client term "${req}"`);
   }
   check(
     txt.includes("not affiliated with or endorsed by") || txt.includes("公式・提携サービスではありません"),
     `${readme}: missing non-affiliation statement`
   );
+  for (const cfg of PROJECT_MCP_CONFIGS) {
+    check(txt.includes(`| \`${cfg}\` |`), `${readme}: What's Included table missing project MCP config "${cfg}"`);
+  }
   for (const skillName of bundledSkillNames) {
     check(txt.includes(`\`${skillName}\``), `${readme}: missing bundled skill "${skillName}"`);
   }
+}
+
+// 4b. Static guards on docs/PROMPTS.md and scripts/*.mjs
+check(
+  !readFileSync(join(ROOT, "docs/PROMPTS.md"), "utf8").includes("Enable Studio as MCP server"),
+  'docs/PROMPTS.md: obsolete manual "Enable Studio as MCP server" instruction must not reappear'
+);
+const BANNED_URL_PATHNAME_RE = new RegExp("new\\s+URL\\([^)]*import\\.meta\\.url[^)]*\\)\\.pathname");
+for (const entry of readdirSync(join(ROOT, "scripts"))) {
+  if (!entry.endsWith(".mjs")) continue;
+  const content = readFileSync(join(ROOT, "scripts", entry), "utf8");
+  check(!BANNED_URL_PATHNAME_RE.test(content), `scripts/${entry}: use fileURLToPath(import.meta.url) instead of URL.pathname`);
 }
 
 // 5. Scan all tracked text files for accidental secrets, removed template refs, and hardcoded pricing
@@ -898,6 +919,7 @@ const FORBIDDEN_PATTERNS = [
   { name: "hardcoded price", re: /\$\d+(?:\.\d+)?\s*(?:\/hr|\/hour|\/min|per\s+hour|per\s+minute)\b/i },
   { name: "forbidden internal brand", re: /\bkumo(?:deck)?\b/i },
   { name: "stale local doc reference", re: /\b(AUTH_HEADLESS|CHOOSING_AN_ENGINE)\.md\b/ },
+  { name: "claude mcp add missing -s user", re: /claude mcp add\s+--transport\s+http\s+unreal-cloud\b/ },
 ];
 
 function walkAll(dir) {

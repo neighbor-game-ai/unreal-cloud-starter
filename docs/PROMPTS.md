@@ -135,10 +135,10 @@ Copy and paste any of these into Claude Code, Codex, or Cursor after connecting 
 ## 7b. Roblox Studio Quick Start (BYO Account & Studio MCP)
 
 **English:**
-> Read `guide(topic: "roblox")`, create a Roblox project called `RobloxProto`, and start a Roblox Studio room. Share a `view_link` so I can sign in with my own Roblox account and turn on "Enable Studio as MCP server", then list available tools via `roblox_studio(action: "mcp_list")`.
+> Read `guide(topic: "roblox")`, create a Roblox project called `RobloxProto`, and start a Roblox Studio room. Show me a Quick Sign-in QR code via `roblox_studio(action: "quick_signin")` (or share a `view_link`) so I can sign in with my own Roblox account—Studio MCP is auto-enabled—then list available tools via `roblox_studio(action: "mcp_list")`.
 
 **日本語:**
-> `guide(topic: "roblox")` を確認してから `RobloxProto` という Roblox プロジェクトを作って Roblox Studio の部屋を起動して。自分の Roblox アカウントでサインインして「Enable Studio as MCP server」を有効にできるよう `view_link` を渡して、準備できたら `roblox_studio(action: "mcp_list")` で使えるツール一覧を確認して。
+> `guide(topic: "roblox")` を確認してから `RobloxProto` という Roblox プロジェクトを作って Roblox Studio の部屋を起動して。自分の Roblox アカウントでサインインできるよう `roblox_studio(action: "quick_signin")` の QR コード（または `view_link`）を案内して、自動有効化される Studio MCP が準備できたら `roblox_studio(action: "mcp_list")` で使えるツール一覧を確認して。
 
 ---
 

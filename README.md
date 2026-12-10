@@ -2,7 +2,7 @@
 
 [日本語版 README はこちら (README.ja.md)](./README.ja.md)
 
-An open-source starter template for building **Unreal Engine 5.9**, **Godot 4.7**, **Unity 6 (BYOL)**, and **Roblox Studio (BYO account)** games on **[Unreal Cloud](https://unrealcloud.ai/)** (`https://mcp.unrealcloud.ai/mcp`) with **Claude Code**, **Codex CLI**, **Cursor**, and **Gemini CLI**—zero local game-engine installation required.
+An open-source starter template for building **Unreal Engine 5.9**, **Godot 4.7**, **Unity 6 (BYOL)**, and **Roblox Studio (BYO account)** games on **[Unreal Cloud](https://unrealcloud.ai/)** (`https://mcp.unrealcloud.ai/mcp`) with **Claude Code**, **OpenCode**, **Codex CLI**, **Cursor**, and **Gemini CLI**—zero local game-engine installation required.
 
 > **Building with Godot 4.7?** Godot is a first-class citizen on fast dedicated 8-vCPU rooms (offline `.gd`/`.tscn`/`.tres`, full `godot_editor`, native `scene_shot`, auto-Play `playtest_start`, and instant WebGL2 `godot_export`)—jump straight to `guide(topic: "godot")` ([web / raw](https://mcp.unrealcloud.ai/guides/godot)) or [Godot starter prompts](./docs/PROMPTS.md#6-godot-47-workflows-offline-prep-lookdev-playtest--fast-web-export).
 
@@ -19,9 +19,10 @@ New to AI game dev or Unreal Cloud? Read **[START_HERE.md](./START_HERE.md)** fi
 | `.mcp.json` | Claude Code project MCP config (`https://mcp.unrealcloud.ai/mcp`, Streamable HTTP + OAuth 2.1) |
 | `.codex/config.toml` | Codex CLI project MCP config (`https://mcp.unrealcloud.ai/mcp`) |
 | `.cursor/mcp.json` | Cursor project MCP config (`https://mcp.unrealcloud.ai/mcp`) |
+| `opencode.json` | OpenCode project MCP config (`https://mcp.unrealcloud.ai/mcp`) |
 | `AGENTS.md` | Shared baseline rules and routing table to canonical Unreal Cloud MCP guides |
 | `CLAUDE.md` / `GEMINI.md` | Agent entry points importing `AGENTS.md` |
-| `.claude/skills/` & `.agents/skills/` | 8 lightweight skill triggers that route straight to Unreal Cloud's live MCP `guide` topics (zero duplicated docs) |
+| `.claude/skills/` & `.agents/skills/` | 9 lightweight skill triggers that route straight to Unreal Cloud's live MCP `guide` topics (zero duplicated docs) |
 | `docs/GAME.md` & `docs/TASKS.md` | Optional freeform project notes and task checklist |
 | `docs/PROMPTS.md` | Copy-paste starter prompts for common tasks |
 | `docs/ECOSYSTEM.md` & `docs/skills-catalog.json` | Curated opt-in catalog of external 3D MCPs and on-demand community skills (`scripts/install-skill.mjs`) |
@@ -36,6 +37,7 @@ New to AI game dev or Unreal Cloud? Read **[START_HERE.md](./START_HERE.md)** fi
 1. An **Unreal Cloud** account with access to [app.unrealcloud.ai](https://app.unrealcloud.ai/) (join the waitlist at [unrealcloud.ai](https://unrealcloud.ai/) if you do not have an invite yet).
 2. One of:
    - [Claude Code](https://docs.anthropic.com/en/docs/claude-code)
+   - [OpenCode](https://opencode.ai/)
    - [OpenAI Codex CLI](https://github.com/openai/codex)
    - [Cursor](https://cursor.com/) (or any MCP client supporting Streamable HTTP + OAuth 2.1)
 
@@ -121,7 +123,7 @@ Or install globally **without cloning this repository**:
 mkdir -p ~/.unreal-cloud-starter && curl -fsSL https://mcp.unrealcloud.ai/starter/sync.mjs -o ~/.unreal-cloud-starter/sync.mjs && node ~/.unreal-cloud-starter/sync.mjs --install-hooks
 ```
 
-This fetches the latest canonical skills and `AGENTS.md` from `https://mcp.unrealcloud.ai/starter/manifest.json` (with SHA-256 verification and automatic local fallback when offline), installs them into your detected user-level skill folders (`~/.claude/skills/`, `~/.agents/skills/`, `~/.codex/skills/`, `~/.gemini/skills/`, `~/.cursor/skills/`), saves `AGENTS.md` and `sync.mjs` to `~/.unreal-cloud-starter/`, and registers a fast, non-blocking `SessionStart` sync hook (Claude Code, Cursor, Gemini CLI; opt out with `--no-auto-update`). Run `node ~/.unreal-cloud-starter/sync.mjs` (or `--status`) anytime in Codex CLI or any other client to refresh immediately. Combine with `claude mcp add --transport http unreal-cloud https://mcp.unrealcloud.ai/mcp` or `codex mcp add unreal-cloud --url https://mcp.unrealcloud.ai/mcp`.
+This fetches the latest canonical skills and `AGENTS.md` from `https://mcp.unrealcloud.ai/starter/manifest.json` (with SHA-256 verification and automatic local fallback when offline), installs them into your detected user-level skill folders (`~/.claude/skills/`, `~/.agents/skills/`, `~/.codex/skills/`, `~/.gemini/skills/`, `~/.cursor/skills/`), saves `AGENTS.md` and `sync.mjs` to `~/.unreal-cloud-starter/`, and registers a fast, non-blocking `SessionStart` sync hook (Claude Code, Cursor, Gemini CLI; opt out with `--no-auto-update`). Run `node ~/.unreal-cloud-starter/sync.mjs` (or `--status`) anytime in Codex CLI or any other client to refresh immediately. Combine with `claude mcp add -s user --transport http unreal-cloud https://mcp.unrealcloud.ai/mcp` or `codex mcp add unreal-cloud --url https://mcp.unrealcloud.ai/mcp`.
 
 ### Headless / SSH / No-Browser Environments
 
@@ -157,7 +159,7 @@ Not sure what to ask first? See **[docs/PROMPTS.md](./docs/PROMPTS.md)** for rea
 node scripts/verify.mjs
 ```
 
-Validates `.mcp.json`, `.cursor/mcp.json`, `.codex/config.toml`, skill frontmatter, and ensures `.claude/skills/` and `.agents/skills/` remain in sync.
+Validates `.mcp.json`, `.cursor/mcp.json`, `.codex/config.toml`, `opencode.json`, skill frontmatter, and ensures `.claude/skills/` and `.agents/skills/` remain in sync.
 
 ## License & Legal
 

@@ -6,7 +6,7 @@
  *
  * Zero npm dependencies; works on macOS, Linux, and Windows (Node 18+).
  */
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -63,7 +63,7 @@ function listBundledSkills() {
 function readStarterVersion() {
   try {
     const agents = readFileSync(join(ROOT, "AGENTS.md"), "utf8");
-    const m = agents.match(/Starter version:\s*`([^`]+)`/);
+    const m = agents.match(/(?:Starter|Live MCP) version:\s*`([^`]+)`/);
     return m ? m[1] : "unknown";
   } catch {
     return "unknown";
@@ -193,7 +193,7 @@ Manual refresh / status anytime (works in Codex CLI, Cursor, Claude Code, Gemini
 
 Optional next steps:
   1. Register the Unreal Cloud MCP server globally (if not already added):
-     - Claude Code: claude mcp add --transport http unreal-cloud https://mcp.unrealcloud.ai/mcp
+     - Claude Code: claude mcp add -s user --transport http unreal-cloud https://mcp.unrealcloud.ai/mcp
      - Codex CLI:   codex mcp add unreal-cloud --url https://mcp.unrealcloud.ai/mcp && codex mcp login unreal-cloud
   2. To also load the shared rules globally in every session, add this line to ${join(paths.targets.claude.detectDir, "CLAUDE.md")} or ~/.gemini/GEMINI.md:
      @${join(paths.globalGuideDir, "AGENTS.md")}`);
@@ -206,8 +206,12 @@ function removeGlobal(targets, { dryRun, force }, paths) {
     if (!existsSync(dir)) continue;
     for (const entry of readdirSync(dir)) {
       const full = join(dir, entry);
-      if (statSync(full).isDirectory() && existsSync(join(full, MARKER_FILENAME))) {
-        skills.add(entry);
+      try {
+        if (lstatSync(full).isDirectory() && existsSync(join(full, MARKER_FILENAME))) {
+          skills.add(entry);
+        }
+      } catch {
+        // Ignore broken symlinks or entries disappearing mid-scan
       }
     }
   }
