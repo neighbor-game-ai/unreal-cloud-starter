@@ -78,7 +78,28 @@ codex mcp add itemsmith --url https://game-assets.realisticragdollengine.com/mcp
 
 ---
 
-## 4. Game Design & Game-Feel Skills (Built-In First-Party vs. Opt-In External)
+## 4. Roblox Studio Skills & Official Local Plugin
+
+> **Built-In First-Party Studio `rbx-*` Skills (No External Install Needed):** Roblox Studio already exposes **18+ first-party skills** (`list_roblox_skills` / `get_roblox_skill`, or `list_skills` / `skill` — covering `rbx-debug`, `rbx-perf-profiling`, `rbx-scene-analysis`, `rbx-unit-test`, `rbx-docs-search`, `rbx-device-simulator-lua`, `rbx-open-cloud-usage`, `rbx-permissions`, `rbx-import-asset`, `rbx-ugc-validation`, `rbx-configs-experimentation`, `rbx-convert-to-streaming`) plus live Roblox documentation search (`http_get`). On Unreal Cloud, call them directly through `roblox_studio(session_id, action: "mcp_call", ...)` without installing anything extra.
+
+> **Skip `Quick connect`, `Roblox/roblox-studio-agent-plugin`, and Script Sync by default on Unreal Cloud:**
+> - **Studio Quick connect & `Roblox/roblox-studio-agent-plugin`:** Both target a **local** macOS/Windows Roblox Studio via local stdio (`mcp.bat` / `StudioMCP`). On Unreal Cloud, Studio runs inside the cloud GPU VM and your AI already drives it via `roblox_studio(action: "mcp_list" / "mcp_call")` over `https://mcp.unrealcloud.ai/mcp`—installing the local-only plugin tries to install a local Studio and can create duplicate/failing MCP entries.
+> - **Script Sync (`Explorer → Script Sync → Sync with Directory…`):** Not needed for AI development on Unreal Cloud, because Studio MCP (`script_read`, `multi_edit`, `execute_luau`, `save_place`) edits scripts directly in the DataModel (including `StarterGui`, `StarterPack`, and scripts with Attributes/Tags that Script Sync ignores). Only opt into Script Sync inside the cloud VM if you specifically want file-level `.luau` Git diffs via `github_sync` (see `guide(topic: "roblox")`).
+
+If you want deeper Luau / anti-exploit / DataStore / engine-trap knowledge in your AI client, **pick ONE** curated MIT-licensed Roblox skill pack below (do **not** install `roblox-brain` and `roblox-skills` together—they share 13 identical skill folder names such as `roblox-luau`, `roblox-networking`, `roblox-security`, and `roblox-studio-mcp`):
+
+| Repository | License | Structure | Notes for Unreal Cloud Users |
+|---|---|---|---|
+| [MSayib/roblox-dev-skill](https://github.com/MSayib/roblox-dev-skill) | MIT | 1 single `SKILL.md` router + 20 `references/*.md` | **Cleanest single-skill option** (no 23-skill clutter); version-stamped against recent Studio/Luau API dumps, 41 Studio MCP tools, and 18 `rbx-*` skills. Install: `node scripts/install-skill.mjs roblox-dev-skill`. |
+| [TabooHarmony/roblox-brain](https://github.com/TabooHarmony/roblox-brain) | MIT | 23 short trap-focused skills in 4 libraries (`core`, `gameplay`, `design`, `tools`) | Great for modular on-demand loading by topic. Install all or a subset: `node scripts/install-skill.mjs roblox-brain [--subset core \| --skill roblox-luau]` (or upstream `npx skills add TabooHarmony/roblox-brain`). |
+| [EL4CTEO/roblox-skills](https://github.com/EL4CTEO/roblox-skills) | MIT | 23 modular skills + 25 `references/*.md` | Strong coverage of code review, teleport/matchmaking, cloud test runners, TextChat, Open Cloud webhooks, and CI tooling. Install: `node scripts/install-skill.mjs roblox-skills [--skill roblox-code-review]` (or upstream `npx skills add EL4CTEO/roblox-skills`). |
+| [Roblox/roblox-studio-agent-plugin](https://github.com/Roblox/roblox-studio-agent-plugin) | MIT | Official Roblox local setup plugin for Claude / ChatGPT / Codex (`requires_local_executor: true`) | **Not needed on Unreal Cloud** (installs/connects a **local** macOS/Windows Roblox Studio). Useful only if you also run Roblox Studio locally on your own computer. |
+
+> **Using external Roblox skills with Unreal Cloud:** Community Roblox skills assume a local `Roblox_Studio` stdio MCP server (`mcp__Roblox_Studio__*`). When connected to Unreal Cloud, map every Studio MCP tool call (`list_roblox_studios`, `get_studio_state`, `script_read`, `multi_edit`, `execute_luau`, `open_cloud_invoke`, etc.) to **`roblox_studio(session_id, action: "mcp_call", tool: "<tool>", arguments: {...})`** and skip local Quick connect / `mcp.bat` setup steps.
+
+---
+
+## 5. Game Design & Game-Feel Skills (Built-In First-Party vs. Opt-In External)
 
 > **Built-In First-Party `game-feel` Skill (No External Install Needed):** Unreal Cloud already includes its own original MIT-licensed **`game-feel`** skill (`.agents/skills/game-feel/SKILL.md` / `.claude/skills/game-feel/SKILL.md`) and canonical **`guide(topic: "game-feel")`** (`https://mcp.unrealcloud.ai/guides/game-feel`) covering mold-free input responsiveness, easing/springs, hitstop/impact contrast, camera choreography, world-grounded VFX, reactive UI, synchronized CC0 audio, comfort/reduced-motion controls, and Before/After verification (`scene_shot`, `room_record`, `playtest_start`) across UE 5.9, Godot 4.7, Unity 6, and Roblox Studio. For general game-feel / polish / 手応え requests, use the built-in `game-feel` skill directly.
 

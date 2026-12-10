@@ -3,6 +3,19 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-10.7] — Roblox AI Setup Guide, Script Sync Guidance & Curated Opt-In Roblox Skills (`v2026-12-10.7`)
+
+### Added & Changed
+- **Canonical Roblox AI setup & Script Sync guidance (`guide(topic: "roblox")`, `docs/ECOSYSTEM.md`, `roblox-studio/SKILL.md`):**
+  - Clarified why Studio's local **Quick connect** and **`Roblox/roblox-studio-agent-plugin`** (`requires_local_executor: true`) are **not needed on Unreal Cloud** (Studio runs inside the cloud GPU VM and `roblox_studio(action: "mcp_list" / "mcp_call")` bridges `StudioMCP.exe` directly over `https://mcp.unrealcloud.ai/mcp`).
+  - Documented Roblox Studio's **18+ built-in first-party `rbx-*` skills** (`list_roblox_skills` / `get_roblox_skill`), live official docs lookup (`http_get`), and key 41-tool Studio MCP rules (`studio_id`, `get_studio_state` `Edit` vs `Client`/`Server`, `ChangeHistoryService` recording, `screen_capture` vs `video_capture`, `save_place`).
+  - Answered **Script Sync (`Explorer → Script Sync → Sync with Directory…` / `Sync to`)** clearly: **not needed by default on Unreal Cloud** because Studio MCP edits all scripts and instances directly (including `StarterGui`, `StarterPack`, and scripts with Attributes/Tags that Script Sync ignores), while Script Sync inside the cloud VM only syncs to the VM disk and can trigger modal `Keep Studio vs. Keep Disk` dialogs; optional only when you specifically want file-level `.luau` Git diffs via `github_sync` (or Rojo for full Git-managed teams).
+- **Curated opt-in MIT Roblox skill packs (`docs/skills-catalog.json`, `scripts/install-skill.mjs`, `scripts/verify.mjs`):**
+  - Added `roblox-dev-skill` (`MSayib/roblox-dev-skill`), `roblox-brain` (`TabooHarmony/roblox-brain`), and `roblox-skills` (`EL4CTEO/roblox-skills`) to `docs/skills-catalog.json` (reference-only, MIT, installed into user-level skill directories only after user approval—never bundled).
+  - Upgraded `scripts/install-skill.mjs` to support root-level skills with allowlisted `includePaths` (`roblox-dev-skill`) and multi-skill packs (`skillPack: true`) with `--subset`, `--skill`, `.unreal-cloud-pack.json` tracking, clean `--remove`, and automatic conflict blocking between `roblox-brain` and `roblox-skills` (13 overlapping skill folder names).
+  - Documented the Unreal Cloud MCP translation rule (map external skill Studio MCP calls to `roblox_studio(session_id, action: "mcp_call", ...)`).
+- Synced `AGENTS.md` (`2026-12-10.7`) and `roblox-studio/SKILL.md` (`.agents` & `.claude`, byte-for-byte matched to MCP `/starter/manifest.json`) and verified with `scripts/verify.mjs`.
+
 ## [2026-12-10.6] — Roblox Studio Zero-Popup OAuth, Auto-Enabled Studio MCP & Parallel Headless Workers (`v2026-12-10.6`)
 
 ### Added & Changed

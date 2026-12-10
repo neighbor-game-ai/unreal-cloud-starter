@@ -132,15 +132,37 @@ const bundledSkillNames = readdirSync(join(ROOT, ".agents/skills"))
       seenIds.add(s.id);
       check(/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(s.repo || ""), `docs/skills-catalog.json: invalid repo "${s.repo}"`);
       check(typeof s.skillPath === "string" && s.skillPath.length > 0 && !s.skillPath.includes(".."), `docs/skills-catalog.json: invalid skillPath for "${s.id}"`);
+      if (s.includePaths !== undefined) {
+        check(
+          Array.isArray(s.includePaths) && s.includePaths.length > 0 && s.includePaths.every((p) => typeof p === "string" && p.length > 0 && !p.includes("..") && !p.startsWith("/")),
+          `docs/skills-catalog.json: invalid includePaths for "${s.id}"`
+        );
+      }
+      if (s.skillPack !== undefined) {
+        check(typeof s.skillPack === "boolean", `docs/skills-catalog.json: invalid skillPack boolean for "${s.id}"`);
+      }
+      if (s.conflictsWith !== undefined) {
+        check(
+          Array.isArray(s.conflictsWith) && s.conflictsWith.every((c) => typeof c === "string" && /^[a-z0-9][a-z0-9-]*$/.test(c)),
+          `docs/skills-catalog.json: invalid conflictsWith for "${s.id}"`
+        );
+      }
       check(typeof s.license === "string" && s.license.length > 0, `docs/skills-catalog.json: missing license for "${s.id}"`);
       check(typeof s.redistributable === "boolean", `docs/skills-catalog.json: missing redistributable boolean for "${s.id}"`);
       check(typeof s.summary === "string" && s.summary.length > 0, `docs/skills-catalog.json: missing summary for "${s.id}"`);
       check(Array.isArray(s.triggers) && s.triggers.length > 0, `docs/skills-catalog.json: missing triggers for "${s.id}"`);
       check(!bundledSkillDirs.has(s.id), `External skill "${s.id}" must not be bundled inside .agents/skills/ or .claude/skills/`);
     }
-    execFileSync(process.execPath, [join(ROOT, "scripts/install-skill.mjs"), "--list"], {
+    for (const id of ["roblox-dev-skill", "roblox-brain", "roblox-skills"]) {
+      check(seenIds.has(id), `docs/skills-catalog.json: missing curated Roblox skill "${id}"`);
+    }
+    const listAllOut = execFileSync(process.execPath, [join(ROOT, "scripts/install-skill.mjs"), "--list"], {
+      encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"],
     });
+    check(listAllOut.includes("roblox-dev-skill"), "install-skill.mjs --list missing roblox-dev-skill");
+    check(listAllOut.includes("roblox-brain [multi-skill pack]"), "install-skill.mjs --list missing roblox-brain pack");
+    check(listAllOut.includes("roblox-skills [multi-skill pack]"), "install-skill.mjs --list missing roblox-skills pack");
   } catch (err) {
     errors.push(`docs/skills-catalog.json / install-skill.mjs check failed: ${err.message}`);
   }
@@ -299,6 +321,51 @@ const bundledSkillNames = readdirSync(join(ROOT, ".agents/skills"))
       check(!existsSync(customCodexSkill), "install-skill.mjs --remove did not remove codex skill under CODEX_HOME");
       check(!existsSync(cursorSkill), "install-skill.mjs --remove did not remove cursor skill");
       check(existsSync(customClaudeSkill), "install-skill.mjs --remove touched untargeted claude skill");
+
+      // Verify multi-skill pack tracking, conflict detection, and safe pack removal
+      const seededPackSkillA = join(tmpHome, ".claude-ext", "skills", "roblox-luau");
+      const seededPackSkillB = join(tmpHome, ".claude-ext", "skills", "roblox-networking");
+      const unmanagedOtherSkill = join(tmpHome, ".claude-ext", "skills", "my-custom-roblox");
+      for (const [dir, isPack] of [
+        [seededPackSkillA, true],
+        [seededPackSkillB, true],
+        [unmanagedOtherSkill, false],
+      ]) {
+        mkdirSync(dir, { recursive: true });
+        writeFileSync(join(dir, "SKILL.md"), "# Seeded skill\n", "utf8");
+        if (isPack) {
+          writeFileSync(
+            join(dir, ".unreal-cloud-pack.json"),
+            JSON.stringify({ packId: "roblox-brain", repo: "TabooHarmony/roblox-brain" }) + "\n",
+            "utf8"
+          );
+        }
+      }
+      const packListOut = execFileSync(process.execPath, [join(ROOT, "scripts/install-skill.mjs"), "--list"], {
+        env: extEnv,
+        encoding: "utf8",
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+      check(
+        packListOut.includes("roblox-brain [multi-skill pack] [installed (claude: 2 skills)]"),
+        `install-skill.mjs --list did not detect installed multi-skill pack: ${packListOut}`
+      );
+      let conflictBlocked = false;
+      try {
+        execFileSync(process.execPath, [join(ROOT, "scripts/install-skill.mjs"), "roblox-skills", "--target", "claude"], {
+          env: extEnv,
+          stdio: ["ignore", "pipe", "pipe"],
+        });
+      } catch (err) {
+        conflictBlocked = String(err.stderr || err.message).includes("Conflict:");
+      }
+      check(conflictBlocked, "install-skill.mjs failed to block conflicting pack roblox-skills when roblox-brain is installed");
+      execFileSync(process.execPath, [join(ROOT, "scripts/install-skill.mjs"), "--remove", "roblox-brain", "--target", "claude"], {
+        env: extEnv,
+        stdio: ["ignore", "pipe", "pipe"],
+      });
+      check(!existsSync(seededPackSkillA) && !existsSync(seededPackSkillB), "install-skill.mjs --remove did not clean up roblox-brain pack skills");
+      check(existsSync(unmanagedOtherSkill), "install-skill.mjs --remove deleted an unrelated unmanaged skill");
     }
 
     // Verify SessionStart hooks were registered non-destructively in Claude, Gemini, and Cursor configs

@@ -83,6 +83,66 @@
       "triggers": [
         "Tripo / Tripo Studio / Tripo MCP"
       ]
+    },
+    {
+      "id": "roblox-dev-skill",
+      "name": "Roblox Game Development Skill (Single-Skill Router + 20 References)",
+      "repo": "MSayib/roblox-dev-skill",
+      "skillPath": ".",
+      "includePaths": [
+        "SKILL.md",
+        "references",
+        "LICENSE"
+      ],
+      "language": "en",
+      "license": "MIT",
+      "redistributable": true,
+      "summary": "Single-skill Luau & Roblox Studio knowledge base (1 SKILL.md + 20 focused references) version-stamped against recent Studio/Luau API dumps, anti-exploit security, DataStore/ProfileStore, Input Action System, and Studio MCP workflows.",
+      "triggers": [
+        "Roblox Luau best practices / anti-exploit / DataStore / ProfileStore",
+        "single-skill Roblox knowledge pack (cleanest option without adding 23 skills)"
+      ],
+      "notes": "Pick ONE Roblox skill pack (do not combine with roblox-brain and roblox-skills at the same time to avoid context bloat). On Unreal Cloud, call every Studio MCP tool referenced in this skill through roblox_studio(session_id, action='mcp_call', tool='...', arguments={...}) rather than local Quick connect or mcp.bat."
+    },
+    {
+      "id": "roblox-brain",
+      "name": "roblox-brain (23 Trap-Focused Modular Roblox Skills)",
+      "repo": "TabooHarmony/roblox-brain",
+      "skillPath": "skills",
+      "skillPack": true,
+      "conflictsWith": [
+        "roblox-skills"
+      ],
+      "upstreamCommand": "npx skills add TabooHarmony/roblox-brain",
+      "language": "en",
+      "license": "MIT",
+      "redistributable": true,
+      "summary": "23 short, trap-focused Roblox Studio skills organized in 4 libraries (core, gameplay, design, tools) covering Luau, architecture, networking, security, DataStore, physics, UI, NPC AI, monetization, and Studio MCP. Supports --subset core|gameplay|design|tools or --skill <name>.",
+      "triggers": [
+        "roblox-brain / modular Roblox skills by topic (core, gameplay, design, tools)",
+        "Roblox Luau traps / Studio limits / review checklists"
+      ],
+      "notes": "Pick ONE multi-skill Roblox pack: roblox-brain shares 13 skill folder names with roblox-skills (e.g., roblox-luau, roblox-networking, roblox-security, roblox-studio-mcp). On Unreal Cloud, map Studio MCP calls to roblox_studio(session_id, action='mcp_call', ...) and skip local Quick connect."
+    },
+    {
+      "id": "roblox-skills",
+      "name": "roblox-skills (23 Modular Roblox Skills + 25 References)",
+      "repo": "EL4CTEO/roblox-skills",
+      "skillPath": "skills",
+      "skillPack": true,
+      "conflictsWith": [
+        "roblox-brain"
+      ],
+      "upstreamCommand": "npx skills add EL4CTEO/roblox-skills",
+      "language": "en",
+      "license": "MIT",
+      "redistributable": true,
+      "summary": "23 Roblox agent skills with 25 deep reference guides covering Luau, security, code review, teleport/matchmaking, cloud test runners, TextChat, world building, Open Cloud webhooks, and CI tooling. Supports --skill <name>.",
+      "triggers": [
+        "roblox-skills / Roblox code review / teleport matchmaking / cloud testing / CI",
+        "modular Roblox skills with reference guides"
+      ],
+      "notes": "Pick ONE multi-skill Roblox pack: roblox-skills shares 13 skill folder names with roblox-brain (e.g., roblox-luau, roblox-networking, roblox-security, roblox-studio-mcp). On Unreal Cloud, map Studio MCP calls to roblox_studio(session_id, action='mcp_call', ...) and skip local Quick connect."
     }
   ]
 }
