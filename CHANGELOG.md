@@ -3,6 +3,18 @@
 All notable changes to **unreal-cloud-starter** are documented in this file.
 The current starter version is also shown at the top of `AGENTS.md`.
 
+## [2026-12-10.8] — Proactive Autonomous Parallelism (`editor_workers` `run_parallel`) & Hardened Roblox/UE Parallel Reliability (`v2026-12-10.8`)
+
+### Added & Changed
+- **Proactive autonomous parallelism by default (no user prompting needed):**
+  - Added an explicit autonomous-parallelism baseline rule across MCP `SERVER_INSTRUCTIONS`, `AGENTS.md` (Baseline Rule 6), `editor_workers` / `roblox_studio` / `editor_tools` / `editor_python` tool descriptions, `room_status` (`vm_specs.parallel_workers`), and canonical guides (`guide(topic: "ue-parallel")` and `guide(topic: "roblox")`) so AI agents automatically parallelize 2+ independent non-overlapping streams on their own without waiting for the user to ask for worker counts (and stay single-instance for small/single-file or shared-place edits).
+- **1-call `editor_workers(action: "run_parallel")` (UE 5.9 & Roblox Studio):**
+  - Auto-spawns/reuses 1–6 isolated headless workers (zero Roblox re-login), executes tasks concurrently (UE Editor Python `code`, Roblox headless Luau `code` via `--task RunScript`, or Roblox Studio MCP `mcp_calls` with automatic `studio_id` routing), auto-saves & runs exact 3-way conflict-checked local merge (`merge: true` default), and cleans up auto-started workers automatically (`keep_workers: true` to keep them warm)—enabling autonomous parallelism even in single-agent clients without subagents.
+- **Hardened parallel reliability & safety guards:**
+  - Live-symlinked `StudioMCP` into cloned Roblox worker prefixes so workers always see the current `StudioMCP/auth.token` across `StudioMCP.exe` cold starts and restarts; fixed pure-headless (`stop_gui: true`) Roblox Studio MCP routing in the VM agent.
+  - Added per-session `studio_id` caching (with automatic stale-entry retry & startup readiness polling), early `partition_warning` when workers share one logical `.rbxlx`, smart `save_place` auto-save for unique Roblox worker places on `merge`, and an unmerged-worker safety guard on `room_stop` (`discard_workers: true` override) so autonomous parallel edits in `/tmp` are never silently lost.
+- Synced `AGENTS.md` (`2026-12-10.8`), `roblox-studio/SKILL.md`, and `unreal-engine-mcp/SKILL.md` (`.agents` & `.claude`, 16/16 byte-for-byte matched to MCP `/starter/manifest.json`) and verified with `scripts/verify.mjs`.
+
 ## [2026-12-10.7] — Roblox AI Setup Guide, Script Sync Guidance & Curated Opt-In Roblox Skills (`v2026-12-10.7`)
 
 ### Added & Changed
